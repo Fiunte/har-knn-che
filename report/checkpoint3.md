@@ -523,6 +523,12 @@ With both changes, the t16q48 batch takes 56.3 ms against 54.6 ms of kernel time
 
 ![Figure 7: Roofline of the FPGA kernels (derived from the measured kernel times; both axes log scale). Operational intensity = 129 operations per training point and query (subtract, multiply and accumulate for 43 features) divided by the DDR bytes read per training row in one pass: 176 B for float rows, 88 B for 16-bit rows, 64 B for 10-bit rows, shared by the NQ queries of the pass. The roofs are the HP-port bandwidth (8 bytes per cycle at 100 MHz; the 90.9 MHz design is compared with its own 0.73 GB/s) and the DSP48 peak. Every kernel after knn_v0 runs at 96 to 100% of its memory roof, so the kernels are bandwidth bound: knn_v3 gains by moving right (each row is reused by 32 to 64 queries), not by computing faster. t16q64l16 goes above the DSP48 peak of its 90.9 MHz clock (60 GOPS) because 16 of its 64 queries are squared in LUTs. knn_v0 reaches only 13%.](media/fig_cp3_fpga_roofline.svg){width=100%}
 
+![Figure 8: Vivado device view after place and route (Vivado 2025.1.1 GUI on the lab machine). Yellow cells belong to the kernel instance, teal cells to the AXI interconnects and reset logic, and the dark top-left area is the hard ARM processing system. knn_v1 (Part II, 11% of the LUTs) occupies the lower middle of the fabric; knn_v3 t16q64l16 (88% of the LUTs) fills nearly all of it, so the free resources set the number of queries per pass (Section 8.4).](media/viv_device_v1_v3.png){width=100%}
+
+![Figure 9: Utilisation of the knn_v3 t16q64l16 system at 90.9 MHz in the Vivado GUI. Top: the Project Summary graph for the whole design, with LUTs and DSP48s at 90% and BRAM at 4%. Bottom: the hierarchical utilisation report: the kernel instance knn_v3_0 holds 47,024 of the 47,688 LUTs and all 199 DSP48s, and the three AXI interconnects together use 653 LUTs.](media/viv_util_v3.png){width=100%}
+
+![Figure 10: Timing and power reports of the same design in the Vivado GUI. Setup and hold slack are positive (WNS +0.051 ns at an 11 ns period, so Fmax is about 91.3 MHz). The on-chip power estimate is 1.929 W, of which 1.536 W (85%) is the ARM processing system (PS7) and only about 0.24 W the dynamic power of the programmable logic; this is why the ZedBoard power estimates of Section 9.3 change so little between designs.](media/viv_timing_power_v3.png){width=100%}
+
 ### 8.5 32-bit kernel (Q8.24)
 
 The professor asks for FPGA results for at least one format. For the 32-bit format, `knn_v2` was also built with `-DKNN_FXW=32`. Two features fit in a 64-bit word, so a row takes 22 words, as in the float `knn_v1`, and the loop runs at II = 22 (`hls_config_v2_32.cfg`).
@@ -571,7 +577,7 @@ The ARM-only rows include **both Cortex-A9 cores**: the assignment's Step 2 targ
 | ARM + `knn_v3` t16q64l16 at 90.9 MHz (16 queries squared in LUTs), same host: groups of 64 / batch (kernel only) | 0.0464 / 0.0475 (0.0458) | 68,171 / 66,598 (69,010) | 250 / 244 (253) | = float |
 | ARM + `knn_v3` t10q1p2, one query per start, fast conversion | 0.956 | 3,309 | 12.1 | = float |
 
-![Figure 8: Speedup over the original float code on one A9 core for every ZedBoard version in the table above (WISDM, K = 3, log scale). Circles are one query at a time, diamonds groups of NQ queries, squares batch; rows with two markers show both (for both cores: the circle splits the training set, the square splits the test set). Both cores with PCA pruning reach 8.95 times, below knn_v3 one query at a time (12.1 times) and far below knn_v3 in batch (244 times).](media/fig_cp3_arm_study.svg){width=100%}
+![Figure 11: Speedup over the original float code on one A9 core for every ZedBoard version in the table above (WISDM, K = 3, log scale). Circles are one query at a time, diamonds groups of NQ queries, squares batch; rows with two markers show both (for both cores: the circle splits the training set, the square splits the test set). Both cores with PCA pruning reach 8.95 times, below knn_v3 one query at a time (12.1 times) and far below knn_v3 in batch (244 times).](media/fig_cp3_arm_study.svg){width=100%}
 
 - **The ARM code gained more than the FPGA did in Checkpoint 2.**
   - One core with the blocked training set and early abandoning takes 4.373 s, 2.66× the original float code and faster than `knn_v1` (5.152 s).
