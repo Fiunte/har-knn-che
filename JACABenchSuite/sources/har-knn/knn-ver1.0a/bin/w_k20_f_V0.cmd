@@ -1,0 +1,1 @@
+gcc -O2 -I../scenario-wisdm -Wall -Wextra -std=gnu99 -D K=20 -D DT=2 -D SPECIALIZED=1 -D MATH_TYPE=1 -D DIST_METHOD=1 -D USE_SQRT=1 -D NUM_FEATURES=43 -D SCENARIO_FEATURES=1 -D READ=2 -D DIMEM=0 -D VERIFY=0 -D STREAMING=1 -D NORMALIZE=1 -D TRAIN_PATH=\"\" -D TEST_PATH=\"\"   src/knn.c src/utils.c src/timer.c src/io.c src/features.c src/main.c -o bin/w_k20_f_V0 -lm 

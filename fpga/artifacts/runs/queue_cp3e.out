@@ -1,0 +1,27 @@
+A9LAT counter_read_cycles 4
+A9LAT vmla.f32_q_dependent_cycles_per_instr 9.00
+A9LAT vmla.f32_q_4_independent_cycles_per_instr 2.25
+A9LAT vmla.f32_d_dependent_cycles_per_instr 9.00
+A9LAT vadd.f32_q_dependent_cycles_per_instr 4.00
+A9LAT vsub.f32_q_independent_cycles_per_instr 2.00
+A9LAT vfp_vmla.f32_s_dependent_cycles_per_instr 5.00
+A9LAT vfp_vmla.f32_s_4_independent_cycles_per_instr 1.25
+A9LAT point_L1_baseline_C_loop_cycles 186.36
+A9LAT point_L1_neon_1_accumulator_cycles 212.20
+A9LAT point_L1_neon_4_accumulators_cycles 133.27
+A9LAT point_L1_blocked_16_lanes_cycles 77.06
+A9LAT max_abs_difference_x1e6 1
+RESULT a9lat done
+t16q48 PREP prep_us=21338
+t16q48 RESULTV3 TW=16 NQ=48 PORTS=1 sw_us=9359034 batch_total_us=75874 batch_kernel_us=54624 group_us=76491 single_us=2616774 correct=2372 bad_batch=0 bad_group=0 bad_single=0
+t16q48 PREP prep_us=11690
+t16q48 RESULTV3 TW=16 NQ=48 PORTS=1 sw_us=9348971 batch_total_us=66236 batch_kernel_us=54623 group_us=66844 single_us=2607156 correct=2372 bad_batch=0 bad_group=0 bad_single=0
+t16q48 PREP prep_us=11671
+t16q48 RESULTV3 TW=16 NQ=48 PORTS=1 sw_us=9348205 batch_total_us=56270 batch_kernel_us=54665 group_us=55210 single_us=2607003 correct=2372 bad_batch=0 bad_group=0 bad_single=0
+t10q32 PREP prep_us=14557
+t10q32 RESULTV3 TW=10 NQ=32 PORTS=1 sw_us=9346942 batch_total_us=61608 batch_kernel_us=59669 group_us=60261 single_us=1907433 correct=2372 bad_batch=0 bad_group=0 bad_single=0
+t10q1p2 PREP prep_us=14568
+t10q1p2 RESULTV3 TW=10 NQ=1 PORTS=2 sw_us=9348081 batch_total_us=936948 batch_kernel_us=935103 group_us=956015 single_us=956015 correct=2372 bad_batch=0 bad_group=0 bad_single=0
+t16q1p2 PREP prep_us=11667
+t16q1p2 RESULTV3 TW=16 NQ=1 PORTS=2 sw_us=9349158 batch_total_us=1286906 batch_kernel_us=1285434 group_us=1303522 single_us=1303527 correct=2372 bad_batch=0 bad_group=0 bad_single=0
+QUEUE DONE

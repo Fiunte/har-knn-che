@@ -1,0 +1,18 @@
+Vbest_fixnf median_s=0.149880
+Vbest_fixnf_lto median_s=0.150944
+Vfused_fixnf_r2 median_s=0.121204
+Vfused_fixnf_r2_lto median_s=0.126519
+OMP_fixnf T=6 median_s=0.048376
+OMP_fixnf_lto T=6 median_s=0.048309
+Vbest_fixnf median_s=0.157554
+Vbest_fixnf_lto median_s=0.161254
+Vfused_fixnf_r2 median_s=0.128314
+Vfused_fixnf_r2_lto median_s=0.128201
+OMP_fixnf T=6 median_s=0.048326
+OMP_fixnf_lto T=6 median_s=0.048455
+Vbest_fixnf median_s=0.150434
+Vbest_fixnf_lto median_s=0.160148
+Vfused_fixnf_r2 median_s=0.127224
+Vfused_fixnf_r2_lto median_s=0.128887
+OMP_fixnf T=6 median_s=0.048008
+OMP_fixnf_lto T=6 median_s=0.047981

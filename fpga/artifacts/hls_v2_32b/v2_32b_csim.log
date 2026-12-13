@@ -1,0 +1,12 @@
+knn_v2 TB: W=32 F=13 mode=0 D=43, synthetic data, n=2000 m=300, 22 words/row (II=22)
+reference : accuracy 86.33% on these 300 queries, checksum 73281ddb62440549
+knn_v2 batch : 0 of 300 classes differ, checksum 73281ddb62440549
+knn_v2 stream: 0 of 300 classes differ
+PASS
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 13200000
+knn_v2 TB: W=32 F=13 mode=0 D=43, real data, n=7383 m=3163, 22 words/row (II=22)
+reference : accuracy 74.99% on these 3163 queries, checksum c80b5e6030cfafc9
+knn_v2 batch : 0 of 3163 classes differ, checksum c80b5e6030cfafc9
+knn_v2 stream: 0 of 20 classes differ
+PASS
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 513753438

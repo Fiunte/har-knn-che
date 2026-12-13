@@ -1,0 +1,49 @@
+v2c5 run1 CPU1 ready (its init took 0 us)
+v2c5 run1 >>> TEST PASSED: FPGA classes identical to the ARM baseline <<<
+v2c5 run1 RESULTFX sw_float_us=11824785 W=16 F=13 mode=0 diff_fx_float=0
+v2c5 run1 RESULTDUAL sw2_stream_us=4734693 sw2_batch_us=4682431 bad_stream=0 bad_batch=0
+v2c5 run1 RESULTC5 h=2111 c5_us=1580888 best_us=1580735 bad=0
+v2c5 run1 RESULT sw_us=9354896 hw_stream_us=2337592 hw_batch_total_us=2332654 hw_batch_kernel_us=2313300 bad_stream=0 bad_batch=0
+v2c5ea run1 CPU1 ready (its init took 0 us)
+v2c5ea run1 >>> TEST PASSED: FPGA classes identical to the ARM baseline <<<
+v2c5ea run1 RESULTFX sw_float_us=7432155 W=16 F=13 mode=0 diff_fx_float=0
+v2c5ea run1 RESULTDUAL sw2_stream_us=2784028 sw2_batch_us=2397554 bad_stream=0 bad_batch=0
+v2c5ea run1 RESULTC5 h=1602 c5_us=1182212 best_us=1182142 bad=0
+v2c5ea run1 RESULT sw_us=4935417 hw_stream_us=2338757 hw_batch_total_us=2333803 hw_batch_kernel_us=2313301 bad_stream=0 bad_batch=0
+v2c5ea run2 CPU1 ready (its init took 0 us)
+v2c5ea run2 >>> TEST PASSED: FPGA classes identical to the ARM baseline <<<
+v2c5ea run2 RESULTFX sw_float_us=7444932 W=16 F=13 mode=0 diff_fx_float=0
+v2c5ea run2 RESULTDUAL sw2_stream_us=2784021 sw2_batch_us=2397949 bad_stream=0 bad_batch=0
+v2c5ea run2 RESULTC5 h=1602 c5_us=1182212 best_us=1182140 bad=0
+v2c5ea run2 RESULT sw_us=4937585 hw_stream_us=2338767 hw_batch_total_us=2333812 hw_batch_kernel_us=2313300 bad_stream=0 bad_batch=0
+blk8 flags: optimised NEON fast-math, passes per variant: 2
+blk8 ACTLR=0x00000047 (bit2 L1 D prefetch, bit1 L2 prefetch hint)  L2 prefetch ctrl=0x30000000  L2 aux ctrl=0x72360000
+blk8 RESULTSW name=float_blk us=6682344 best_us=6682313 correct=2372 checksum=C80B5E6030CFAFC9
+blk8 RESULTSW name=fixed us=6626415 best_us=6626230 correct=2372 checksum=C80B5E6030CFAFC9
+blk16ea4 flags: optimised NEON fast-math, passes per variant: 2
+blk16ea4 ACTLR=0x00000047 (bit2 L1 D prefetch, bit1 L2 prefetch hint)  L2 prefetch ctrl=0x30000000  L2 aux ctrl=0x72360000
+blk16ea4 RESULTSW name=float_blk us=4373251 best_us=4373136 correct=2372 checksum=C80B5E6030CFAFC9
+blk16ea4 RESULTSW name=fixed us=9652090 best_us=9652025 correct=2372 checksum=C80B5E6030CFAFC9
+blk8ea8 flags: optimised NEON fast-math, passes per variant: 2
+blk8ea8 ACTLR=0x00000047 (bit2 L1 D prefetch, bit1 L2 prefetch hint)  L2 prefetch ctrl=0x30000000  L2 aux ctrl=0x72360000
+blk8ea8 RESULTSW name=float_blk us=4544502 best_us=4544408 correct=2372 checksum=C80B5E6030CFAFC9
+blk8ea8 RESULTSW name=fixed us=5630902 best_us=5630893 correct=2372 checksum=C80B5E6030CFAFC9
+qb16 flags: optimised NEON fast-math, passes per variant: 2
+qb16 ACTLR=0x00000047 (bit2 L1 D prefetch, bit1 L2 prefetch hint)  L2 prefetch ctrl=0x30000000  L2 aux ctrl=0x72360000
+qb16 RESULTSW name=float us=11495055 best_us=11495044 correct=2372 checksum=C80B5E6030CFAFC9
+qb16 RESULTSW name=float_qb us=13241791 best_us=13241778 correct=2372 checksum=C80B5E6030CFAFC9
+qb16 RESULTSW name=fixed us=6627864 best_us=6627582 correct=2372 checksum=C80B5E6030CFAFC9
+qb32 flags: optimised NEON fast-math, passes per variant: 2
+qb32 ACTLR=0x00000047 (bit2 L1 D prefetch, bit1 L2 prefetch hint)  L2 prefetch ctrl=0x30000000  L2 aux ctrl=0x72360000
+qb32 RESULTSW name=float us=11495342 best_us=11495113 correct=2372 checksum=C80B5E6030CFAFC9
+qb32 RESULTSW name=float_qb us=9612113 best_us=9612105 correct=2372 checksum=C80B5E6030CFAFC9
+qb32 RESULTSW name=fixed us=6627885 best_us=6627827 correct=2372 checksum=C80B5E6030CFAFC9
+best flags: optimised NEON fast-math, passes per variant: 2
+best ACTLR=0x00000047 (bit2 L1 D prefetch, bit1 L2 prefetch hint)  L2 prefetch ctrl=0x70000007  L2 aux ctrl=0x72360000
+best RESULTSW name=float_blk us=4418257 best_us=4418241 correct=2372 checksum=C80B5E6030CFAFC9
+best RESULTSW name=fixed us=4519227 best_us=4519179 correct=2372 checksum=C80B5E6030CFAFC9
+t16q48 RESULTV3 TW=16 NQ=48 PORTS=1 sw_us=9358409 batch_total_us=75870 batch_kernel_us=54622 group_us=76494 single_us=2616771 correct=2372 bad_batch=0 bad_group=0 bad_single=0
+t10q32 RESULTV3 TW=10 NQ=32 PORTS=1 sw_us=9357515 batch_total_us=83806 batch_kernel_us=59634 group_us=84601 single_us=1917210 correct=2372 bad_batch=0 bad_group=0 bad_single=0
+t10q1p2 RESULTV3 TW=10 NQ=1 PORTS=2 sw_us=9357765 batch_total_us=959277 batch_kernel_us=935087 group_us=965486 single_us=965469 correct=2372 bad_batch=0 bad_group=0 bad_single=0
+t16q1p2 RESULTV3 TW=16 NQ=1 PORTS=2 sw_us=9358664 batch_total_us=1306710 batch_kernel_us=1285425 group_us=1313264 single_us=1313252 correct=2372 bad_batch=0 bad_group=0 bad_single=0
+QUEUE DONE

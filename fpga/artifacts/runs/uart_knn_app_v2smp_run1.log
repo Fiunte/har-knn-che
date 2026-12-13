@@ -1,0 +1,71 @@
+
+==================================================
+  kNN HAR on ZedBoard: ARM baseline vs ARM + FPGA
+==================================================
+K=3  fixed point W=16 F=13 (Q3.13) mode 0  features=43  train=7383  test=3163  row=44 slots
+kernel: knn_v2 (fixed point)
+compiler: gcc 13.3.0
+optimisation: ON (__OPTIMIZE__), NEON: ON, fast-math: ON
+timer: 333333343 counts/s (A9 global timer, running)
+clock check: cpu_cycles=20000042 gtimer_ticks=10000021 cpu_per_tick=2.00 gtimer_ctrl=0x00000001 arm_clk_ctrl=0x1F000200
+STAMP start xtime=0000000000C92F9D gtimer=0000000000C92FAB
+  setup: pack training set           0.034619 s
+  setup: training set to fixed point (SW) 0.034327 s
+saturated values in the conversion so far: 0
+  setup: cache flush of training set 0.000999 s
+train @ 0x00428900   query_row @ 0x002F04C0   query_hw @ 0x003E4980   classes @ 0x003E1800
+
+[1] SW baseline on the ARM (1 pass)...
+  SW-float (ARM, original float code, one pass) 11.816783 s
+[1] SW fixed point on the ARM: the reference of knn_v2
+STAMP sw_begin xtime=00000000ED94F814 gtimer=00000000ED94F822
+STAMP sw_end xtime=00000001A791DE0F gtimer=00000001A791DE1D
+[1b] SW on both A9 cores (1 pass each: streaming split, batch split)...
+CPU1 ready (its init took 0 us)
+STAMP sw2_end xtime=0000000262D75E16 gtimer=0000000262D75E24
+[2] ARM + FPGA, one start per query (5 passes)...
+STAMP hs_end xtime=0000000364ADD58A gtimer=0000000364ADD598
+[3] ARM + FPGA, one start for all queries (5 passes)...
+STAMP hb_end xtime=00000004660699C7 gtimer=00000004660699D5
+
+---- times (median of the passes, whole test set of 3163 queries) ----
+  SW  (ARM only)                     9.355607 s
+      best pass                      9.355607 s
+  HW-stream (ARM + FPGA)             2.594568 s
+      best pass                      2.594522 s
+  HW-batch  total                    2.589622 s
+      ARM prep (norm+pack+flush)     0.019343 s
+      kernel (start..results)        2.570278 s
+
+---- per instance / throughput ----
+  SW         2957 us/inference   338 inferences/s
+  HW-stream  820 us/inference   1219 inferences/s
+  HW-batch   818 us/inference   1221 inferences/s   (kernel only: 812 us/inference)
+
+---- speedup over the ARM baseline ----
+  HW-stream  (streaming, fair)       3.60 x
+  HW-batch   (incl. ARM prep)        3.61 x
+  HW-batch   (kernel only)           3.63 x
+
+---- correctness (classes of the SW baseline are the reference) ----
+  checksum SW        = C80B5E6030CFAFC9
+  checksum HW-stream = C80B5E6030CFAFC9
+  checksum HW-batch  = C80B5E6030CFAFC9
+  classes different from SW: HW-stream = 0, HW-batch = 0
+  correct classifications (of 3163): SW = 2372, HW-stream = 2372, HW-batch = 2372
+
+>>> TEST PASSED: FPGA classes identical to the ARM baseline <<<
+  fixed point vs float on the ARM: 0 classes differ; correct: float = 2372, fixed = 2372
+  checksum SW-float  = C80B5E6030CFAFC9
+RESULTFX sw_float_us=11816783 W=16 F=13 mode=0 diff_fx_float=0
+
+---- two A9 cores (classes of SW = reference) ----
+  SW-2core-stream (split training set) 4.734341 s
+  SW-2core-batch  (split test set)   4.682479 s
+  speedup 2 cores vs 1, stream       1.97 x
+  speedup 2 cores vs 1, batch        1.99 x
+  HW-stream vs SW-2core-stream       1.82 x
+  checksum SW-2core-stream = C80B5E6030CFAFC9, SW-2core-batch = C80B5E6030CFAFC9
+  classes different from SW: 2core-stream = 0, 2core-batch = 0
+RESULTDUAL sw2_stream_us=4734341 sw2_batch_us=4682479 bad_stream=0 bad_batch=0
+RESULT sw_us=9355607 hw_stream_us=2594568 hw_batch_total_us=2589622 hw_batch_kernel_us=2570278 bad_stream=0 bad_batch=0

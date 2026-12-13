@@ -1,0 +1,14 @@
+accuracy = 74.99 w_k3_f OMPfx differing: 0
+accuracy = 74.99 w_k3_f OMPfx_ns differing: 0
+accuracy = 74.99 w_k3_f Vfx_ns differing: 0
+accuracy = 75.91 w_k5_f OMPfx differing: 0
+accuracy = 75.91 w_k5_f OMPfx_ns differing: 0
+accuracy = 75.66 w_k20_f OMPfx differing: 0
+accuracy = 75.66 w_k20_f OMPfx_ns differing: 0
+accuracy = 76.59 p_k3_f OMPfx differing: 0
+accuracy = 76.59 p_k3_f OMPfx_ns differing: 0
+accuracy = 76.59 p_k3_f Vfx_ns differing: 0
+accuracy = 78.57 p_k5_f OMPfx differing: 0
+accuracy = 78.57 p_k5_f OMPfx_ns differing: 0
+accuracy = 78.47 p_k20_f OMPfx differing: 0
+accuracy = 78.47 p_k20_f OMPfx_ns differing: 0

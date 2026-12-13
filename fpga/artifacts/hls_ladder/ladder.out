@@ -1,0 +1,30 @@
+PASS ladder step 2: n=2000 m=300, 0 of 300 classes differ from knn_v0 (no sqrt)
+PASS ladder step 3: n=2000 m=300, 0 of 300 classes differ from knn_v0 (no sqrt)
+PASS ladder step 4: n=2000 m=300, 0 of 300 classes differ from knn_v0 (no sqrt)
+PASS ladder step 5: n=2000 m=300, 0 of 300 classes differ from knn_v0 (no sqrt)
+=== step 1: hls exit 0
+        |     Loop Name     |   min   |   max   |  Latency |  achieved |   target  | Count| Pipelined|
+        |- VITIS_LOOP_89_1  |        ?|        ?|         ?|          -|          -|     ?|        no|
+|Total            |       22|    7|   12120|  10340|    0|
+    |ap_clk  |  10.00 ns|  9.520 ns|     1.20 ns|
+=== step 2: hls exit 0
+        |      Loop Name     |   min   |   max   |  Latency |  achieved |   target  | Count| Pipelined|
+        |- VITIS_LOOP_74_1   |  2148504|  2148504|   2148504|          -|          -|     1|        no|
+|Total            |        4|    5|    4627|   4587|    0|
+    |ap_clk  |  10.00 ns|  8.800 ns|     1.20 ns|
+=== step 3: hls exit 0
+        |     Loop Name     |   min   |   max   |  Latency |  achieved |   target  | Count| Pipelined|
+        |- VITIS_LOOP_74_1  |   325100|   325100|    325100|          -|          -|     1|        no|
+|Total            |        4|    7|    8166|   6438|    0|
+    |ap_clk  |  10.00 ns|  9.520 ns|     1.20 ns|
+=== step 4: hls exit 0
+        |     Loop Name     |   min   |   max   |  Latency |  achieved |   target  | Count| Pipelined|
+        |- VITIS_LOOP_74_1  |   162680|   162680|    162680|          -|          -|     1|        no|
+|Total            |        8|   14|   10576|   8591|    0|
+    |ap_clk  |  10.00 ns|  9.448 ns|     1.20 ns|
+=== step 5: hls exit 0
+        |     Loop Name     |   min   |   max   |  Latency |  achieved |   target  | Count| Pipelined|
+        |- VITIS_LOOP_74_1  |   162520|   162520|    162520|          -|          -|     1|        no|
+|Total            |        8|   14|    7650|   7468|    0|
+    |ap_clk  |  10.00 ns|  9.448 ns|     1.20 ns|
+LADDER DONE

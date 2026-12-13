@@ -1,0 +1,12 @@
+Flat profile:
+
+Each sample counts as 0.01 seconds.
+  %   cumulative   self              self     total           
+ time   seconds   seconds    calls  us/call  us/call  name    
+ 65.61      1.24     1.24  1910661     0.65     0.65  blk_block_constprop_0
+ 31.75      1.84     0.60  7231315     0.08     0.26  blk_visit_constprop_0
+  1.06      1.86     0.02    63261     0.32     0.32  pca_project_constprop_0
+  0.53      1.87     0.01 11815191     0.00     0.00  blk_f32_thr
+  0.53      1.88     0.01    63261     0.16    29.72  blk_scan_constprop_0
+  0.53      1.89     0.01    63261     0.16     0.16  kc_finish_3
+  0.00      1.89     0.00  7294476     0.00     0.00  blk_thr_constprop_0

@@ -1,0 +1,5 @@
+/home/cadmgr/xilinx/2025.1.1/Vitis/settings64.sh: line 6: /home/cadmgr/xilinx/DocNav/.settings64-DocNav.sh: No such file or directory
+t16q64l16f91 PREP prep_us=11666
+t16q64l16f91 RESULTV3 TW=16 NQ=64 PORTS=1 sw_us=9348247 batch_total_us=47494 batch_kernel_us=45834 group_us=46398 single_us=2872882 correct=2372 bad_batch=0 bad_group=0 bad_single=0
+t16q64l16f91 PREP prep_us=11663
+t16q64l16f91 RESULTV3 TW=16 NQ=64 PORTS=1 sw_us=9348456 batch_total_us=47496 batch_kernel_us=45834 group_us=46397 single_us=2873049 correct=2372 bad_batch=0 bad_group=0 bad_single=0

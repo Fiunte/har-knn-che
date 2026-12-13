@@ -1,0 +1,15 @@
+v1smppca run1 blocked training set: B=16, 1271424 bytes, with PCA block pruning
+v1smppca run1   setup: blocked training set (SW)   0.294821 s
+v1smppca run1 CPU1 ready (its init took 0 us)
+v1smppca run1 >>> TEST PASSED: FPGA classes identical to the ARM baseline <<<
+v1smppca run1 RESULTDUAL sw2_stream_us=6058929 sw2_batch_us=1296506 bad_stream=0 bad_batch=0
+v1smppca run1 RESULTC5 h=636 c5_us=1079145 best_us=1078664 bad=0
+v1smppca run1 RESULT sw_us=2373434 hw_stream_us=5152842 hw_batch_total_us=5146792 hw_batch_kernel_us=5139969 bad_stream=0 bad_batch=0
+v1smppca run2 blocked training set: B=16, 1271424 bytes, with PCA block pruning
+v1smppca run2   setup: blocked training set (SW)   0.294847 s
+v1smppca run2 CPU1 ready (its init took 0 us)
+v1smppca run2 >>> TEST PASSED: FPGA classes identical to the ARM baseline <<<
+v1smppca run2 RESULTDUAL sw2_stream_us=6058666 sw2_batch_us=1299591 bad_stream=0 bad_batch=0
+v1smppca run2 RESULTC5 h=637 c5_us=1079124 best_us=1079003 bad=0
+v1smppca run2 RESULT sw_us=2373267 hw_stream_us=5152863 hw_batch_total_us=5146789 hw_batch_kernel_us=5139968 bad_stream=0 bad_batch=0
+QUEUE DONE

@@ -1,0 +1,49 @@
+digraph taskgraph {
+  graph [rankdir=TB, fontname="Helvetica", fontsize=11, labelloc=b, nodesep=0.5, ranksep=0.55,
+         label="Task graph of one pass of the original program (V0: serial, -O2) - WISDM, K=3, double\n\nPercentages: gprof self-time shares (prof_w_k3.log). T2 detail: VTune source view of V0 and Advisor loop-level values of V0.\nSizes are derived from the dataset (7383 training, 3163 test, 43 features, sizeof(Point) = 352 B)."];
+  node [fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+
+  train [shape=cylinder, style=filled, fillcolor="#dbe9f6",
+         label="training set (read-only)\n7383 x 43 doubles\n~2.6 MB (7383 x 352 B, derived)"];
+
+  subgraph cluster_inst {
+    label="for each test instance i = 1..3163 (sequential: streaming scenario)";
+    labeljust=l; style=rounded; color="#555555"; fontname="Helvetica"; fontsize=11;
+
+    q  [shape=parallelogram, style=filled, fillcolor="#ffffff", label="query i\n43 features"];
+    t1 [shape=box, style="rounded,filled", fillcolor="#f2f2f2",
+        label="T1  normalize query\nminmax_normalize_point\ngprof self 0.00%"];
+    t2 [shape=box3d, style=filled, fillcolor="#f4a6a0",
+        label="T2  distance(query, train[j]),  j = 1..7383\n7383 independent tasks x 43 features\nget_3_NN, feature loop\ngprof self 96.56%  |  VTune: lines 306-308 = 83.4% of CPU\nAdvisor: scalar, 5.169 GFLOPS, 0.188 FLOP/byte"];
+    t3 [shape=box, style="rounded,filled", fillcolor="#f9d29c",
+        label="T3  select the 3 smallest\nselect_3_nearest\nsequential scan of dist[7383]\ngprof self 3.36%"];
+    t4 [shape=box, style="rounded,filled", fillcolor="#f2f2f2",
+        label="T4  copy the 3 best\ncopy_3_nearest\ngprof self 0.00%"];
+    t5 [shape=box, style="rounded,filled", fillcolor="#f2f2f2",
+        label="T5  plurality vote\nplurality_voting_3\ngprof self 0.00%"];
+    out [shape=parallelogram, style=filled, fillcolor="#ffffff", label="class of instance i"];
+  n_par [shape=note, style=filled, fillcolor="#fffbd6", fontsize=10, labeljust=l,
+         label="Parallelism (from knn.c)\n- the 7383 distances of one query are independent (data-parallel)\n- OpenMP build: one parallel region per query, static chunks\n  (1230 or 1231 training points per thread at T = 6), per-thread top-3,\n  merged by a user-defined reduction\n- fused builds: T2 and T3 in one loop, no dist[] array"];
+  n_str [shape=note, style=filled, fillcolor="#fffbd6", fontsize=10,
+         label="Instances are independent of each other, but the assignment\nassumes streaming (instances arrive sequentially), so the\nfinal builds parallelize inside one query, not across queries"];
+  n_off [shape=note, style=filled, fillcolor="#fde3e0", fontsize=10,
+         label="Offload candidate (checkpoint 2): T2 + T3 = 99.9% of gprof time\n(derived: 96.56 + 3.36). The training set is read-only and reused\nby every query; per query only 43 doubles go in and one class id comes out\nif the training set stays resident next to the accelerator"];
+
+    {rank=same; t2; n_par;}
+    {rank=same; t3; n_off;}
+    {rank=same; q; n_str;}
+  }
+
+  q  -> t1;
+  t1 -> t2 [label="normalized query\n43 doubles (344 B)"];
+  train -> t2 [label="read by every query"];
+  t2 -> t3 [label="dist[7383]\n(distance + class id)"];
+  t3 -> t4 [label="indices of the 3 best"];
+  t4 -> t5 [label="3 neighbours"];
+  t5 -> out;
+
+  n_par -> t2 [style=dashed, arrowhead=none, constraint=false];
+  n_off -> t3 [style=dashed, arrowhead=none, constraint=false];
+  n_str -> q  [style=dashed, arrowhead=none, constraint=false];
+}

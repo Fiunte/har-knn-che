@@ -1,0 +1,12 @@
+w3_V0_d|w_k3_d_V0|1|0|default
+w3_Vbest_d|w_k3_d_Vbest|1|0|default
+w3_OMP_d|w_k3_d_OMP|6|0|default
+w3_OMP_f|w_k3_f_OMP|6|0|default
+w5_V0_d|w_k5_d_V0|1|0|default
+w5_Vbest_d|w_k5_d_Vbest|1|0|default
+w5_OMP_d|w_k5_d_OMPpar|6|0|default
+w5_OMP_f|w_k5_f_OMPpar|6|0|default
+w20_V0_d|w_k20_d_V0|1|0|default
+w20_Vbest_d|w_k20_d_Vbest|1|0|default
+w20_OMP_d|w_k20_d_OMPpar|6|0|default
+w20_OMP_f|w_k20_f_OMPpar|6|0|default

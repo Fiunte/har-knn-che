@@ -1,0 +1,12 @@
+blk16 flags: optimised NEON fast-math, passes per variant: 2
+blk16 ACTLR=0x00000047 (bit2 L1 D prefetch, bit1 L2 prefetch hint)  L2 prefetch ctrl=0x30000000  L2 aux ctrl=0x72360000
+blk16 RESULTSW name=float_blk us=6776676 best_us=6776544 correct=2372 checksum=C80B5E6030CFAFC9
+blk16 RESULTSW name=fixed us=6626467 best_us=6626349 correct=2372 checksum=C80B5E6030CFAFC9
+blk32 flags: optimised NEON fast-math, passes per variant: 2
+blk32 ACTLR=0x00000047 (bit2 L1 D prefetch, bit1 L2 prefetch hint)  L2 prefetch ctrl=0x30000000  L2 aux ctrl=0x72360000
+blk32 RESULTSW name=float_blk us=8262326 best_us=8262305 correct=2372 checksum=C80B5E6030CFAFC9
+blk32 RESULTSW name=fixed us=6628096 best_us=6627991 correct=2372 checksum=C80B5E6030CFAFC9
+blk16ea flags: optimised NEON fast-math, passes per variant: 2
+blk16ea ACTLR=0x00000047 (bit2 L1 D prefetch, bit1 L2 prefetch hint)  L2 prefetch ctrl=0x30000000  L2 aux ctrl=0x72360000
+blk16ea RESULTSW name=float_blk us=4463951 best_us=4463773 correct=2372 checksum=C80B5E6030CFAFC9
+blk16ea RESULTSW name=fixed us=6626635 best_us=6626553 correct=2372 checksum=C80B5E6030CFAFC9

@@ -1,0 +1,12 @@
+Flat profile:
+
+Each sample counts as 0.01 seconds.
+  %   cumulative   self              self     total           
+ time   seconds   seconds    calls  ns/call  ns/call  name    
+ 93.42      9.66     9.66 467055963    20.68    20.68  knn_distance_isra_0
+  5.42     10.22     0.56                             get_3_NN__omp_fn_0
+  1.16     10.34     0.12                             _init
+  0.00     10.34     0.00   506088     0.00     0.00  kc_less
+  0.00     10.34     0.00   189783     0.00     0.00  kc_merge_constprop_0
+  0.00     10.34     0.00    63261     0.00     0.00  get_3_NN
+  0.00     10.34     0.00    63261     0.00     0.00  kc_init_constprop_0

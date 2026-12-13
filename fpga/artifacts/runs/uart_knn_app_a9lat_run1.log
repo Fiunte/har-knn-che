@@ -1,0 +1,16 @@
+
+==== A9 instruction-level analysis (PMU cycle counter, one core) ====
+A9LAT counter_read_cycles 4
+A9LAT vmla.f32_q_dependent_cycles_per_instr 9.00
+A9LAT vmla.f32_q_4_independent_cycles_per_instr 2.25
+A9LAT vmla.f32_d_dependent_cycles_per_instr 9.00
+A9LAT vadd.f32_q_dependent_cycles_per_instr 4.00
+A9LAT vsub.f32_q_independent_cycles_per_instr 2.00
+A9LAT vfp_vmla.f32_s_dependent_cycles_per_instr 5.00
+A9LAT vfp_vmla.f32_s_4_independent_cycles_per_instr 1.25
+A9LAT point_L1_baseline_C_loop_cycles 186.36
+A9LAT point_L1_neon_1_accumulator_cycles 212.20
+A9LAT point_L1_neon_4_accumulators_cycles 133.27
+A9LAT point_L1_blocked_16_lanes_cycles 77.06
+A9LAT max_abs_difference_x1e6 1
+RESULT a9lat done

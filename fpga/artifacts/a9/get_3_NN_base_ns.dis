@@ -1,0 +1,178 @@
+# arm-none-eabi-objdump -d of get_3_NN in workspace/knn_app_base_ns (original serial code, -O3 CP2 flags, USE_SQRT=0)
+00100694 <get_3_NN>:
+  100694:	push	{r4, r5, r6, r7, r8, r9, sl, fp, lr}
+  100698:	add	fp, sp, #32
+  10069c:	sub	sp, sp, #44	@ 0x2c
+  1006a0:	mov	r8, r2
+  1006a4:	mov	r2, sp
+  1006a8:	cmp	r8, #0
+  1006ac:	sub	r2, r2, r8, lsl #3
+  1006b0:	mov	r5, r0
+  1006b4:	ldr	r6, [fp, #4]
+  1006b8:	mov	sp, r2
+  1006bc:	mov	r7, r3
+  1006c0:	mov	r0, sp
+  1006c4:	ble	100900 <get_3_NN+0x26c>
+  1006c8:	bic	r2, r6, #3
+  1006cc:	lsr	lr, r6, #2
+  1006d0:	str	r2, [fp, #-44]	@ 0xffffffd4
+  1006d4:	add	r2, r5, #16
+  1006d8:	str	r2, [fp, #-40]	@ 0xffffffd8
+  1006dc:	add	r2, r5, #32
+  1006e0:	str	r2, [fp, #-48]	@ 0xffffffd0
+  1006e4:	add	r2, r5, #48	@ 0x30
+  1006e8:	str	r2, [fp, #-52]	@ 0xffffffcc
+  1006ec:	add	r2, r5, #64	@ 0x40
+  1006f0:	str	r2, [fp, #-56]	@ 0xffffffc8
+  1006f4:	add	r2, r5, #80	@ 0x50
+  1006f8:	str	r2, [fp, #-60]	@ 0xffffffc4
+  1006fc:	add	r2, r5, #96	@ 0x60
+  100700:	str	r2, [fp, #-64]	@ 0xffffffc0
+  100704:	add	r2, r5, #112	@ 0x70
+  100708:	mov	r3, r1
+  10070c:	mov	r4, r0
+  100710:	sub	r9, r6, #1
+  100714:	mov	ip, #0
+  100718:	and	sl, r6, #3
+  10071c:	str	r2, [fp, #-68]	@ 0xffffffbc
+  100720:	str	r7, [fp, #-72]	@ 0xffffffb8
+  100724:	b	1008ec <get_3_NN+0x258>
+  100728:	cmp	r9, #2
+  10072c:	bls	100940 <get_3_NN+0x2ac>
+  100730:	mov	r2, r3
+  100734:	vld1.32	{d16-d17}, [r5]
+  100738:	cmp	lr, #1
+  10073c:	pld	[r3, #352]	@ 0x160
+  100740:	vld1.32	{d18-d19}, [r2]!
+  100744:	vsub.f32	q8, q8, q9
+  100748:	vmul.f32	q8, q8, q8
+  10074c:	beq	100868 <get_3_NN+0x1d4>
+  100750:	vld1.32	{d20-d21}, [r2]
+  100754:	cmp	lr, #2
+  100758:	ldr	r2, [fp, #-40]	@ 0xffffffd8
+  10075c:	pld	[r3, #368]	@ 0x170
+  100760:	vld1.32	{d18-d19}, [r2]
+  100764:	add	r2, r3, #32
+  100768:	vsub.f32	q9, q9, q10
+  10076c:	vmla.f32	q8, q9, q9
+  100770:	beq	100868 <get_3_NN+0x1d4>
+  100774:	vld1.32	{d20-d21}, [r2]
+  100778:	cmp	lr, #3
+  10077c:	ldr	r2, [fp, #-48]	@ 0xffffffd0
+  100780:	vld1.32	{d18-d19}, [r2]
+  100784:	add	r2, r3, #48	@ 0x30
+  100788:	vsub.f32	q9, q9, q10
+  10078c:	vmla.f32	q8, q9, q9
+  100790:	beq	100868 <get_3_NN+0x1d4>
+  100794:	vld1.32	{d20-d21}, [r2]
+  100798:	cmp	lr, #4
+  10079c:	ldr	r2, [fp, #-52]	@ 0xffffffcc
+  1007a0:	vld1.32	{d18-d19}, [r2]
+  1007a4:	add	r2, r3, #64	@ 0x40
+  1007a8:	vsub.f32	q9, q9, q10
+  1007ac:	vmla.f32	q8, q9, q9
+  1007b0:	beq	100868 <get_3_NN+0x1d4>
+  1007b4:	vld1.32	{d20-d21}, [r2]
+  1007b8:	cmp	lr, #5
+  1007bc:	ldr	r2, [fp, #-56]	@ 0xffffffc8
+  1007c0:	vld1.32	{d18-d19}, [r2]
+  1007c4:	add	r2, r3, #80	@ 0x50
+  1007c8:	vsub.f32	q9, q9, q10
+  1007cc:	vmla.f32	q8, q9, q9
+  1007d0:	beq	100868 <get_3_NN+0x1d4>
+  1007d4:	vld1.32	{d20-d21}, [r2]
+  1007d8:	cmp	lr, #6
+  1007dc:	ldr	r2, [fp, #-60]	@ 0xffffffc4
+  1007e0:	vld1.32	{d18-d19}, [r2]
+  1007e4:	add	r2, r3, #96	@ 0x60
+  1007e8:	vsub.f32	q9, q9, q10
+  1007ec:	vmla.f32	q8, q9, q9
+  1007f0:	beq	100868 <get_3_NN+0x1d4>
+  1007f4:	vld1.32	{d20-d21}, [r2]
+  1007f8:	cmp	lr, #7
+  1007fc:	ldr	r2, [fp, #-64]	@ 0xffffffc0
+  100800:	vld1.32	{d18-d19}, [r2]
+  100804:	add	r2, r3, #112	@ 0x70
+  100808:	vsub.f32	q9, q9, q10
+  10080c:	vmla.f32	q8, q9, q9
+  100810:	beq	100868 <get_3_NN+0x1d4>
+  100814:	vld1.32	{d20-d21}, [r2]
+  100818:	cmp	lr, #8
+  10081c:	ldr	r2, [fp, #-68]	@ 0xffffffbc
+  100820:	vld1.32	{d18-d19}, [r2]
+  100824:	add	r2, r3, #128	@ 0x80
+  100828:	vsub.f32	q9, q9, q10
+  10082c:	vmla.f32	q8, q9, q9
+  100830:	beq	100868 <get_3_NN+0x1d4>
+  100834:	vld1.32	{d20-d21}, [r2]
+  100838:	add	r2, r5, #128	@ 0x80
+  10083c:	cmp	lr, #9
+  100840:	vld1.32	{d18-d19}, [r2]
+  100844:	add	r2, r3, #144	@ 0x90
+  100848:	vsub.f32	q9, q9, q10
+  10084c:	vmla.f32	q8, q9, q9
+  100850:	beq	100868 <get_3_NN+0x1d4>
+  100854:	vld1.32	{d20-d21}, [r2]
+  100858:	add	r2, r5, #144	@ 0x90
+  10085c:	vld1.32	{d18-d19}, [r2]
+  100860:	vsub.f32	q9, q9, q10
+  100864:	vmla.f32	q8, q9, q9
+  100868:	cmp	sl, #0
+  10086c:	vadd.f32	d7, d16, d17
+  100870:	vpadd.f32	d7, d7, d7
+  100874:	beq	1008cc <get_3_NN+0x238>
+  100878:	ldr	r1, [fp, #-44]	@ 0xffffffd4
+  10087c:	lsl	r2, r1, #2
+  100880:	add	r7, r1, #1
+  100884:	cmp	r6, r7
+  100888:	add	r7, r5, r2
+  10088c:	add	r2, r3, r2
+  100890:	vldr	s15, [r7]
+  100894:	vldr	s13, [r2]
+  100898:	vsub.f32	s15, s15, s13
+  10089c:	vmla.f32	s14, s15, s15
+  1008a0:	ble	1008cc <get_3_NN+0x238>
+  1008a4:	vldr	s13, [r2, #4]
+  1008a8:	add	r1, r1, #2
+  1008ac:	vldr	s15, [r7, #4]
+  1008b0:	cmp	r6, r1
+  1008b4:	vsub.f32	s15, s15, s13
+  1008b8:	vldrgt	s13, [r2, #8]
+  1008bc:	vmla.f32	s14, s15, s15
+  1008c0:	vldrgt	s15, [r7, #8]
+  1008c4:	vsubgt.f32	s15, s15, s13
+  1008c8:	vmlagt.f32	s14, s15, s15
+  1008cc:	ldrb	r2, [r3, #172]	@ 0xac
+  1008d0:	add	r4, r4, #8
+  1008d4:	add	r3, r3, #176	@ 0xb0
+  1008d8:	strb	r2, [r0, ip, lsl #3]
+  1008dc:	add	ip, ip, #1
+  1008e0:	cmp	r8, ip
+  1008e4:	vstr	s14, [r4, #-4]
+  1008e8:	beq	1008fc <get_3_NN+0x268>
+  1008ec:	cmp	r6, #0
+  1008f0:	bgt	100728 <get_3_NN+0x94>
+  1008f4:	vldr	s14, [pc, #80]	@ 10094c <get_3_NN+0x2b8>
+  1008f8:	b	1008cc <get_3_NN+0x238>
+  1008fc:	ldr	r7, [fp, #-72]	@ 0xffffffb8
+  100900:	mov	r1, r8
+  100904:	bl	1004a8 <select_3_nearest>
+  100908:	ldr	r3, [r0, #4]
+  10090c:	ldrb	r2, [r0]
+  100910:	ldrb	ip, [r0, #8]
+  100914:	ldr	r1, [r0, #12]
+  100918:	strb	r2, [r7]
+  10091c:	str	r3, [r7, #4]
+  100920:	ldrb	r2, [r0, #16]
+  100924:	ldr	r3, [r0, #20]
+  100928:	strb	ip, [r7, #8]
+  10092c:	str	r1, [r7, #12]
+  100930:	strb	r2, [r7, #16]
+  100934:	str	r3, [r7, #20]
+  100938:	sub	sp, fp, #32
+  10093c:	pop	{r4, r5, r6, r7, r8, r9, sl, fp, pc}
+  100940:	vldr	s14, [pc, #4]	@ 10094c <get_3_NN+0x2b8>
+  100944:	mov	r1, #0
+  100948:	b	10087c <get_3_NN+0x1e8>
+  10094c:	.word	0x00000000
+

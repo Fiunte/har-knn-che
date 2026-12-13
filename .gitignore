@@ -1,0 +1,62 @@
+# Objects, binaries, build dirs (bin/*.cmd are kept: they record the exact compile flags)
+*.o
+*.exe
+build/
+run/
+config/
+**/bin/*
+!**/bin/*.cmd
+harknn_gcov*
+
+# Profiling and coverage (the gcov text reports in gcov_results/ are kept)
+gmon.out
+*.gcno
+*.gcda
+*.gcov
+!**/gcov_results/**/*.gcov
+gprof_report.txt
+results.txt
+
+# VTune / Advisor result folders (screenshots are in media/) and old backups
+vt_*/
+adv_*/
+results_backup/
+
+# Course material and datasets (tracked ones stay in LFS, new copies stay out)
+Project-kNN-M.EIC-CHE-2026-27.pdf
+*.dat
+scenario-*/
+
+# Raw HWiNFO logs (the .csv.gz versions are committed)
+hwinfo_s*.csv
+
+# IDE / OS
+.vscode/
+.DS_Store
+*:Zone.Identifier
+docs/*.pdf
+
+# FPGA (CP2): IDE/tool output stays out
+fpga/workspace/
+fpga/vivado/
+fpga/vivado_v0/
+fpga/bdf-master*/
+*.o
+*.elf
+*.jou
+*.log
+
+# FPGA evidence is kept although *.log / *.elf are ignored above
+!fpga/artifacts/**
+
+# Course material: PDFs and archives stay out (text/markdown copies are tracked)
+/2026-ProjectCHE.pdf
+/X2Go-Howto.pdf
+HLS Activities/**/*.pdf
+HLS Activities/**/*.zip
+HLS Activities/**/bdf-master/
+
+# Linux option (fpga/linux): PetaLinux project and cross-compiled programs
+fpga/linux/plnx/
+fpga/linux/knn_linux_v1
+fpga/linux/knn_linux_v2

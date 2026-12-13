@@ -1,0 +1,8 @@
+V0|w_k3_d_V0|1|0|default
+V1|w_k3_d_V1|1|0|default
+Vos|w_k3_d_Vos|1|0|default
+VO1|w_k3_d_VO1|1|0|default
+Vnovec|w_k3_d_Vnovec|1|0|default
+Vnoinl|w_k3_d_Vnoinl|1|0|default
+Vofast0|w_k3_d_Vofast0|1|0|default
+V2a|w_k3_d_V2a|1|0|default

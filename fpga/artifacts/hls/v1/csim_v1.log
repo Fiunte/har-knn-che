@@ -1,0 +1,52 @@
+
+****** vitis-run v2025.1.1 (64-bit)
+  **** SW Build 6220744 on 2025-09-11-16:56:06
+  **** Start of session at: Tue Nov 24 03:55:37 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+  **** HLS Build v2025.1.1 6214317
+INFO: [HLS 200-2005] Using work_dir /home/che03/CHE/fpga/hls/knn_v1_hls 
+INFO: [HLS 200-2176] Writing Vitis IDE component file /home/che03/CHE/fpga/hls/knn_v1_hls/vitis-comp.json
+INFO: [HLS 200-10] Creating and opening component '/home/che03/CHE/fpga/hls/knn_v1_hls'.
+INFO: [HLS 200-1505] Using default flow_target 'vivado'
+Resolution: For help on HLS 200-1505 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2025.1%20English&url=ug1448-hls-guidance&resourceid=200-1505.html
+INFO: [HLS 200-2174] Applying component config ini file /home/che03/CHE/fpga/hls/hls_config_v1.cfg
+INFO: [HLS 200-1465] Applying config ini 'syn.file=knn_v1.cpp' from /home/che03/CHE/fpga/hls/hls_config_v1.cfg(8)
+INFO: [HLS 200-10] Adding design file '/home/che03/CHE/fpga/hls/knn_v1.cpp' to the project
+INFO: [HLS 200-1465] Applying config ini 'tb.file=tb_knn.cpp' from /home/che03/CHE/fpga/hls/hls_config_v1.cfg(11)
+INFO: [HLS 200-10] Adding test bench file '/home/che03/CHE/fpga/hls/tb_knn.cpp' to the project
+INFO: [HLS 200-1465] Applying config ini 'tb.file=knn_v0.cpp' from /home/che03/CHE/fpga/hls/hls_config_v1.cfg(12)
+INFO: [HLS 200-10] Adding test bench file '/home/che03/CHE/fpga/hls/knn_v0.cpp' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.top=knn_v1' from /home/che03/CHE/fpga/hls/hls_config_v1.cfg(9)
+INFO: [HLS 200-1465] Applying config ini 'flow_target=vivado' from /home/che03/CHE/fpga/hls/hls_config_v1.cfg(4)
+INFO: [HLS 200-1505] Using flow_target 'vivado'
+Resolution: For help on HLS 200-1505 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2025.1%20English&url=ug1448-hls-guidance&resourceid=200-1505.html
+INFO: [HLS 200-1465] Applying config ini 'part=xc7z020clg484-1' from /home/che03/CHE/fpga/hls/hls_config_v1.cfg(1)
+INFO: [HLS 200-1611] Setting target device to 'xc7z020-clg484-1'
+INFO: [HLS 200-1465] Applying config ini 'clock=10ns' from /home/che03/CHE/fpga/hls/hls_config_v1.cfg(5)
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 10ns.
+INFO: [HLS 200-1465] Applying config ini 'clock_uncertainty=12%' from /home/che03/CHE/fpga/hls/hls_config_v1.cfg(6)
+INFO: [SYN 201-201] Setting up clock 'default' with an uncertainty of 1.2ns.
+INFO: [HLS 200-1465] Applying config ini 'csim.code_analyzer=false' from /home/che03/CHE/fpga/hls/hls_config_v1.cfg(13)
+INFO: [HLS 200-1465] Applying config ini 'package.output.format=ip_catalog' from /home/che03/CHE/fpga/hls/hls_config_v1.cfg(17)
+INFO: [HLS 200-1465] Applying config ini 'syn.interface.m_axi_addr64=0' from /home/che03/CHE/fpga/hls/hls_config_v1.cfg(15)
+INFO: [HLS 200-2176] Writing Vitis IDE component file /home/che03/CHE/fpga/hls/knn_v1_hls/vitis-comp.json
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [SIM 211-4] CSIM will launch CLANG as the compiler.
+INFO: [HLS 200-2036] Building debug C Simulation binaries
+   Compiling ../../../../knn_v0.cpp in debug mode
+   Compiling ../../../../tb_knn.cpp in debug mode
+   Compiling ../../../../knn_v1.cpp in debug mode
+   Generating csim.exe
+knn HLS testbench: D=43  DROW=44  VEC=2  W=22  n=4336  m=1082  classes=6  quirk=1
+  reference (baseline)   checksum = 11642661384150541952   accuracy on synthetic clusters = 100.00 %
+  knn_v0                 mismatches = 0 (special queries: 0)   checksum = 11642661384150541952   OK
+  knn_v1 (batch)         mismatches = 0 (special queries: 0)   checksum = 11642661384150541952   OK
+  knn_v1 (streaming)     mismatches = 0 (special queries: 0)   checksum = 11642661384150541952   OK
+TEST PASSED
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 103214144
+INFO: [SIM 211-1] CSim done with 0 errors.
+INFO: [SIM 211-3] *************** CSIM finish ***************
+INFO: [HLS 200-112] Total CPU user time: 90.6 seconds. Total CPU system time: 0.68 seconds. Total elapsed time: 92.27 seconds; peak allocated memory: 256.836 MB.
+INFO: [vitis-run 60-791] Total elapsed time: 0h 1m 36s

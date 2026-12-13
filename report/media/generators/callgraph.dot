@@ -1,0 +1,27 @@
+digraph callgraph {
+  graph [rankdir=TB, fontname="Helvetica", fontsize=11, labelloc=b, nodesep=0.5, ranksep=0.65,
+         label="Call graph of the original program (V0: serial, -O2) - WISDM, K=3, double\n\nNode: gprof self-time share (prof_w_k3.log, -pg -fno-inline, 20 passes).  Edge: calls per pass (gcov, 1 pass = 3163 queries;\ngprof counts 63,260 = 20 x 3163).\nInclusive share = gprof total time per call x calls / profile total (derived). Timer and output helpers (20 calls each, one per pass)\nand C-library calls are omitted."];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, fillcolor="#f2f2f2"];
+  edge [fontname="Helvetica", fontsize=10];
+
+  main  [label="main\nself 0.07%"];
+  norm  [label="minmax_normalize_point\nself 0.00%"];
+  clf   [label="knn_classifyinstance_3\nself 0.00%\ninclusive 99.9% (derived)"];
+  get3  [label="get_3_NN\nself 96.56%\ninclusive 99.9% (derived)", fillcolor="#f4a6a0", penwidth=2];
+  sel   [label="select_3_nearest\nself 3.36%", fillcolor="#f9d29c"];
+  cpy   [label="copy_3_nearest\nself 0.00%"];
+  vote  [label="plurality_voting_3\nself 0.00%"];
+
+  main -> norm [label="3163"];
+  main -> clf  [label="3163"];
+  clf  -> get3 [label="3163"];
+  clf  -> vote [label="3163"];
+  get3 -> sel  [label="3163"];
+  get3 -> cpy  [label="3163"];
+
+  subgraph cluster_offload {
+    label="offload candidate: 99.9% of gprof time (derived: 96.56 + 3.36)";
+    labeljust=l; style=dashed; color="#c0392b"; fontcolor="#c0392b"; fontname="Helvetica"; fontsize=11;
+    get3; sel; cpy;
+  }
+}

@@ -1,0 +1,12 @@
+knn_v3 TB: TW=16 DECS=4 NQ=64 PORTS=1 D=43, synthetic data, n=2001 m=301, 11 training words/row, 11 query words/row
+reference   : accuracy 84.05% on these 301 queries, checksum 06ac0e2920f5302c
+knn_v3 batch: 0 of 301 classes differ, checksum 06ac0e2920f5302c
+knn_v3 NQ   : 0 of 301 differ;  one query per call: 0 of 40 differ
+PASS
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 110055
+knn_v3 TB: TW=16 DECS=4 NQ=64 PORTS=1 D=43, real data, n=7383 m=3163, 11 training words/row, 11 query words/row
+reference   : accuracy 74.99% on these 3163 queries, checksum c80b5e6030cfafc9
+knn_v3 batch: 0 of 3163 classes differ, checksum c80b5e6030cfafc9
+knn_v3 NQ   : 0 of 192 differ;  one query per call: 0 of 10 differ
+PASS
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 4060650

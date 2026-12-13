@@ -1,0 +1,12 @@
+Flat profile:
+
+Each sample counts as 0.01 seconds.
+  %   cumulative   self              self     total           
+ time   seconds   seconds    calls  us/call  us/call  name    
+ 89.13      6.56     6.56 467055963     0.01     0.01  knn_distance_ea_constprop_0
+ 10.73      7.35     0.79    63261    12.49   116.19  get_3_NN
+  0.14      7.36     0.01                             _init
+  0.00      7.36     0.00    63261     0.00   116.19  knn_classifyinstance_3
+  0.00      7.36     0.00    63261     0.00     0.00  minmax_normalize_point
+  0.00      7.36     0.00    63261     0.00     0.00  plurality_voting_3
+  0.00      7.36     0.00       20     0.00     0.00  calc_delta_ms_isra_0

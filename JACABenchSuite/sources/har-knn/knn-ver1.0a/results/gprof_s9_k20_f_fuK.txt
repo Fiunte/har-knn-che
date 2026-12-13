@@ -1,0 +1,12 @@
+Flat profile:
+
+Each sample counts as 0.01 seconds.
+  %   cumulative   self              self     total           
+ time   seconds   seconds    calls  us/call  us/call  name    
+ 96.57     10.14    10.14    63261   160.29   163.92  get_k_NN
+  2.19     10.37     0.23 467055963     0.00     0.00  kc_push_constprop_0
+  1.14     10.49     0.12                             _init
+  0.10     10.50     0.01    63261     0.16     0.16  plurality_voting
+  0.00     10.50     0.00    63261     0.00     0.00  kc_finish_k_constprop_0
+  0.00     10.50     0.00    63261     0.00     0.00  kc_init_constprop_0
+  0.00     10.50     0.00    63261     0.00   164.08  knn_classifyinstance

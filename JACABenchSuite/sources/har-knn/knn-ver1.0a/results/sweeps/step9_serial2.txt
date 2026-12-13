@@ -1,0 +1,15 @@
+Vbest median_s=0.202052
+Vfused_fixnf median_s=0.130818
+Vfused_pad median_s=0.140933
+Vfused_fixnf_r2 median_s=0.122680
+Vfused_pad_r2 median_s=0.130139
+Vbest median_s=0.203150
+Vfused_fixnf median_s=0.140237
+Vfused_pad median_s=0.134026
+Vfused_fixnf_r2 median_s=0.121468
+Vfused_pad_r2 median_s=0.132669
+Vbest median_s=0.194716
+Vfused_fixnf median_s=0.128343
+Vfused_pad median_s=0.137659
+Vfused_fixnf_r2 median_s=0.125236
+Vfused_pad_r2 median_s=0.129913

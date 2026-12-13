@@ -1,0 +1,16 @@
+csim t16q56l8: 2 of 2 PASS
+hls t16q56l8 exit 0
+|Total            |       18|  213|   35632|  88354|    0|
+    |  Clock |  Target  | Estimated| Uncertainty|
+    |ap_clk  |  10.00 ns|  9.275 ns|     1.20 ns|
+|ap_clk                  |   in|    1|  ap_ctrl_hs|        knn_v3|  return value|
+knn_v3_t16q56l8_hls/hls/impl/ip/xilinx_com_hls_knn_v3_1_0.zip
+#     puts "BUILD_FAILED: impl_1 status = [get_property STATUS [get_runs impl_1]]"
+# puts "WNS_NS: $wns"
+WNS_NS: -0.529
+# puts "FMAX_MHZ: [format %.1f [expr {1000.0 / (1000.0 / $fclk - $wns)}]]"
+FMAX_MHZ: 95.0
+# puts "BUILD_OK"
+BUILD_OK
+|     knn_v3_0                                                                                     |                                                                                    design_1_knn_v3_0_0 |      35680 |      31903 |    3584 |  193 | 28496 |      5 |      1 |        211 |
+V3LUT DONE

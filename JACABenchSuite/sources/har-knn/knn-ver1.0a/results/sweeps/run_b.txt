@@ -1,0 +1,17 @@
+All statically initialized from data in files
+Executing kNN...
+kNN done.
+
+HAR: number of features = 43
+HAR: number of classes = 6
+kNN: k = 3
+kNN: number of training instances = 7383
+kNN: number of testing instances = 3163
+kNN: data type used = double
+kNN: number of classified instances = 3163
+kNN: number of classifications wrong = 791
+kNN: number of classifications right = 2372
+kNN: accuracy = 74.99 %
+
+kNN: class checksum = 14414718799558193097
+RESULT passes=3 median_s=0.703856 min_s=0.683409 mean_s=0.715136 sd_s=0.031536 throughput=4493.82 fail=791 checksum=14414718799558193097

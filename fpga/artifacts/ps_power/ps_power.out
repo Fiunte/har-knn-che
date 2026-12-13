@@ -1,0 +1,1126 @@
+
+****** Vivado v2025.1.1 (64-bit)
+  **** SW Build 6233196 on Thu Sep 11 21:27:11 MDT 2025
+  **** IP Build 6232796 on Fri Sep 12 01:46:16 MDT 2025
+  **** SharedData Build 6233195 on Thu Sep 11 17:56:43 MDT 2025
+  **** Start of session at: Sat Dec 12 14:11:16 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source scripts/ps_power.tcl
+# set out [lindex $argv 0]
+# file mkdir $out
+# foreach f {667 333 222 111} {
+#     create_project ps $out/ps -part xc7z020clg484-1 -force
+#     set_property board_part em.avnet.com:zed:part0:1.4 [current_project]
+#     create_bd_design design_1
+#     set ps [create_bd_cell -type ip -vlnv xilinx.com:ip:processing_system7 processing_system7_0]
+#     apply_bd_automation -rule xilinx.com:bd_rule:processing_system7 \
+#         -config {make_external "FIXED_IO, DDR" apply_board_preset "1" Master "Disable" Slave "Disable"} $ps
+#     set_property CONFIG.PCW_USE_M_AXI_GP0 {0} $ps                 ;# no PL: no GP0 clock to connect
+#     set_property CONFIG.PCW_APU_PERIPHERAL_FREQMHZ $f $ps
+#     set act [get_property CONFIG.PCW_ACT_APU_PERIPHERAL_FREQMHZ $ps]
+#     validate_bd_design
+#     save_bd_design
+#     set wrapper [make_wrapper -files [get_files design_1.bd] -top]
+#     add_files -norecurse $wrapper
+#     set_property top design_1_wrapper [current_fileset]
+#     launch_runs synth_1 -jobs 4
+#     wait_on_run synth_1
+#     open_run synth_1
+#     report_power -file $out/power_$f.rpt
+#     set p [report_power -return_string]
+#     regexp {\|\s*PS7\s*\|\s*([0-9.]+)} $p -> ps7
+#     regexp {Total On-Chip Power \(W\)\s*\|\s*([0-9.]+)} $p -> tot
+#     puts "PSPOWER $f $act $ps7 $tot"
+#     close_project
+# }
+Wrote  : </home/che03/CHE/fpga/vivado_pspower/ps/ps.srcs/sources_1/bd/design_1/design_1.bd> 
+WARNING: [BD 5-700] No address spaces matched 'get_bd_addr_spaces -of_objects /processing_system7_0 -filter {path == /processing_system7_0/Data}'
+WARNING: [BD 5-699] No address segments matched 'get_bd_addr_segs -of_objects {}'
+Wrote  : </home/che03/CHE/fpga/vivado_pspower/ps/ps.srcs/sources_1/bd/design_1/design_1.bd> 
+INFO: [BD 41-1662] The design 'design_1.bd' is already validated. Therefore parameter propagation will not be re-run.
+Verilog Output written to : /home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/synth/design_1.v
+Verilog Output written to : /home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/sim/design_1.v
+Verilog Output written to : /home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/hdl/design_1_wrapper.v
+INFO: [BD 41-1662] The design 'design_1.bd' is already validated. Therefore parameter propagation will not be re-run.
+Verilog Output written to : /home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/synth/design_1.v
+Verilog Output written to : /home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/sim/design_1.v
+Verilog Output written to : /home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/hdl/design_1_wrapper.v
+INFO: [BD 41-1029] Generation completed for the IP Integrator block processing_system7_0 .
+Exporting to file /home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/hw_handoff/design_1.hwh
+Generated Hardware Definition File /home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/synth/design_1.hwdef
+WARNING: [Vivado 12-7122] Auto Incremental Compile:: No reference checkpoint was found in run synth_1. Auto-incremental flow will not be run, the standard flow will be run instead.
+[Sat Dec 12 14:11:37 2026] Launched design_1_processing_system7_0_0_synth_1...
+Run output will be captured here: /home/che03/CHE/fpga/vivado_pspower/ps/ps.runs/design_1_processing_system7_0_0_synth_1/runme.log
+[Sat Dec 12 14:11:37 2026] Launched synth_1...
+Run output will be captured here: /home/che03/CHE/fpga/vivado_pspower/ps/ps.runs/synth_1/runme.log
+launch_runs: Time (s): cpu = 00:00:14 ; elapsed = 00:00:15 . Memory (MB): peak = 1783.129 ; gain = 63.023 ; free physical = 23546 ; free virtual = 45440
+[Sat Dec 12 14:11:37 2026] Waiting for synth_1 to finish...
+
+*** Running vivado
+    with args -log design_1_wrapper.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source design_1_wrapper.tcl
+
+
+****** Vivado v2025.1.1 (64-bit)
+  **** SW Build 6233196 on Thu Sep 11 21:27:11 MDT 2025
+  **** IP Build 6232796 on Fri Sep 12 01:46:16 MDT 2025
+  **** SharedData Build 6233195 on Thu Sep 11 17:56:43 MDT 2025
+  **** Start of session at: Sat Dec 12 14:12:28 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source design_1_wrapper.tcl -notrace
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/home/cadmgr/xilinx/2025.1.1/data/ip'.
+Command: synth_design -top design_1_wrapper -part xc7z020clg484-1
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7z020'
+INFO: [Device 21-403] Loading part xc7z020clg484-1
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 7 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 622705
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 2197.281 ; gain = 437.730 ; free physical = 22755 ; free virtual = 44659
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'design_1_wrapper' [/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/hdl/design_1_wrapper.v:13]
+INFO: [Synth 8-6157] synthesizing module 'design_1' [/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/synth/design_1.v:13]
+INFO: [Synth 8-6157] synthesizing module 'design_1_processing_system7_0_0' [/home/che03/CHE/fpga/vivado_pspower/ps/ps.runs/synth_1/.Xil/Vivado-622469-micro-03/realtime/design_1_processing_system7_0_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'design_1_processing_system7_0_0' (0#1) [/home/che03/CHE/fpga/vivado_pspower/ps/ps.runs/synth_1/.Xil/Vivado-622469-micro-03/realtime/design_1_processing_system7_0_0_stub.v:6]
+WARNING: [Synth 8-7071] port 'TTC0_WAVE0_OUT' of module 'design_1_processing_system7_0_0' is unconnected for instance 'processing_system7_0' [/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/synth/design_1.v:80]
+WARNING: [Synth 8-7071] port 'TTC0_WAVE1_OUT' of module 'design_1_processing_system7_0_0' is unconnected for instance 'processing_system7_0' [/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/synth/design_1.v:80]
+WARNING: [Synth 8-7071] port 'TTC0_WAVE2_OUT' of module 'design_1_processing_system7_0_0' is unconnected for instance 'processing_system7_0' [/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/synth/design_1.v:80]
+WARNING: [Synth 8-7071] port 'USB0_PORT_INDCTL' of module 'design_1_processing_system7_0_0' is unconnected for instance 'processing_system7_0' [/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/synth/design_1.v:80]
+WARNING: [Synth 8-7071] port 'USB0_VBUS_PWRSELECT' of module 'design_1_processing_system7_0_0' is unconnected for instance 'processing_system7_0' [/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/synth/design_1.v:80]
+WARNING: [Synth 8-7071] port 'FCLK_CLK0' of module 'design_1_processing_system7_0_0' is unconnected for instance 'processing_system7_0' [/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/synth/design_1.v:80]
+WARNING: [Synth 8-7071] port 'FCLK_RESET0_N' of module 'design_1_processing_system7_0_0' is unconnected for instance 'processing_system7_0' [/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/synth/design_1.v:80]
+WARNING: [Synth 8-7023] instance 'processing_system7_0' of module 'design_1_processing_system7_0_0' has 29 connections declared, but only 22 given [/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/synth/design_1.v:80]
+INFO: [Synth 8-6155] done synthesizing module 'design_1' (0#1) [/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/synth/design_1.v:13]
+INFO: [Synth 8-6155] done synthesizing module 'design_1_wrapper' (0#1) [/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/hdl/design_1_wrapper.v:13]
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 2269.250 ; gain = 509.699 ; free physical = 22470 ; free virtual = 44375
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 2287.062 ; gain = 527.512 ; free physical = 22446 ; free virtual = 44351
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 2287.062 ; gain = 527.512 ; free physical = 22446 ; free virtual = 44351
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2287.062 ; gain = 0.000 ; free physical = 22444 ; free virtual = 44349
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/ip/design_1_processing_system7_0_0/design_1_processing_system7_0_0/design_1_processing_system7_0_0_in_context.xdc] for cell 'design_1_i/processing_system7_0'
+Finished Parsing XDC File [/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/ip/design_1_processing_system7_0_0/design_1_processing_system7_0_0/design_1_processing_system7_0_0_in_context.xdc] for cell 'design_1_i/processing_system7_0'
+Parsing XDC File [/home/che03/CHE/fpga/vivado_pspower/ps/ps.runs/synth_1/dont_touch.xdc]
+Finished Parsing XDC File [/home/che03/CHE/fpga/vivado_pspower/ps/ps.runs/synth_1/dont_touch.xdc]
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2335.988 ; gain = 0.000 ; free physical = 22200 ; free virtual = 44105
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2336.023 ; gain = 0.000 ; free physical = 22190 ; free virtual = 44094
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 2336.023 ; gain = 576.473 ; free physical = 21888 ; free virtual = 43797
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7z020clg484-1
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 2343.992 ; gain = 584.441 ; free physical = 21888 ; free virtual = 43797
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:10 ; elapsed = 00:00:11 . Memory (MB): peak = 2343.992 ; gain = 584.441 ; free physical = 21866 ; free virtual = 43775
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:10 ; elapsed = 00:00:11 . Memory (MB): peak = 2343.992 ; gain = 584.441 ; free physical = 21865 ; free virtual = 43775
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 220 (col length:60)
+BRAMs: 280 (col length: RAMB18 60 RAMB36 30)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:12 ; elapsed = 00:00:12 . Memory (MB): peak = 2343.992 ; gain = 584.441 ; free physical = 21822 ; free virtual = 43737
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:16 ; elapsed = 00:00:17 . Memory (MB): peak = 2439.992 ; gain = 680.441 ; free physical = 22518 ; free virtual = 44437
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:16 ; elapsed = 00:00:17 . Memory (MB): peak = 2439.992 ; gain = 680.441 ; free physical = 22518 ; free virtual = 44437
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:16 ; elapsed = 00:00:17 . Memory (MB): peak = 2450.008 ; gain = 690.457 ; free physical = 22510 ; free virtual = 44428
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:19 ; elapsed = 00:00:19 . Memory (MB): peak = 2621.820 ; gain = 862.270 ; free physical = 22351 ; free virtual = 44269
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:19 ; elapsed = 00:00:19 . Memory (MB): peak = 2621.820 ; gain = 862.270 ; free physical = 22351 ; free virtual = 44269
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:19 ; elapsed = 00:00:19 . Memory (MB): peak = 2621.820 ; gain = 862.270 ; free physical = 22351 ; free virtual = 44269
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:19 ; elapsed = 00:00:19 . Memory (MB): peak = 2621.820 ; gain = 862.270 ; free physical = 22351 ; free virtual = 44269
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:19 ; elapsed = 00:00:19 . Memory (MB): peak = 2621.820 ; gain = 862.270 ; free physical = 22351 ; free virtual = 44269
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:19 ; elapsed = 00:00:19 . Memory (MB): peak = 2621.820 ; gain = 862.270 ; free physical = 22351 ; free virtual = 44269
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++------+--------------------------------+----------+
+|      |BlackBox name                   |Instances |
++------+--------------------------------+----------+
+|1     |design_1_processing_system7_0_0 |         1|
++------+--------------------------------+----------+
+
+Report Cell Usage: 
++------+------------------------------+------+
+|      |Cell                          |Count |
++------+------------------------------+------+
+|1     |design_1_processing_system7_0 |     1|
++------+------------------------------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:19 ; elapsed = 00:00:19 . Memory (MB): peak = 2621.820 ; gain = 862.270 ; free physical = 22351 ; free virtual = 44269
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 1 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:17 ; elapsed = 00:00:18 . Memory (MB): peak = 2621.820 ; gain = 813.309 ; free physical = 22350 ; free virtual = 44269
+Synthesis Optimization Complete : Time (s): cpu = 00:00:19 ; elapsed = 00:00:19 . Memory (MB): peak = 2621.828 ; gain = 862.270 ; free physical = 22350 ; free virtual = 44269
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2621.828 ; gain = 0.000 ; free physical = 22350 ; free virtual = 44269
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2621.828 ; gain = 0.000 ; free physical = 22518 ; free virtual = 44436
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Synth Design complete | Checksum: e44d938b
+INFO: [Common 17-83] Releasing license: Synthesis
+21 Infos, 9 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:27 ; elapsed = 00:00:25 . Memory (MB): peak = 2621.855 ; gain = 1041.309 ; free physical = 22517 ; free virtual = 44436
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 1796.118; main = 1796.118; forked = 278.977
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 3319.496; main = 2621.824; forked = 983.504
+INFO: [Common 17-1381] The checkpoint '/home/che03/CHE/fpga/vivado_pspower/ps/ps.runs/synth_1/design_1_wrapper.dcp' has been generated.
+INFO: [Vivado 12-24828] Executing command : report_utilization -file design_1_wrapper_utilization_synth.rpt -pb design_1_wrapper_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Sat Dec 12 14:12:57 2026...
+[Sat Dec 12 14:13:17 2026] synth_1 finished
+wait_on_runs: Time (s): cpu = 00:01:17 ; elapsed = 00:01:40 . Memory (MB): peak = 1783.129 ; gain = 0.000 ; free physical = 24173 ; free virtual = 46086
+Design is defaulting to impl run constrset: constrs_1
+Design is defaulting to synth run part: xc7z020clg484-1
+INFO: [Device 21-403] Loading part xc7z020clg484-1
+INFO: [Project 1-5699] Read binary netlist with skipMacroContent - 1
+INFO: [Project 1-454] Reading design checkpoint '/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/ip/design_1_processing_system7_0_0/design_1_processing_system7_0_0.dcp' for cell 'design_1_i/processing_system7_0'
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 1941.934 ; gain = 0.000 ; free physical = 23975 ; free virtual = 45888
+INFO: [Project 1-479] Netlist was created with Vivado 2025.1.1
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Parsing XDC File [/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/ip/design_1_processing_system7_0_0/design_1_processing_system7_0_0.xdc] for cell 'design_1_i/processing_system7_0/inst'
+Finished Parsing XDC File [/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/ip/design_1_processing_system7_0_0/design_1_processing_system7_0_0.xdc] for cell 'design_1_i/processing_system7_0/inst'
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2081.387 ; gain = 0.000 ; free physical = 23865 ; free virtual = 45778
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Command: report_power -file vivado_pspower/power_667.rpt
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Running Vector-less Activity Propagation...
+
+Finished Running Vector-less Activity Propagation
+11 Infos, 3 Warnings, 0 Critical Warnings and 0 Errors encountered.
+report_power completed successfully
+Command: report_power -return_string
+Running Vector-less Activity Propagation...
+
+Finished Running Vector-less Activity Propagation
+11 Infos, 3 Warnings, 0 Critical Warnings and 0 Errors encountered.
+report_power completed successfully
+PSPOWER 667 666.666687 1.527 1.668
+Wrote  : </home/che03/CHE/fpga/vivado_pspower/ps/ps.srcs/sources_1/bd/design_1/design_1.bd> 
+WARNING: [BD 5-700] No address spaces matched 'get_bd_addr_spaces -of_objects /processing_system7_0 -filter {path == /processing_system7_0/Data}'
+WARNING: [BD 5-699] No address segments matched 'get_bd_addr_segs -of_objects {}'
+Wrote  : </home/che03/CHE/fpga/vivado_pspower/ps/ps.srcs/sources_1/bd/design_1/design_1.bd> 
+INFO: [BD 41-1662] The design 'design_1.bd' is already validated. Therefore parameter propagation will not be re-run.
+Verilog Output written to : /home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/synth/design_1.v
+Verilog Output written to : /home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/sim/design_1.v
+Verilog Output written to : /home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/hdl/design_1_wrapper.v
+INFO: [BD 41-1662] The design 'design_1.bd' is already validated. Therefore parameter propagation will not be re-run.
+Verilog Output written to : /home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/synth/design_1.v
+Verilog Output written to : /home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/sim/design_1.v
+Verilog Output written to : /home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/hdl/design_1_wrapper.v
+INFO: [BD 41-1029] Generation completed for the IP Integrator block processing_system7_0 .
+Exporting to file /home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/hw_handoff/design_1.hwh
+Generated Hardware Definition File /home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/synth/design_1.hwdef
+WARNING: [Vivado 12-7122] Auto Incremental Compile:: No reference checkpoint was found in run synth_1. Auto-incremental flow will not be run, the standard flow will be run instead.
+[Sat Dec 12 14:13:44 2026] Launched design_1_processing_system7_0_0_synth_1...
+Run output will be captured here: /home/che03/CHE/fpga/vivado_pspower/ps/ps.runs/design_1_processing_system7_0_0_synth_1/runme.log
+[Sat Dec 12 14:13:44 2026] Launched synth_1...
+Run output will be captured here: /home/che03/CHE/fpga/vivado_pspower/ps/ps.runs/synth_1/runme.log
+launch_runs: Time (s): cpu = 00:00:13 ; elapsed = 00:00:13 . Memory (MB): peak = 2697.406 ; gain = 0.000 ; free physical = 23386 ; free virtual = 45298
+[Sat Dec 12 14:13:44 2026] Waiting for synth_1 to finish...
+
+*** Running vivado
+    with args -log design_1_wrapper.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source design_1_wrapper.tcl
+
+
+****** Vivado v2025.1.1 (64-bit)
+  **** SW Build 6233196 on Thu Sep 11 21:27:11 MDT 2025
+  **** IP Build 6232796 on Fri Sep 12 01:46:16 MDT 2025
+  **** SharedData Build 6233195 on Thu Sep 11 17:56:43 MDT 2025
+  **** Start of session at: Sat Dec 12 14:14:35 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source design_1_wrapper.tcl -notrace
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/home/cadmgr/xilinx/2025.1.1/data/ip'.
+Command: synth_design -top design_1_wrapper -part xc7z020clg484-1
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7z020'
+INFO: [Device 21-403] Loading part xc7z020clg484-1
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 7 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 629617
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 2197.445 ; gain = 435.762 ; free physical = 21639 ; free virtual = 43561
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'design_1_wrapper' [/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/hdl/design_1_wrapper.v:13]
+INFO: [Synth 8-6157] synthesizing module 'design_1' [/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/synth/design_1.v:13]
+INFO: [Synth 8-6157] synthesizing module 'design_1_processing_system7_0_0' [/home/che03/CHE/fpga/vivado_pspower/ps/ps.runs/synth_1/.Xil/Vivado-629022-micro-03/realtime/design_1_processing_system7_0_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'design_1_processing_system7_0_0' (0#1) [/home/che03/CHE/fpga/vivado_pspower/ps/ps.runs/synth_1/.Xil/Vivado-629022-micro-03/realtime/design_1_processing_system7_0_0_stub.v:6]
+WARNING: [Synth 8-7071] port 'TTC0_WAVE0_OUT' of module 'design_1_processing_system7_0_0' is unconnected for instance 'processing_system7_0' [/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/synth/design_1.v:80]
+WARNING: [Synth 8-7071] port 'TTC0_WAVE1_OUT' of module 'design_1_processing_system7_0_0' is unconnected for instance 'processing_system7_0' [/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/synth/design_1.v:80]
+WARNING: [Synth 8-7071] port 'TTC0_WAVE2_OUT' of module 'design_1_processing_system7_0_0' is unconnected for instance 'processing_system7_0' [/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/synth/design_1.v:80]
+WARNING: [Synth 8-7071] port 'USB0_PORT_INDCTL' of module 'design_1_processing_system7_0_0' is unconnected for instance 'processing_system7_0' [/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/synth/design_1.v:80]
+WARNING: [Synth 8-7071] port 'USB0_VBUS_PWRSELECT' of module 'design_1_processing_system7_0_0' is unconnected for instance 'processing_system7_0' [/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/synth/design_1.v:80]
+WARNING: [Synth 8-7071] port 'FCLK_CLK0' of module 'design_1_processing_system7_0_0' is unconnected for instance 'processing_system7_0' [/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/synth/design_1.v:80]
+WARNING: [Synth 8-7071] port 'FCLK_RESET0_N' of module 'design_1_processing_system7_0_0' is unconnected for instance 'processing_system7_0' [/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/synth/design_1.v:80]
+WARNING: [Synth 8-7023] instance 'processing_system7_0' of module 'design_1_processing_system7_0_0' has 29 connections declared, but only 22 given [/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/synth/design_1.v:80]
+INFO: [Synth 8-6155] done synthesizing module 'design_1' (0#1) [/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/synth/design_1.v:13]
+INFO: [Synth 8-6155] done synthesizing module 'design_1_wrapper' (0#1) [/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/hdl/design_1_wrapper.v:13]
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:04 ; elapsed = 00:00:05 . Memory (MB): peak = 2269.414 ; gain = 507.730 ; free physical = 21389 ; free virtual = 43311
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:04 ; elapsed = 00:00:05 . Memory (MB): peak = 2287.227 ; gain = 525.543 ; free physical = 21372 ; free virtual = 43294
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:04 ; elapsed = 00:00:05 . Memory (MB): peak = 2287.227 ; gain = 525.543 ; free physical = 21372 ; free virtual = 43294
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2287.227 ; gain = 0.000 ; free physical = 21370 ; free virtual = 43292
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/ip/design_1_processing_system7_0_0/design_1_processing_system7_0_0/design_1_processing_system7_0_0_in_context.xdc] for cell 'design_1_i/processing_system7_0'
+Finished Parsing XDC File [/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/ip/design_1_processing_system7_0_0/design_1_processing_system7_0_0/design_1_processing_system7_0_0_in_context.xdc] for cell 'design_1_i/processing_system7_0'
+Parsing XDC File [/home/che03/CHE/fpga/vivado_pspower/ps/ps.runs/synth_1/dont_touch.xdc]
+Finished Parsing XDC File [/home/che03/CHE/fpga/vivado_pspower/ps/ps.runs/synth_1/dont_touch.xdc]
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2336.152 ; gain = 0.000 ; free physical = 21209 ; free virtual = 43131
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2336.188 ; gain = 0.000 ; free physical = 21207 ; free virtual = 43129
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 2336.188 ; gain = 574.504 ; free physical = 21005 ; free virtual = 42931
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7z020clg484-1
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 2344.156 ; gain = 582.473 ; free physical = 21004 ; free virtual = 42930
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 2344.156 ; gain = 582.473 ; free physical = 20996 ; free virtual = 42923
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 2344.156 ; gain = 582.473 ; free physical = 21008 ; free virtual = 42936
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 220 (col length:60)
+BRAMs: 280 (col length: RAMB18 60 RAMB36 30)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:11 ; elapsed = 00:00:12 . Memory (MB): peak = 2344.156 ; gain = 582.473 ; free physical = 21111 ; free virtual = 43047
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:16 ; elapsed = 00:00:16 . Memory (MB): peak = 2439.156 ; gain = 677.473 ; free physical = 21712 ; free virtual = 43648
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:16 ; elapsed = 00:00:16 . Memory (MB): peak = 2440.156 ; gain = 678.473 ; free physical = 21712 ; free virtual = 43648
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:16 ; elapsed = 00:00:16 . Memory (MB): peak = 2449.172 ; gain = 687.488 ; free physical = 21703 ; free virtual = 43639
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:19 ; elapsed = 00:00:19 . Memory (MB): peak = 2620.984 ; gain = 859.301 ; free physical = 21537 ; free virtual = 43473
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:19 ; elapsed = 00:00:19 . Memory (MB): peak = 2620.984 ; gain = 859.301 ; free physical = 21537 ; free virtual = 43473
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:19 ; elapsed = 00:00:19 . Memory (MB): peak = 2620.984 ; gain = 859.301 ; free physical = 21537 ; free virtual = 43473
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:19 ; elapsed = 00:00:19 . Memory (MB): peak = 2620.984 ; gain = 859.301 ; free physical = 21537 ; free virtual = 43473
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:19 ; elapsed = 00:00:19 . Memory (MB): peak = 2620.984 ; gain = 859.301 ; free physical = 21537 ; free virtual = 43473
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:19 ; elapsed = 00:00:19 . Memory (MB): peak = 2620.984 ; gain = 859.301 ; free physical = 21537 ; free virtual = 43473
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++------+--------------------------------+----------+
+|      |BlackBox name                   |Instances |
++------+--------------------------------+----------+
+|1     |design_1_processing_system7_0_0 |         1|
++------+--------------------------------+----------+
+
+Report Cell Usage: 
++------+------------------------------+------+
+|      |Cell                          |Count |
++------+------------------------------+------+
+|1     |design_1_processing_system7_0 |     1|
++------+------------------------------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:19 ; elapsed = 00:00:19 . Memory (MB): peak = 2620.984 ; gain = 859.301 ; free physical = 21537 ; free virtual = 43473
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 1 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:17 ; elapsed = 00:00:18 . Memory (MB): peak = 2620.984 ; gain = 810.340 ; free physical = 21537 ; free virtual = 43473
+Synthesis Optimization Complete : Time (s): cpu = 00:00:19 ; elapsed = 00:00:19 . Memory (MB): peak = 2620.992 ; gain = 859.301 ; free physical = 21537 ; free virtual = 43473
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2620.992 ; gain = 0.000 ; free physical = 21537 ; free virtual = 43473
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2620.992 ; gain = 0.000 ; free physical = 21703 ; free virtual = 43639
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Synth Design complete | Checksum: e44d938b
+INFO: [Common 17-83] Releasing license: Synthesis
+21 Infos, 9 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:27 ; elapsed = 00:00:25 . Memory (MB): peak = 2621.020 ; gain = 1041.309 ; free physical = 21703 ; free virtual = 43639
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 1790.959; main = 1790.959; forked = 281.159
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 3319.660; main = 2620.988; forked = 983.504
+INFO: [Common 17-1381] The checkpoint '/home/che03/CHE/fpga/vivado_pspower/ps/ps.runs/synth_1/design_1_wrapper.dcp' has been generated.
+INFO: [Vivado 12-24828] Executing command : report_utilization -file design_1_wrapper_utilization_synth.rpt -pb design_1_wrapper_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Sat Dec 12 14:15:04 2026...
+[Sat Dec 12 14:15:24 2026] synth_1 finished
+wait_on_runs: Time (s): cpu = 00:01:18 ; elapsed = 00:01:41 . Memory (MB): peak = 2697.406 ; gain = 0.000 ; free physical = 23363 ; free virtual = 45294
+Design is defaulting to impl run constrset: constrs_1
+Design is defaulting to synth run part: xc7z020clg484-1
+INFO: [Project 1-5699] Read binary netlist with skipMacroContent - 1
+INFO: [Project 1-454] Reading design checkpoint '/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/ip/design_1_processing_system7_0_0/design_1_processing_system7_0_0.dcp' for cell 'design_1_i/processing_system7_0'
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2697.406 ; gain = 0.000 ; free physical = 23364 ; free virtual = 45294
+INFO: [Project 1-479] Netlist was created with Vivado 2025.1.1
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Parsing XDC File [/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/ip/design_1_processing_system7_0_0/design_1_processing_system7_0_0.xdc] for cell 'design_1_i/processing_system7_0/inst'
+Finished Parsing XDC File [/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/ip/design_1_processing_system7_0_0/design_1_processing_system7_0_0.xdc] for cell 'design_1_i/processing_system7_0/inst'
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2697.406 ; gain = 0.000 ; free physical = 23359 ; free virtual = 45290
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Command: report_power -file vivado_pspower/power_333.rpt
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Running Vector-less Activity Propagation...
+
+Finished Running Vector-less Activity Propagation
+10 Infos, 3 Warnings, 0 Critical Warnings and 0 Errors encountered.
+report_power completed successfully
+Command: report_power -return_string
+Running Vector-less Activity Propagation...
+
+Finished Running Vector-less Activity Propagation
+10 Infos, 3 Warnings, 0 Critical Warnings and 0 Errors encountered.
+report_power completed successfully
+PSPOWER 333 333.333344 1.389 1.526
+Wrote  : </home/che03/CHE/fpga/vivado_pspower/ps/ps.srcs/sources_1/bd/design_1/design_1.bd> 
+WARNING: [BD 5-700] No address spaces matched 'get_bd_addr_spaces -of_objects /processing_system7_0 -filter {path == /processing_system7_0/Data}'
+WARNING: [BD 5-699] No address segments matched 'get_bd_addr_segs -of_objects {}'
+Wrote  : </home/che03/CHE/fpga/vivado_pspower/ps/ps.srcs/sources_1/bd/design_1/design_1.bd> 
+INFO: [BD 41-1662] The design 'design_1.bd' is already validated. Therefore parameter propagation will not be re-run.
+Verilog Output written to : /home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/synth/design_1.v
+Verilog Output written to : /home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/sim/design_1.v
+Verilog Output written to : /home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/hdl/design_1_wrapper.v
+INFO: [BD 41-1662] The design 'design_1.bd' is already validated. Therefore parameter propagation will not be re-run.
+Verilog Output written to : /home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/synth/design_1.v
+Verilog Output written to : /home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/sim/design_1.v
+Verilog Output written to : /home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/hdl/design_1_wrapper.v
+INFO: [BD 41-1029] Generation completed for the IP Integrator block processing_system7_0 .
+Exporting to file /home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/hw_handoff/design_1.hwh
+Generated Hardware Definition File /home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/synth/design_1.hwdef
+WARNING: [Vivado 12-7122] Auto Incremental Compile:: No reference checkpoint was found in run synth_1. Auto-incremental flow will not be run, the standard flow will be run instead.
+[Sat Dec 12 14:15:48 2026] Launched design_1_processing_system7_0_0_synth_1...
+Run output will be captured here: /home/che03/CHE/fpga/vivado_pspower/ps/ps.runs/design_1_processing_system7_0_0_synth_1/runme.log
+[Sat Dec 12 14:15:48 2026] Launched synth_1...
+Run output will be captured here: /home/che03/CHE/fpga/vivado_pspower/ps/ps.runs/synth_1/runme.log
+launch_runs: Time (s): cpu = 00:00:13 ; elapsed = 00:00:14 . Memory (MB): peak = 2711.375 ; gain = 0.000 ; free physical = 23353 ; free virtual = 45282
+[Sat Dec 12 14:15:48 2026] Waiting for synth_1 to finish...
+
+*** Running vivado
+    with args -log design_1_wrapper.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source design_1_wrapper.tcl
+
+
+****** Vivado v2025.1.1 (64-bit)
+  **** SW Build 6233196 on Thu Sep 11 21:27:11 MDT 2025
+  **** IP Build 6232796 on Fri Sep 12 01:46:16 MDT 2025
+  **** SharedData Build 6233195 on Thu Sep 11 17:56:43 MDT 2025
+  **** Start of session at: Sat Dec 12 14:16:39 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source design_1_wrapper.tcl -notrace
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/home/cadmgr/xilinx/2025.1.1/data/ip'.
+Command: synth_design -top design_1_wrapper -part xc7z020clg484-1
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7z020'
+INFO: [Device 21-403] Loading part xc7z020clg484-1
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 7 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 634548
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:03 ; elapsed = 00:00:04 . Memory (MB): peak = 2197.277 ; gain = 435.730 ; free physical = 20591 ; free virtual = 42529
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'design_1_wrapper' [/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/hdl/design_1_wrapper.v:13]
+INFO: [Synth 8-6157] synthesizing module 'design_1' [/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/synth/design_1.v:13]
+INFO: [Synth 8-6157] synthesizing module 'design_1_processing_system7_0_0' [/home/che03/CHE/fpga/vivado_pspower/ps/ps.runs/synth_1/.Xil/Vivado-633429-micro-03/realtime/design_1_processing_system7_0_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'design_1_processing_system7_0_0' (0#1) [/home/che03/CHE/fpga/vivado_pspower/ps/ps.runs/synth_1/.Xil/Vivado-633429-micro-03/realtime/design_1_processing_system7_0_0_stub.v:6]
+WARNING: [Synth 8-7071] port 'TTC0_WAVE0_OUT' of module 'design_1_processing_system7_0_0' is unconnected for instance 'processing_system7_0' [/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/synth/design_1.v:80]
+WARNING: [Synth 8-7071] port 'TTC0_WAVE1_OUT' of module 'design_1_processing_system7_0_0' is unconnected for instance 'processing_system7_0' [/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/synth/design_1.v:80]
+WARNING: [Synth 8-7071] port 'TTC0_WAVE2_OUT' of module 'design_1_processing_system7_0_0' is unconnected for instance 'processing_system7_0' [/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/synth/design_1.v:80]
+WARNING: [Synth 8-7071] port 'USB0_PORT_INDCTL' of module 'design_1_processing_system7_0_0' is unconnected for instance 'processing_system7_0' [/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/synth/design_1.v:80]
+WARNING: [Synth 8-7071] port 'USB0_VBUS_PWRSELECT' of module 'design_1_processing_system7_0_0' is unconnected for instance 'processing_system7_0' [/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/synth/design_1.v:80]
+WARNING: [Synth 8-7071] port 'FCLK_CLK0' of module 'design_1_processing_system7_0_0' is unconnected for instance 'processing_system7_0' [/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/synth/design_1.v:80]
+WARNING: [Synth 8-7071] port 'FCLK_RESET0_N' of module 'design_1_processing_system7_0_0' is unconnected for instance 'processing_system7_0' [/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/synth/design_1.v:80]
+WARNING: [Synth 8-7023] instance 'processing_system7_0' of module 'design_1_processing_system7_0_0' has 29 connections declared, but only 22 given [/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/synth/design_1.v:80]
+INFO: [Synth 8-6155] done synthesizing module 'design_1' (0#1) [/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/synth/design_1.v:13]
+INFO: [Synth 8-6155] done synthesizing module 'design_1_wrapper' (0#1) [/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/hdl/design_1_wrapper.v:13]
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 2270.246 ; gain = 508.699 ; free physical = 20396 ; free virtual = 42338
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 2288.059 ; gain = 526.512 ; free physical = 20384 ; free virtual = 42325
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 2288.059 ; gain = 526.512 ; free physical = 20384 ; free virtual = 42325
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2288.059 ; gain = 0.000 ; free physical = 20384 ; free virtual = 42325
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/ip/design_1_processing_system7_0_0/design_1_processing_system7_0_0/design_1_processing_system7_0_0_in_context.xdc] for cell 'design_1_i/processing_system7_0'
+Finished Parsing XDC File [/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/ip/design_1_processing_system7_0_0/design_1_processing_system7_0_0/design_1_processing_system7_0_0_in_context.xdc] for cell 'design_1_i/processing_system7_0'
+Parsing XDC File [/home/che03/CHE/fpga/vivado_pspower/ps/ps.runs/synth_1/dont_touch.xdc]
+Finished Parsing XDC File [/home/che03/CHE/fpga/vivado_pspower/ps/ps.runs/synth_1/dont_touch.xdc]
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2336.984 ; gain = 0.000 ; free physical = 20340 ; free virtual = 42327
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2337.020 ; gain = 0.000 ; free physical = 20338 ; free virtual = 42324
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 2337.020 ; gain = 575.473 ; free physical = 21072 ; free virtual = 43064
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7z020clg484-1
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 2344.988 ; gain = 583.441 ; free physical = 21067 ; free virtual = 43059
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:10 ; elapsed = 00:00:11 . Memory (MB): peak = 2344.988 ; gain = 583.441 ; free physical = 21056 ; free virtual = 43048
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:10 ; elapsed = 00:00:11 . Memory (MB): peak = 2344.988 ; gain = 583.441 ; free physical = 21053 ; free virtual = 43046
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 220 (col length:60)
+BRAMs: 280 (col length: RAMB18 60 RAMB36 30)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:12 ; elapsed = 00:00:12 . Memory (MB): peak = 2344.988 ; gain = 583.441 ; free physical = 21044 ; free virtual = 43041
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:17 ; elapsed = 00:00:20 . Memory (MB): peak = 2439.988 ; gain = 678.441 ; free physical = 18969 ; free virtual = 40966
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:17 ; elapsed = 00:00:20 . Memory (MB): peak = 2439.988 ; gain = 678.441 ; free physical = 18969 ; free virtual = 40966
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:17 ; elapsed = 00:00:20 . Memory (MB): peak = 2449.004 ; gain = 687.457 ; free physical = 18960 ; free virtual = 40958
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:20 ; elapsed = 00:00:23 . Memory (MB): peak = 2621.816 ; gain = 860.270 ; free physical = 17941 ; free virtual = 39938
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:20 ; elapsed = 00:00:23 . Memory (MB): peak = 2621.816 ; gain = 860.270 ; free physical = 17941 ; free virtual = 39938
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:20 ; elapsed = 00:00:23 . Memory (MB): peak = 2621.816 ; gain = 860.270 ; free physical = 17938 ; free virtual = 39935
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:20 ; elapsed = 00:00:23 . Memory (MB): peak = 2621.816 ; gain = 860.270 ; free physical = 17937 ; free virtual = 39934
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:20 ; elapsed = 00:00:23 . Memory (MB): peak = 2621.816 ; gain = 860.270 ; free physical = 17936 ; free virtual = 39934
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:20 ; elapsed = 00:00:23 . Memory (MB): peak = 2621.816 ; gain = 860.270 ; free physical = 17936 ; free virtual = 39934
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++------+--------------------------------+----------+
+|      |BlackBox name                   |Instances |
++------+--------------------------------+----------+
+|1     |design_1_processing_system7_0_0 |         1|
++------+--------------------------------+----------+
+
+Report Cell Usage: 
++------+------------------------------+------+
+|      |Cell                          |Count |
++------+------------------------------+------+
+|1     |design_1_processing_system7_0 |     1|
++------+------------------------------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:20 ; elapsed = 00:00:23 . Memory (MB): peak = 2621.816 ; gain = 860.270 ; free physical = 17936 ; free virtual = 39934
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 1 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:18 ; elapsed = 00:00:22 . Memory (MB): peak = 2621.816 ; gain = 811.309 ; free physical = 17909 ; free virtual = 39906
+Synthesis Optimization Complete : Time (s): cpu = 00:00:20 ; elapsed = 00:00:23 . Memory (MB): peak = 2621.824 ; gain = 860.270 ; free physical = 17909 ; free virtual = 39906
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2621.824 ; gain = 0.000 ; free physical = 17906 ; free virtual = 39903
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2621.824 ; gain = 0.000 ; free physical = 16836 ; free virtual = 38834
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Synth Design complete | Checksum: e44d938b
+INFO: [Common 17-83] Releasing license: Synthesis
+21 Infos, 9 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:28 ; elapsed = 00:00:30 . Memory (MB): peak = 2621.852 ; gain = 1041.309 ; free physical = 16465 ; free virtual = 38462
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 1644.353; main = 1570.345; forked = 254.760
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 3432.512; main = 2621.820; forked = 983.504
+INFO: [Common 17-1381] The checkpoint '/home/che03/CHE/fpga/vivado_pspower/ps/ps.runs/synth_1/design_1_wrapper.dcp' has been generated.
+INFO: [Vivado 12-24828] Executing command : report_utilization -file design_1_wrapper_utilization_synth.rpt -pb design_1_wrapper_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Sat Dec 12 14:17:13 2026...
+[Sat Dec 12 14:17:33 2026] synth_1 finished
+wait_on_runs: Time (s): cpu = 00:01:19 ; elapsed = 00:01:45 . Memory (MB): peak = 2711.375 ; gain = 0.000 ; free physical = 16477 ; free virtual = 38479
+Design is defaulting to impl run constrset: constrs_1
+Design is defaulting to synth run part: xc7z020clg484-1
+INFO: [Project 1-5699] Read binary netlist with skipMacroContent - 1
+INFO: [Project 1-454] Reading design checkpoint '/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/ip/design_1_processing_system7_0_0/design_1_processing_system7_0_0.dcp' for cell 'design_1_i/processing_system7_0'
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2711.375 ; gain = 0.000 ; free physical = 16471 ; free virtual = 38473
+INFO: [Project 1-479] Netlist was created with Vivado 2025.1.1
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Parsing XDC File [/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/ip/design_1_processing_system7_0_0/design_1_processing_system7_0_0.xdc] for cell 'design_1_i/processing_system7_0/inst'
+Finished Parsing XDC File [/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/ip/design_1_processing_system7_0_0/design_1_processing_system7_0_0.xdc] for cell 'design_1_i/processing_system7_0/inst'
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2711.375 ; gain = 0.000 ; free physical = 16195 ; free virtual = 38197
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Command: report_power -file vivado_pspower/power_222.rpt
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Running Vector-less Activity Propagation...
+
+Finished Running Vector-less Activity Propagation
+10 Infos, 3 Warnings, 0 Critical Warnings and 0 Errors encountered.
+report_power completed successfully
+report_power: Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 2731.348 ; gain = 19.973 ; free physical = 16370 ; free virtual = 38374
+Command: report_power -return_string
+Running Vector-less Activity Propagation...
+
+Finished Running Vector-less Activity Propagation
+10 Infos, 3 Warnings, 0 Critical Warnings and 0 Errors encountered.
+report_power completed successfully
+PSPOWER 222 222.222229 1.343 1.479
+Wrote  : </home/che03/CHE/fpga/vivado_pspower/ps/ps.srcs/sources_1/bd/design_1/design_1.bd> 
+WARNING: [BD 5-700] No address spaces matched 'get_bd_addr_spaces -of_objects /processing_system7_0 -filter {path == /processing_system7_0/Data}'
+WARNING: [BD 5-699] No address segments matched 'get_bd_addr_segs -of_objects {}'
+Wrote  : </home/che03/CHE/fpga/vivado_pspower/ps/ps.srcs/sources_1/bd/design_1/design_1.bd> 
+INFO: [BD 41-1662] The design 'design_1.bd' is already validated. Therefore parameter propagation will not be re-run.
+Verilog Output written to : /home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/synth/design_1.v
+Verilog Output written to : /home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/sim/design_1.v
+Verilog Output written to : /home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/hdl/design_1_wrapper.v
+INFO: [BD 41-1662] The design 'design_1.bd' is already validated. Therefore parameter propagation will not be re-run.
+Verilog Output written to : /home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/synth/design_1.v
+Verilog Output written to : /home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/sim/design_1.v
+Verilog Output written to : /home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/hdl/design_1_wrapper.v
+INFO: [BD 41-1029] Generation completed for the IP Integrator block processing_system7_0 .
+Exporting to file /home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/hw_handoff/design_1.hwh
+Generated Hardware Definition File /home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/synth/design_1.hwdef
+WARNING: [Vivado 12-7122] Auto Incremental Compile:: No reference checkpoint was found in run synth_1. Auto-incremental flow will not be run, the standard flow will be run instead.
+[Sat Dec 12 14:17:59 2026] Launched design_1_processing_system7_0_0_synth_1...
+Run output will be captured here: /home/che03/CHE/fpga/vivado_pspower/ps/ps.runs/design_1_processing_system7_0_0_synth_1/runme.log
+[Sat Dec 12 14:17:59 2026] Launched synth_1...
+Run output will be captured here: /home/che03/CHE/fpga/vivado_pspower/ps/ps.runs/synth_1/runme.log
+launch_runs: Time (s): cpu = 00:00:14 ; elapsed = 00:00:14 . Memory (MB): peak = 2731.348 ; gain = 0.000 ; free physical = 17655 ; free virtual = 39657
+[Sat Dec 12 14:17:59 2026] Waiting for synth_1 to finish...
+
+*** Running vivado
+    with args -log design_1_wrapper.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source design_1_wrapper.tcl
+
+
+****** Vivado v2025.1.1 (64-bit)
+  **** SW Build 6233196 on Thu Sep 11 21:27:11 MDT 2025
+  **** IP Build 6232796 on Fri Sep 12 01:46:16 MDT 2025
+  **** SharedData Build 6233195 on Thu Sep 11 17:56:43 MDT 2025
+  **** Start of session at: Sat Dec 12 14:18:53 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source design_1_wrapper.tcl -notrace
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/home/cadmgr/xilinx/2025.1.1/data/ip'.
+Command: synth_design -top design_1_wrapper -part xc7z020clg484-1
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7z020'
+INFO: [Device 21-403] Loading part xc7z020clg484-1
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 7 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 644708
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 2197.246 ; gain = 436.730 ; free physical = 19975 ; free virtual = 42014
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'design_1_wrapper' [/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/hdl/design_1_wrapper.v:13]
+INFO: [Synth 8-6157] synthesizing module 'design_1' [/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/synth/design_1.v:13]
+INFO: [Synth 8-6157] synthesizing module 'design_1_processing_system7_0_0' [/home/che03/CHE/fpga/vivado_pspower/ps/ps.runs/synth_1/.Xil/Vivado-644244-micro-03/realtime/design_1_processing_system7_0_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'design_1_processing_system7_0_0' (0#1) [/home/che03/CHE/fpga/vivado_pspower/ps/ps.runs/synth_1/.Xil/Vivado-644244-micro-03/realtime/design_1_processing_system7_0_0_stub.v:6]
+WARNING: [Synth 8-7071] port 'TTC0_WAVE0_OUT' of module 'design_1_processing_system7_0_0' is unconnected for instance 'processing_system7_0' [/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/synth/design_1.v:80]
+WARNING: [Synth 8-7071] port 'TTC0_WAVE1_OUT' of module 'design_1_processing_system7_0_0' is unconnected for instance 'processing_system7_0' [/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/synth/design_1.v:80]
+WARNING: [Synth 8-7071] port 'TTC0_WAVE2_OUT' of module 'design_1_processing_system7_0_0' is unconnected for instance 'processing_system7_0' [/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/synth/design_1.v:80]
+WARNING: [Synth 8-7071] port 'USB0_PORT_INDCTL' of module 'design_1_processing_system7_0_0' is unconnected for instance 'processing_system7_0' [/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/synth/design_1.v:80]
+WARNING: [Synth 8-7071] port 'USB0_VBUS_PWRSELECT' of module 'design_1_processing_system7_0_0' is unconnected for instance 'processing_system7_0' [/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/synth/design_1.v:80]
+WARNING: [Synth 8-7071] port 'FCLK_CLK0' of module 'design_1_processing_system7_0_0' is unconnected for instance 'processing_system7_0' [/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/synth/design_1.v:80]
+WARNING: [Synth 8-7071] port 'FCLK_RESET0_N' of module 'design_1_processing_system7_0_0' is unconnected for instance 'processing_system7_0' [/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/synth/design_1.v:80]
+WARNING: [Synth 8-7023] instance 'processing_system7_0' of module 'design_1_processing_system7_0_0' has 29 connections declared, but only 22 given [/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/synth/design_1.v:80]
+INFO: [Synth 8-6155] done synthesizing module 'design_1' (0#1) [/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/synth/design_1.v:13]
+INFO: [Synth 8-6155] done synthesizing module 'design_1_wrapper' (0#1) [/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/hdl/design_1_wrapper.v:13]
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 2270.215 ; gain = 509.699 ; free physical = 19830 ; free virtual = 41870
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 2288.027 ; gain = 527.512 ; free physical = 19813 ; free virtual = 41853
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 2288.027 ; gain = 527.512 ; free physical = 19813 ; free virtual = 41853
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2288.027 ; gain = 0.000 ; free physical = 19812 ; free virtual = 41852
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/ip/design_1_processing_system7_0_0/design_1_processing_system7_0_0/design_1_processing_system7_0_0_in_context.xdc] for cell 'design_1_i/processing_system7_0'
+Finished Parsing XDC File [/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/ip/design_1_processing_system7_0_0/design_1_processing_system7_0_0/design_1_processing_system7_0_0_in_context.xdc] for cell 'design_1_i/processing_system7_0'
+Parsing XDC File [/home/che03/CHE/fpga/vivado_pspower/ps/ps.runs/synth_1/dont_touch.xdc]
+Finished Parsing XDC File [/home/che03/CHE/fpga/vivado_pspower/ps/ps.runs/synth_1/dont_touch.xdc]
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2336.953 ; gain = 0.000 ; free physical = 19676 ; free virtual = 41716
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2336.988 ; gain = 0.000 ; free physical = 19673 ; free virtual = 41713
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 2336.988 ; gain = 576.473 ; free physical = 19650 ; free virtual = 41691
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7z020clg484-1
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 2344.957 ; gain = 584.441 ; free physical = 19650 ; free virtual = 41691
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 2344.957 ; gain = 584.441 ; free physical = 19649 ; free virtual = 41690
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 2344.957 ; gain = 584.441 ; free physical = 19648 ; free virtual = 41691
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 220 (col length:60)
+BRAMs: 280 (col length: RAMB18 60 RAMB36 30)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:11 ; elapsed = 00:00:11 . Memory (MB): peak = 2344.957 ; gain = 584.441 ; free physical = 19645 ; free virtual = 41692
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:16 ; elapsed = 00:00:16 . Memory (MB): peak = 2439.957 ; gain = 679.441 ; free physical = 19536 ; free virtual = 41588
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:16 ; elapsed = 00:00:16 . Memory (MB): peak = 2439.957 ; gain = 679.441 ; free physical = 19536 ; free virtual = 41588
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:16 ; elapsed = 00:00:16 . Memory (MB): peak = 2448.973 ; gain = 688.457 ; free physical = 19527 ; free virtual = 41579
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:19 ; elapsed = 00:00:19 . Memory (MB): peak = 2621.785 ; gain = 861.270 ; free physical = 19229 ; free virtual = 41281
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:19 ; elapsed = 00:00:19 . Memory (MB): peak = 2621.785 ; gain = 861.270 ; free physical = 19229 ; free virtual = 41281
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:19 ; elapsed = 00:00:19 . Memory (MB): peak = 2621.785 ; gain = 861.270 ; free physical = 19229 ; free virtual = 41281
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:19 ; elapsed = 00:00:19 . Memory (MB): peak = 2621.785 ; gain = 861.270 ; free physical = 19229 ; free virtual = 41281
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:19 ; elapsed = 00:00:19 . Memory (MB): peak = 2621.785 ; gain = 861.270 ; free physical = 19228 ; free virtual = 41280
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:19 ; elapsed = 00:00:19 . Memory (MB): peak = 2621.785 ; gain = 861.270 ; free physical = 19228 ; free virtual = 41280
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++------+--------------------------------+----------+
+|      |BlackBox name                   |Instances |
++------+--------------------------------+----------+
+|1     |design_1_processing_system7_0_0 |         1|
++------+--------------------------------+----------+
+
+Report Cell Usage: 
++------+------------------------------+------+
+|      |Cell                          |Count |
++------+------------------------------+------+
+|1     |design_1_processing_system7_0 |     1|
++------+------------------------------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:19 ; elapsed = 00:00:19 . Memory (MB): peak = 2621.785 ; gain = 861.270 ; free physical = 19228 ; free virtual = 41280
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 1 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:17 ; elapsed = 00:00:17 . Memory (MB): peak = 2621.785 ; gain = 812.309 ; free physical = 19223 ; free virtual = 41275
+Synthesis Optimization Complete : Time (s): cpu = 00:00:19 ; elapsed = 00:00:19 . Memory (MB): peak = 2621.793 ; gain = 861.270 ; free physical = 19223 ; free virtual = 41275
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2621.793 ; gain = 0.000 ; free physical = 19223 ; free virtual = 41275
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2621.793 ; gain = 0.000 ; free physical = 19327 ; free virtual = 41379
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Synth Design complete | Checksum: e44d938b
+INFO: [Common 17-83] Releasing license: Synthesis
+21 Infos, 9 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:27 ; elapsed = 00:00:25 . Memory (MB): peak = 2621.820 ; gain = 1041.277 ; free physical = 19316 ; free virtual = 41368
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 1632.678; main = 1632.678; forked = 225.196
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 3328.465; main = 2621.789; forked = 983.504
+INFO: [Common 17-1381] The checkpoint '/home/che03/CHE/fpga/vivado_pspower/ps/ps.runs/synth_1/design_1_wrapper.dcp' has been generated.
+INFO: [Vivado 12-24828] Executing command : report_utilization -file design_1_wrapper_utilization_synth.rpt -pb design_1_wrapper_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Sat Dec 12 14:19:22 2026...
+[Sat Dec 12 14:19:42 2026] synth_1 finished
+wait_on_runs: Time (s): cpu = 00:01:19 ; elapsed = 00:01:43 . Memory (MB): peak = 2731.348 ; gain = 0.000 ; free physical = 20880 ; free virtual = 42920
+Design is defaulting to impl run constrset: constrs_1
+Design is defaulting to synth run part: xc7z020clg484-1
+INFO: [Project 1-5699] Read binary netlist with skipMacroContent - 1
+INFO: [Project 1-454] Reading design checkpoint '/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/ip/design_1_processing_system7_0_0/design_1_processing_system7_0_0.dcp' for cell 'design_1_i/processing_system7_0'
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2731.348 ; gain = 0.000 ; free physical = 20881 ; free virtual = 42920
+INFO: [Project 1-479] Netlist was created with Vivado 2025.1.1
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Parsing XDC File [/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/ip/design_1_processing_system7_0_0/design_1_processing_system7_0_0.xdc] for cell 'design_1_i/processing_system7_0/inst'
+Finished Parsing XDC File [/home/che03/CHE/fpga/vivado_pspower/ps/ps.gen/sources_1/bd/design_1/ip/design_1_processing_system7_0_0/design_1_processing_system7_0_0.xdc] for cell 'design_1_i/processing_system7_0/inst'
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2731.348 ; gain = 0.000 ; free physical = 22519 ; free virtual = 44558
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Command: report_power -file vivado_pspower/power_111.rpt
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Running Vector-less Activity Propagation...
+
+Finished Running Vector-less Activity Propagation
+10 Infos, 3 Warnings, 0 Critical Warnings and 0 Errors encountered.
+report_power completed successfully
+report_power: Time (s): cpu = 00:00:06 ; elapsed = 00:00:05 . Memory (MB): peak = 2741.316 ; gain = 9.969 ; free physical = 21960 ; free virtual = 44000
+Command: report_power -return_string
+Running Vector-less Activity Propagation...
+
+Finished Running Vector-less Activity Propagation
+10 Infos, 3 Warnings, 0 Critical Warnings and 0 Errors encountered.
+report_power completed successfully
+PSPOWER 111 111.904770 1.330 1.466
+# file delete -force $out/ps
+INFO: [Common 17-206] Exiting Vivado at Sat Dec 12 14:19:50 2026...

@@ -1,0 +1,34 @@
+qb8nu flags: optimised NEON fast-math, passes per variant: 2
+qb8nu ACTLR=0x00000047 (bit2 L1 D prefetch, bit1 L2 prefetch hint)  L2 prefetch ctrl=0x30000000  L2 aux ctrl=0x72360000
+qb8nu RESULTSW name=float us=11484189 best_us=11484095 correct=2372 checksum=C80B5E6030CFAFC9
+qb8nu RESULTSW name=float_qb us=5455485 best_us=5455481 correct=2372 checksum=C80B5E6030CFAFC9
+qb8nu RESULTSW name=fixed us=6626557 best_us=6626532 correct=2372 checksum=C80B5E6030CFAFC9
+qb16nu flags: optimised NEON fast-math, passes per variant: 2
+qb16nu ACTLR=0x00000047 (bit2 L1 D prefetch, bit1 L2 prefetch hint)  L2 prefetch ctrl=0x30000000  L2 aux ctrl=0x72360000
+qb16nu RESULTSW name=float us=11525544 best_us=11525411 correct=2372 checksum=C80B5E6030CFAFC9
+qb16nu RESULTSW name=float_qb us=7445965 best_us=7445942 correct=2372 checksum=C80B5E6030CFAFC9
+qb16nu RESULTSW name=fixed us=6626317 best_us=6626063 correct=2372 checksum=C80B5E6030CFAFC9
+qb32nu flags: optimised NEON fast-math, passes per variant: 2
+qb32nu ACTLR=0x00000047 (bit2 L1 D prefetch, bit1 L2 prefetch hint)  L2 prefetch ctrl=0x30000000  L2 aux ctrl=0x72360000
+qb32nu RESULTSW name=float us=11495786 best_us=11495622 correct=2372 checksum=C80B5E6030CFAFC9
+qb32nu RESULTSW name=float_qb us=7219623 best_us=7219616 correct=2372 checksum=C80B5E6030CFAFC9
+qb32nu RESULTSW name=fixed us=6627859 best_us=6627843 correct=2372 checksum=C80B5E6030CFAFC9
+pcasort flags: optimised NEON fast-math, passes per variant: 2
+pcasort ACTLR=0x00000047 (bit2 L1 D prefetch, bit1 L2 prefetch hint)  L2 prefetch ctrl=0x30000000  L2 aux ctrl=0x72360000
+pcasort RESULTSW name=float_blk us=4484770 best_us=4484742 correct=2372 checksum=C80B5E6030CFAFC9
+pcasortf flags: optimised NEON fast-math, passes per variant: 2
+pcasortf ACTLR=0x00000047 (bit2 L1 D prefetch, bit1 L2 prefetch hint)  L2 prefetch ctrl=0x30000000  L2 aux ctrl=0x72360000
+pcasortf RESULTSW name=float_blk us=2384274 best_us=2383875 correct=2372 checksum=C80B5E6030CFAFC9
+pcasortfea flags: optimised NEON fast-math, passes per variant: 2
+pcasortfea ACTLR=0x00000047 (bit2 L1 D prefetch, bit1 L2 prefetch hint)  L2 prefetch ctrl=0x30000000  L2 aux ctrl=0x72360000
+pcasortfea RESULTSW name=float_blk us=2416698 best_us=2416679 correct=2372 checksum=C80B5E6030CFAFC9
+pcaf flags: optimised NEON fast-math, passes per variant: 2
+pcaf ACTLR=0x00000047 (bit2 L1 D prefetch, bit1 L2 prefetch hint)  L2 prefetch ctrl=0x30000000  L2 aux ctrl=0x72360000
+pcaf RESULTSW name=float_blk us=3471044 best_us=3471012 correct=2372 checksum=C80B5E6030CFAFC9
+pcasortf4 flags: optimised NEON fast-math, passes per variant: 2
+pcasortf4 ACTLR=0x00000047 (bit2 L1 D prefetch, bit1 L2 prefetch hint)  L2 prefetch ctrl=0x30000000  L2 aux ctrl=0x72360000
+pcasortf4 RESULTSW name=float_blk us=2632159 best_us=2632134 correct=2372 checksum=C80B5E6030CFAFC9
+best4 flags: optimised NEON fast-math, passes per variant: 2
+best4 ACTLR=0x00000047 (bit2 L1 D prefetch, bit1 L2 prefetch hint)  L2 prefetch ctrl=0x70000007  L2 aux ctrl=0x72360000
+best4 RESULTSW name=float_blk us=4478572 best_us=4478481 correct=2372 checksum=C80B5E6030CFAFC9
+best4 RESULTSW name=fixed us=4519638 best_us=4519621 correct=2372 checksum=C80B5E6030CFAFC9

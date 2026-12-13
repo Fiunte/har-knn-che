@@ -1,0 +1,11 @@
+csim: 2 PASS, 0 FAIL
+hls exit 0
+|Total            |       16|    8|   10543|  10886|    0|
+    |  Clock |  Target  | Estimated| Uncertainty|
+    |ap_clk  |  10.00 ns|  8.800 ns|     1.20 ns|
+|ap_clk                  |   in|    1|  ap_ctrl_hs|        knn_v2|  return value|
+#     puts "BUILD_FAILED: impl_1 status = [get_property STATUS [get_runs impl_1]]"
+WNS_NS: 0.918
+FMAX_MHZ: 110.1
+BUILD_OK
+C7B DONE

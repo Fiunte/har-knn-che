@@ -1,0 +1,1481 @@
+
+****** Vivado v2025.1.1 (64-bit)
+  **** SW Build 6233196 on Thu Sep 11 21:27:11 MDT 2025
+  **** IP Build 6232796 on Fri Sep 12 01:46:16 MDT 2025
+  **** SharedData Build 6233195 on Thu Sep 11 17:56:43 MDT 2025
+  **** Start of session at: Sat Dec 12 14:16:32 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source ../scripts/build_hw.tcl
+# set ip_repo [file normalize [lindex $argv 0]]
+# set out     [file normalize [lindex $argv 1]]
+# set jobs    [expr {[llength $argv] > 2 ? [lindex $argv 2] : 4}]
+# set kernel  [expr {[llength $argv] > 3 ? [lindex $argv 3] : "knn_v1"}]
+# set fclk    [expr {[llength $argv] > 4 ? [lindex $argv 4] : 100}]   
+# set kcell   ${kernel}_0
+# set proj    zed_knn
+# file mkdir $out
+# create_project $proj $out/$proj -part xc7z020clg484-1 -force
+# set_property board_part em.avnet.com:zed:part0:1.4 [current_project]
+# set_property ip_repo_paths $ip_repo [current_project]
+# update_ip_catalog
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1700] Loaded user IP repository '/home/che03/CHE/fpga/hls/knn_v2_32_hls/hls/impl/ip'.
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/home/cadmgr/xilinx/2025.1.1/data/ip'.
+# create_bd_design design_1
+Wrote  : </home/che03/CHE/fpga/vivado_v2_32/zed_knn/zed_knn.srcs/sources_1/bd/design_1/design_1.bd> 
+# set ps [create_bd_cell -type ip -vlnv xilinx.com:ip:processing_system7 processing_system7_0]
+# apply_bd_automation -rule xilinx.com:bd_rule:processing_system7 \
+#     -config {make_external "FIXED_IO, DDR" apply_board_preset "1" Master "Disable" Slave "Disable"} $ps
+# set_property CONFIG.PCW_FPGA0_PERIPHERAL_FREQMHZ $fclk $ps
+# puts "FCLK_CLK0 requested $fclk MHz, actual [get_property CONFIG.PCW_ACT_FPGA0_PERIPHERAL_FREQMHZ $ps] MHz"
+FCLK_CLK0 requested 100 MHz, actual 100.000000 MHz
+# create_bd_cell -type ip -vlnv xilinx.com:hls:${kernel}:1.0 $kcell
+# set masters [lsort [get_bd_intf_pins -of_objects [get_bd_cells $kcell] -filter {MODE == Master}]]
+# for {set i 0} {$i < [llength $masters]} {incr i} {
+#     set_property CONFIG.PCW_USE_S_AXI_HP$i {1} $ps
+# }
+# proc axi_auto {master slave target} {
+#     apply_bd_automation -rule xilinx.com:bd_rule:axi4 -config [list \
+#         Clk_master {Auto} Clk_slave {Auto} Clk_xbar {Auto} \
+#         Master $master Slave $slave ddr_seg {Auto} intc_ip {New AXI Interconnect} master_apm {0}] \
+#         [get_bd_intf_pins $target]
+# }
+# axi_auto /processing_system7_0/M_AXI_GP0 /$kcell/s_axi_CTRL_BUS $kcell/s_axi_CTRL_BUS
+INFO: [Ipptcl 7-1463] No Compatible Board Interface found. Board Tab not created in customize GUI
+Slave segment '/knn_v2_0/s_axi_CTRL_BUS/Reg' is being assigned into address space '/processing_system7_0/Data' at <0x4000_0000 [ 64K ]>.
+# for {set i 0} {$i < [llength $masters]} {incr i} {
+#     set m [lindex $masters $i]
+#     puts "CONNECT: $m -> S_AXI_HP$i"
+#     axi_auto $m /processing_system7_0/S_AXI_HP$i processing_system7_0/S_AXI_HP$i
+# }
+CONNECT: /knn_v2_0/m_axi_gmem0 -> S_AXI_HP0
+Slave segment '/processing_system7_0/S_AXI_HP0/HP0_DDR_LOWOCM' is being assigned into address space '/knn_v2_0/Data_m_axi_gmem0' at <0x0000_0000 [ 512M ]>.
+CONNECT: /knn_v2_0/m_axi_gmem1 -> S_AXI_HP1
+Slave segment '/processing_system7_0/S_AXI_HP1/HP1_DDR_LOWOCM' is being assigned into address space '/knn_v2_0/Data_m_axi_gmem1' at <0x0000_0000 [ 512M ]>.
+# assign_bd_address
+INFO: [BD 41-3093] Triggering Legacy Auto Assign Algorithm
+# validate_bd_design
+# save_bd_design
+Wrote  : </home/che03/CHE/fpga/vivado_v2_32/zed_knn/zed_knn.srcs/sources_1/bd/design_1/design_1.bd> 
+# foreach seg [get_bd_addr_segs -of_objects [get_bd_addr_spaces -of_objects [get_bd_cells *]]] {
+#     puts "ADDR: $seg offset=[get_property OFFSET $seg] range=[get_property RANGE $seg]"
+# }
+ADDR: /knn_v2_0/Data_m_axi_gmem0/SEG_processing_system7_0_HP0_DDR_LOWOCM offset=0x00000000 range=0x20000000
+ADDR: /knn_v2_0/Data_m_axi_gmem1/SEG_processing_system7_0_HP1_DDR_LOWOCM offset=0x00000000 range=0x20000000
+ADDR: /knn_v2_0/s_axi_CTRL_BUS/Reg offset= range=0x00010000
+ADDR: /processing_system7_0/Data/SEG_knn_v2_0_Reg offset=0x40000000 range=0x00010000
+ADDR: /processing_system7_0/S_AXI_HP0/HP0_DDR_LOWOCM offset= range=0x20000000
+ADDR: /processing_system7_0/S_AXI_HP1/HP1_DDR_LOWOCM offset= range=0x20000000
+INFO: [BD 41-1662] The design 'design_1.bd' is already validated. Therefore parameter propagation will not be re-run.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/axi_mem_intercon/s00_couplers/auto_pc/s_axi_arlock'(1) to pin: '/axi_mem_intercon/s00_couplers/S_AXI_arlock'(2) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/axi_mem_intercon/s00_couplers/auto_pc/m_axi_rid'(1) to pin: '/axi_mem_intercon/s00_couplers/M_AXI_rid'(6) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/axi_mem_intercon_1/s00_couplers/auto_pc/s_axi_arlock'(1) to pin: '/axi_mem_intercon_1/s00_couplers/S_AXI_arlock'(2) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/axi_mem_intercon_1/s00_couplers/auto_pc/s_axi_awlock'(1) to pin: '/axi_mem_intercon_1/s00_couplers/S_AXI_awlock'(2) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/axi_mem_intercon_1/s00_couplers/auto_pc/m_axi_rid'(1) to pin: '/axi_mem_intercon_1/s00_couplers/M_AXI_rid'(6) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/axi_mem_intercon_1/s00_couplers/auto_pc/m_axi_bid'(1) to pin: '/axi_mem_intercon_1/s00_couplers/M_AXI_bid'(6) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/processing_system7_0/S_AXI_HP0_ARID'(6) to pin: '/axi_mem_intercon/M00_AXI_arid'(1) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/processing_system7_0/S_AXI_HP1_AWID'(6) to pin: '/axi_mem_intercon_1/M00_AXI_awid'(1) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/processing_system7_0/S_AXI_HP1_ARID'(6) to pin: '/axi_mem_intercon_1/M00_AXI_arid'(1) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/processing_system7_0/S_AXI_HP1_WID'(6) to pin: '/axi_mem_intercon_1/M00_AXI_wid'(1) - Only lower order bits will be connected.
+Verilog Output written to : /home/che03/CHE/fpga/vivado_v2_32/zed_knn/zed_knn.gen/sources_1/bd/design_1/synth/design_1.v
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/axi_mem_intercon/s00_couplers/auto_pc/s_axi_arlock'(1) to pin: '/axi_mem_intercon/s00_couplers/S_AXI_arlock'(2) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/axi_mem_intercon/s00_couplers/auto_pc/m_axi_rid'(1) to pin: '/axi_mem_intercon/s00_couplers/M_AXI_rid'(6) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/axi_mem_intercon_1/s00_couplers/auto_pc/s_axi_arlock'(1) to pin: '/axi_mem_intercon_1/s00_couplers/S_AXI_arlock'(2) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/axi_mem_intercon_1/s00_couplers/auto_pc/s_axi_awlock'(1) to pin: '/axi_mem_intercon_1/s00_couplers/S_AXI_awlock'(2) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/axi_mem_intercon_1/s00_couplers/auto_pc/m_axi_rid'(1) to pin: '/axi_mem_intercon_1/s00_couplers/M_AXI_rid'(6) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/axi_mem_intercon_1/s00_couplers/auto_pc/m_axi_bid'(1) to pin: '/axi_mem_intercon_1/s00_couplers/M_AXI_bid'(6) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/processing_system7_0/S_AXI_HP0_ARID'(6) to pin: '/axi_mem_intercon/M00_AXI_arid'(1) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/processing_system7_0/S_AXI_HP1_AWID'(6) to pin: '/axi_mem_intercon_1/M00_AXI_awid'(1) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/processing_system7_0/S_AXI_HP1_ARID'(6) to pin: '/axi_mem_intercon_1/M00_AXI_arid'(1) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/processing_system7_0/S_AXI_HP1_WID'(6) to pin: '/axi_mem_intercon_1/M00_AXI_wid'(1) - Only lower order bits will be connected.
+Verilog Output written to : /home/che03/CHE/fpga/vivado_v2_32/zed_knn/zed_knn.gen/sources_1/bd/design_1/sim/design_1.v
+Verilog Output written to : /home/che03/CHE/fpga/vivado_v2_32/zed_knn/zed_knn.gen/sources_1/bd/design_1/hdl/design_1_wrapper.v
+# set wrapper [make_wrapper -files [get_files design_1.bd] -top]
+# add_files -norecurse $wrapper
+# set_property top design_1_wrapper [current_fileset]
+# launch_runs impl_1 -to_step write_bitstream -jobs $jobs
+INFO: [BD 41-1662] The design 'design_1.bd' is already validated. Therefore parameter propagation will not be re-run.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/axi_mem_intercon/s00_couplers/auto_pc/s_axi_arlock'(1) to pin: '/axi_mem_intercon/s00_couplers/S_AXI_arlock'(2) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/axi_mem_intercon/s00_couplers/auto_pc/m_axi_rid'(1) to pin: '/axi_mem_intercon/s00_couplers/M_AXI_rid'(6) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/axi_mem_intercon_1/s00_couplers/auto_pc/s_axi_arlock'(1) to pin: '/axi_mem_intercon_1/s00_couplers/S_AXI_arlock'(2) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/axi_mem_intercon_1/s00_couplers/auto_pc/s_axi_awlock'(1) to pin: '/axi_mem_intercon_1/s00_couplers/S_AXI_awlock'(2) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/axi_mem_intercon_1/s00_couplers/auto_pc/m_axi_rid'(1) to pin: '/axi_mem_intercon_1/s00_couplers/M_AXI_rid'(6) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/axi_mem_intercon_1/s00_couplers/auto_pc/m_axi_bid'(1) to pin: '/axi_mem_intercon_1/s00_couplers/M_AXI_bid'(6) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/processing_system7_0/S_AXI_HP0_ARID'(6) to pin: '/axi_mem_intercon/M00_AXI_arid'(1) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/processing_system7_0/S_AXI_HP1_AWID'(6) to pin: '/axi_mem_intercon_1/M00_AXI_awid'(1) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/processing_system7_0/S_AXI_HP1_ARID'(6) to pin: '/axi_mem_intercon_1/M00_AXI_arid'(1) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/processing_system7_0/S_AXI_HP1_WID'(6) to pin: '/axi_mem_intercon_1/M00_AXI_wid'(1) - Only lower order bits will be connected.
+Verilog Output written to : /home/che03/CHE/fpga/vivado_v2_32/zed_knn/zed_knn.gen/sources_1/bd/design_1/synth/design_1.v
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/axi_mem_intercon/s00_couplers/auto_pc/s_axi_arlock'(1) to pin: '/axi_mem_intercon/s00_couplers/S_AXI_arlock'(2) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/axi_mem_intercon/s00_couplers/auto_pc/m_axi_rid'(1) to pin: '/axi_mem_intercon/s00_couplers/M_AXI_rid'(6) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/axi_mem_intercon_1/s00_couplers/auto_pc/s_axi_arlock'(1) to pin: '/axi_mem_intercon_1/s00_couplers/S_AXI_arlock'(2) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/axi_mem_intercon_1/s00_couplers/auto_pc/s_axi_awlock'(1) to pin: '/axi_mem_intercon_1/s00_couplers/S_AXI_awlock'(2) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/axi_mem_intercon_1/s00_couplers/auto_pc/m_axi_rid'(1) to pin: '/axi_mem_intercon_1/s00_couplers/M_AXI_rid'(6) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/axi_mem_intercon_1/s00_couplers/auto_pc/m_axi_bid'(1) to pin: '/axi_mem_intercon_1/s00_couplers/M_AXI_bid'(6) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/processing_system7_0/S_AXI_HP0_ARID'(6) to pin: '/axi_mem_intercon/M00_AXI_arid'(1) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/processing_system7_0/S_AXI_HP1_AWID'(6) to pin: '/axi_mem_intercon_1/M00_AXI_awid'(1) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/processing_system7_0/S_AXI_HP1_ARID'(6) to pin: '/axi_mem_intercon_1/M00_AXI_arid'(1) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/processing_system7_0/S_AXI_HP1_WID'(6) to pin: '/axi_mem_intercon_1/M00_AXI_wid'(1) - Only lower order bits will be connected.
+Verilog Output written to : /home/che03/CHE/fpga/vivado_v2_32/zed_knn/zed_knn.gen/sources_1/bd/design_1/sim/design_1.v
+Verilog Output written to : /home/che03/CHE/fpga/vivado_v2_32/zed_knn/zed_knn.gen/sources_1/bd/design_1/hdl/design_1_wrapper.v
+INFO: [IP_Flow 19-5611] Unable to find an associated reset port for the interface 'M_AXI_GP0'. A default connection has been created.
+INFO: [IP_Flow 19-5611] Unable to find an associated reset port for the interface 'S_AXI_HP0'. A default connection has been created.
+INFO: [IP_Flow 19-5611] Unable to find an associated reset port for the interface 'S_AXI_HP1'. A default connection has been created.
+INFO: [BD 41-1029] Generation completed for the IP Integrator block processing_system7_0 .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block knn_v2_0 .
+WARNING: [IP_Flow 19-4994] Overwriting existing constraint file '/home/che03/CHE/fpga/vivado_v2_32/zed_knn/zed_knn.gen/sources_1/bd/design_1/ip/design_1_ps7_0_axi_periph_imp_auto_pc_0/design_1_ps7_0_axi_periph_imp_auto_pc_0_ooc.xdc'
+INFO: [BD 41-1029] Generation completed for the IP Integrator block ps7_0_axi_periph/s00_couplers/auto_pc .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block rst_ps7_0_100M .
+WARNING: [IP_Flow 19-4994] Overwriting existing constraint file '/home/che03/CHE/fpga/vivado_v2_32/zed_knn/zed_knn.gen/sources_1/bd/design_1/ip/design_1_axi_mem_intercon_imp_auto_pc_0/design_1_axi_mem_intercon_imp_auto_pc_0_ooc.xdc'
+INFO: [BD 41-1029] Generation completed for the IP Integrator block axi_mem_intercon/s00_couplers/auto_pc .
+WARNING: [IP_Flow 19-4994] Overwriting existing constraint file '/home/che03/CHE/fpga/vivado_v2_32/zed_knn/zed_knn.gen/sources_1/bd/design_1/ip/design_1_axi_mem_intercon_1_imp_auto_pc_0/design_1_axi_mem_intercon_1_imp_auto_pc_0_ooc.xdc'
+INFO: [BD 41-1029] Generation completed for the IP Integrator block axi_mem_intercon_1/s00_couplers/auto_pc .
+Exporting to file /home/che03/CHE/fpga/vivado_v2_32/zed_knn/zed_knn.gen/sources_1/bd/design_1/hw_handoff/design_1.hwh
+Generated Hardware Definition File /home/che03/CHE/fpga/vivado_v2_32/zed_knn/zed_knn.gen/sources_1/bd/design_1/synth/design_1.hwdef
+[Sat Dec 12 14:16:59 2026] Launched design_1_ps7_0_axi_periph_imp_auto_pc_0_synth_1, design_1_axi_mem_intercon_imp_auto_pc_0_synth_1, design_1_axi_mem_intercon_1_imp_auto_pc_0_synth_1, design_1_knn_v2_0_0_synth_1, design_1_rst_ps7_0_100M_0_synth_1, design_1_processing_system7_0_0_synth_1, synth_1...
+Run output will be captured here:
+design_1_ps7_0_axi_periph_imp_auto_pc_0_synth_1: /home/che03/CHE/fpga/vivado_v2_32/zed_knn/zed_knn.runs/design_1_ps7_0_axi_periph_imp_auto_pc_0_synth_1/runme.log
+design_1_axi_mem_intercon_imp_auto_pc_0_synth_1: /home/che03/CHE/fpga/vivado_v2_32/zed_knn/zed_knn.runs/design_1_axi_mem_intercon_imp_auto_pc_0_synth_1/runme.log
+design_1_axi_mem_intercon_1_imp_auto_pc_0_synth_1: /home/che03/CHE/fpga/vivado_v2_32/zed_knn/zed_knn.runs/design_1_axi_mem_intercon_1_imp_auto_pc_0_synth_1/runme.log
+design_1_knn_v2_0_0_synth_1: /home/che03/CHE/fpga/vivado_v2_32/zed_knn/zed_knn.runs/design_1_knn_v2_0_0_synth_1/runme.log
+design_1_rst_ps7_0_100M_0_synth_1: /home/che03/CHE/fpga/vivado_v2_32/zed_knn/zed_knn.runs/design_1_rst_ps7_0_100M_0_synth_1/runme.log
+design_1_processing_system7_0_0_synth_1: /home/che03/CHE/fpga/vivado_v2_32/zed_knn/zed_knn.runs/design_1_processing_system7_0_0_synth_1/runme.log
+synth_1: /home/che03/CHE/fpga/vivado_v2_32/zed_knn/zed_knn.runs/synth_1/runme.log
+[Sat Dec 12 14:16:59 2026] Launched impl_1...
+Run output will be captured here: /home/che03/CHE/fpga/vivado_v2_32/zed_knn/zed_knn.runs/impl_1/runme.log
+launch_runs: Time (s): cpu = 00:00:18 ; elapsed = 00:00:19 . Memory (MB): peak = 1908.957 ; gain = 166.070 ; free physical = 21057 ; free virtual = 43054
+# wait_on_run impl_1
+[Sat Dec 12 14:16:59 2026] Waiting for impl_1 to finish...
+
+*** Running vivado
+    with args -log design_1_wrapper.vdi -applog -m64 -product Vivado -messageDb vivado.pb -mode batch -source design_1_wrapper.tcl -notrace
+
+
+****** Vivado v2025.1.1 (64-bit)
+  **** SW Build 6233196 on Thu Sep 11 21:27:11 MDT 2025
+  **** IP Build 6232796 on Fri Sep 12 01:46:16 MDT 2025
+  **** SharedData Build 6233195 on Thu Sep 11 17:56:43 MDT 2025
+  **** Start of session at: Sat Dec 12 14:19:46 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source design_1_wrapper.tcl -notrace
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1700] Loaded user IP repository '/home/che03/CHE/fpga/hls/knn_v2_32_hls/hls/impl/ip'.
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/home/cadmgr/xilinx/2025.1.1/data/ip'.
+Command: link_design -top design_1_wrapper -part xc7z020clg484-1
+Design is defaulting to srcset: sources_1
+Design is defaulting to constrset: constrs_1
+INFO: [Device 21-403] Loading part xc7z020clg484-1
+INFO: [Project 1-5699] Read binary netlist with skipMacroContent - 1
+INFO: [Project 1-454] Reading design checkpoint '/home/che03/CHE/fpga/vivado_v2_32/zed_knn/zed_knn.gen/sources_1/bd/design_1/ip/design_1_knn_v2_0_0/design_1_knn_v2_0_0.dcp' for cell 'design_1_i/knn_v2_0'
+INFO: [Project 1-454] Reading design checkpoint '/home/che03/CHE/fpga/vivado_v2_32/zed_knn/zed_knn.gen/sources_1/bd/design_1/ip/design_1_processing_system7_0_0/design_1_processing_system7_0_0.dcp' for cell 'design_1_i/processing_system7_0'
+INFO: [Project 1-454] Reading design checkpoint '/home/che03/CHE/fpga/vivado_v2_32/zed_knn/zed_knn.gen/sources_1/bd/design_1/ip/design_1_rst_ps7_0_100M_0/design_1_rst_ps7_0_100M_0.dcp' for cell 'design_1_i/rst_ps7_0_100M'
+INFO: [Project 1-454] Reading design checkpoint '/home/che03/CHE/fpga/vivado_v2_32/zed_knn/zed_knn.gen/sources_1/bd/design_1/ip/design_1_axi_mem_intercon_imp_auto_pc_0/design_1_axi_mem_intercon_imp_auto_pc_0.dcp' for cell 'design_1_i/axi_mem_intercon/s00_couplers/auto_pc'
+INFO: [Project 1-454] Reading design checkpoint '/home/che03/CHE/fpga/vivado_v2_32/zed_knn/zed_knn.gen/sources_1/bd/design_1/ip/design_1_axi_mem_intercon_1_imp_auto_pc_0/design_1_axi_mem_intercon_1_imp_auto_pc_0.dcp' for cell 'design_1_i/axi_mem_intercon_1/s00_couplers/auto_pc'
+INFO: [Project 1-454] Reading design checkpoint '/home/che03/CHE/fpga/vivado_v2_32/zed_knn/zed_knn.gen/sources_1/bd/design_1/ip/design_1_ps7_0_axi_periph_imp_auto_pc_0/design_1_ps7_0_axi_periph_imp_auto_pc_0.dcp' for cell 'design_1_i/ps7_0_axi_periph/s00_couplers/auto_pc'
+Netlist sorting complete. Time (s): cpu = 00:00:00.1 ; elapsed = 00:00:00.1 . Memory (MB): peak = 1813.023 ; gain = 0.000 ; free physical = 23213 ; free virtual = 45243
+INFO: [Netlist 29-17] Analyzing 1086 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2025.1.1
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Parsing XDC File [/home/che03/CHE/fpga/vivado_v2_32/zed_knn/zed_knn.gen/sources_1/bd/design_1/ip/design_1_processing_system7_0_0/design_1_processing_system7_0_0.xdc] for cell 'design_1_i/processing_system7_0/inst'
+Finished Parsing XDC File [/home/che03/CHE/fpga/vivado_v2_32/zed_knn/zed_knn.gen/sources_1/bd/design_1/ip/design_1_processing_system7_0_0/design_1_processing_system7_0_0.xdc] for cell 'design_1_i/processing_system7_0/inst'
+Parsing XDC File [/home/che03/CHE/fpga/vivado_v2_32/zed_knn/zed_knn.gen/sources_1/bd/design_1/ip/design_1_rst_ps7_0_100M_0/design_1_rst_ps7_0_100M_0_board.xdc] for cell 'design_1_i/rst_ps7_0_100M/U0'
+Finished Parsing XDC File [/home/che03/CHE/fpga/vivado_v2_32/zed_knn/zed_knn.gen/sources_1/bd/design_1/ip/design_1_rst_ps7_0_100M_0/design_1_rst_ps7_0_100M_0_board.xdc] for cell 'design_1_i/rst_ps7_0_100M/U0'
+INFO: [Project 1-1714] 6 XPM XDC files have been applied to the design.
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 2519.363 ; gain = 0.000 ; free physical = 22515 ; free virtual = 44545
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 4 instances were transformed.
+  RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 2 instances
+  RAM32X1D => RAM32X1D (RAMD32(x2)): 2 instances
+
+18 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+link_design completed successfully
+link_design: Time (s): cpu = 00:00:12 ; elapsed = 00:00:12 . Memory (MB): peak = 2519.398 ; gain = 939.688 ; free physical = 22514 ; free virtual = 44544
+Command: opt_design
+Attempting to get a license for feature 'Implementation' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7z020'
+Running DRC as a precondition to command opt_design
+
+Starting DRC Task
+INFO: [DRC 23-27] Running DRC with 8 threads
+INFO: [Project 1-461] DRC finished with 0 Errors
+INFO: [Project 1-462] Please refer to the DRC report (report_drc) for more information.
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.41 . Memory (MB): peak = 2564.199 ; gain = 44.801 ; free physical = 22453 ; free virtual = 44484
+
+Starting Cache Timing Information Task
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Ending Cache Timing Information Task | Checksum: 152a933aa
+
+Time (s): cpu = 00:00:00.63 ; elapsed = 00:00:00.27 . Memory (MB): peak = 2564.199 ; gain = 0.000 ; free physical = 22451 ; free virtual = 44482
+
+Starting Logic Optimization Task
+
+Phase 1 Initialization
+
+Phase 1.1 Core Generation And Design Setup
+Phase 1.1 Core Generation And Design Setup | Checksum: 152a933aa
+
+Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2870.066 ; gain = 0.000 ; free physical = 22148 ; free virtual = 44178
+
+Phase 1.2 Setup Constraints And Sort Netlist
+Phase 1.2 Setup Constraints And Sort Netlist | Checksum: 152a933aa
+
+Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.02 . Memory (MB): peak = 2870.066 ; gain = 0.000 ; free physical = 22148 ; free virtual = 44178
+Phase 1 Initialization | Checksum: 152a933aa
+
+Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.02 . Memory (MB): peak = 2870.066 ; gain = 0.000 ; free physical = 22148 ; free virtual = 44178
+
+Phase 2 Timer Update And Timing Data Collection
+
+Phase 2.1 Timer Update
+Phase 2.1 Timer Update | Checksum: 152a933aa
+
+Time (s): cpu = 00:00:00.52 ; elapsed = 00:00:00.16 . Memory (MB): peak = 2870.066 ; gain = 0.000 ; free physical = 22145 ; free virtual = 44176
+
+Phase 2.2 Timing Data Collection
+Phase 2.2 Timing Data Collection | Checksum: 152a933aa
+
+Time (s): cpu = 00:00:00.54 ; elapsed = 00:00:00.18 . Memory (MB): peak = 2870.066 ; gain = 0.000 ; free physical = 22140 ; free virtual = 44171
+Phase 2 Timer Update And Timing Data Collection | Checksum: 152a933aa
+
+Time (s): cpu = 00:00:00.55 ; elapsed = 00:00:00.18 . Memory (MB): peak = 2870.066 ; gain = 0.000 ; free physical = 22140 ; free virtual = 44171
+
+Phase 3 Retarget
+INFO: [Opt 31-1851] Number of loadless carry chains removed were: 0
+INFO: [Opt 31-1834] Total Chains To Be Transformed Were: 0 AND Number of Transformed insts Created are: 0
+INFO: [Opt 31-1566] Pulled 5 inverters resulting in an inversion of 26 pins
+INFO: [Opt 31-138] Pushed 1 inverter(s) to 5 load pin(s).
+INFO: [Opt 31-49] Retargeted 0 cell(s).
+Phase 3 Retarget | Checksum: 10f24be4d
+
+Time (s): cpu = 00:00:00.83 ; elapsed = 00:00:00.39 . Memory (MB): peak = 2870.066 ; gain = 0.000 ; free physical = 22140 ; free virtual = 44171
+Retarget | Checksum: 10f24be4d
+INFO: [Opt 31-389] Phase Retarget created 23 cells and removed 83 cells
+INFO: [Opt 31-1021] In phase Retarget, 36 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
+
+Phase 4 Constant propagation
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Phase 4 Constant propagation | Checksum: e628c906
+
+Time (s): cpu = 00:00:00.97 ; elapsed = 00:00:00.54 . Memory (MB): peak = 2870.066 ; gain = 0.000 ; free physical = 22140 ; free virtual = 44171
+Constant propagation | Checksum: e628c906
+INFO: [Opt 31-389] Phase Constant propagation created 34 cells and removed 379 cells
+INFO: [Opt 31-1021] In phase Constant propagation, 36 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
+
+Phase 5 Sweep
+INFO: [Constraints 18-11670] Building netlist checker database with flags, 0x8
+Done building netlist checker database: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 2870.066 ; gain = 0.000 ; free physical = 22140 ; free virtual = 44171
+INFO: [Constraints 18-11670] Building netlist checker database with flags, 0x8
+Done building netlist checker database: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2870.066 ; gain = 0.000 ; free physical = 22140 ; free virtual = 44171
+Phase 5 Sweep | Checksum: 105efbb08
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.88 . Memory (MB): peak = 2870.066 ; gain = 0.000 ; free physical = 22140 ; free virtual = 44171
+Sweep | Checksum: 105efbb08
+INFO: [Opt 31-389] Phase Sweep created 0 cells and removed 363 cells
+INFO: [Opt 31-1021] In phase Sweep, 128 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
+
+Phase 6 BUFG optimization
+Phase 6 BUFG optimization | Checksum: 105efbb08
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.97 . Memory (MB): peak = 2902.082 ; gain = 32.016 ; free physical = 22140 ; free virtual = 44171
+BUFG optimization | Checksum: 105efbb08
+INFO: [Opt 31-662] Phase BUFG optimization created 0 cells of which 0 are BUFGs and removed 0 cells.
+
+Phase 7 Shift Register Optimization
+INFO: [Opt 31-1064] SRL Remap converted 0 SRLs to 0 registers and converted 0 registers of register chains to 0 SRLs
+Phase 7 Shift Register Optimization | Checksum: 105efbb08
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:01 . Memory (MB): peak = 2902.082 ; gain = 32.016 ; free physical = 22140 ; free virtual = 44171
+Shift Register Optimization | Checksum: 105efbb08
+INFO: [Opt 31-389] Phase Shift Register Optimization created 0 cells and removed 0 cells
+
+Phase 8 Post Processing Netlist
+Phase 8 Post Processing Netlist | Checksum: 19fa0d543
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:01 . Memory (MB): peak = 2902.082 ; gain = 32.016 ; free physical = 22140 ; free virtual = 44171
+Post Processing Netlist | Checksum: 19fa0d543
+INFO: [Opt 31-389] Phase Post Processing Netlist created 0 cells and removed 0 cells
+INFO: [Opt 31-1021] In phase Post Processing Netlist, 44 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
+
+Phase 9 Finalization
+
+Phase 9.1 Finalizing Design Cores and Updating Shapes
+Phase 9.1 Finalizing Design Cores and Updating Shapes | Checksum: 1881bb6eb
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 2902.082 ; gain = 32.016 ; free physical = 22140 ; free virtual = 44171
+
+Phase 9.2 Verifying Netlist Connectivity
+
+Starting Connectivity Check Task
+
+Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.02 . Memory (MB): peak = 2902.082 ; gain = 0.000 ; free physical = 22140 ; free virtual = 44171
+Phase 9.2 Verifying Netlist Connectivity | Checksum: 1881bb6eb
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 2902.082 ; gain = 32.016 ; free physical = 22140 ; free virtual = 44171
+Phase 9 Finalization | Checksum: 1881bb6eb
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 2902.082 ; gain = 32.016 ; free physical = 22140 ; free virtual = 44171
+Opt_design Change Summary
+=========================
+
+
+-------------------------------------------------------------------------------------------------------------------------
+|  Phase                        |  #Cells created  |  #Cells Removed  |  #Constrained objects preventing optimizations  |
+-------------------------------------------------------------------------------------------------------------------------
+|  Retarget                     |              23  |              83  |                                             36  |
+|  Constant propagation         |              34  |             379  |                                             36  |
+|  Sweep                        |               0  |             363  |                                            128  |
+|  BUFG optimization            |               0  |               0  |                                              0  |
+|  Shift Register Optimization  |               0  |               0  |                                              0  |
+|  Post Processing Netlist      |               0  |               0  |                                             44  |
+-------------------------------------------------------------------------------------------------------------------------
+
+
+Ending Logic Optimization Task | Checksum: 1881bb6eb
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 2902.082 ; gain = 32.016 ; free physical = 22140 ; free virtual = 44171
+
+Starting Power Optimization Task
+INFO: [Pwropt 34-132] Skipping clock gating for clocks with a period < 2.00 ns.
+INFO: [Pwropt 34-9] Applying IDT optimizations ...
+INFO: [Pwropt 34-10] Applying ODC optimizations ...
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Running Vector-less Activity Propagation...
+
+Finished Running Vector-less Activity Propagation
+
+
+Starting PowerOpt Patch Enables Task
+INFO: [Pwropt 34-162] WRITE_MODE attribute of 0 BRAM(s) out of a total of 5 has been updated to save power. Run report_power_opt to get a complete listing of the BRAMs updated.
+INFO: [Pwropt 34-201] Structural ODC has moved 0 WE to EN ports
+Number of BRAM Ports augmented: 2 newly gated: 3 Total Ports: 10
+Ending PowerOpt Patch Enables Task | Checksum: 1427f4659
+
+Time (s): cpu = 00:00:00.1 ; elapsed = 00:00:00.05 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 21988 ; free virtual = 44019
+Ending Power Optimization Task | Checksum: 1427f4659
+
+Time (s): cpu = 00:00:04 ; elapsed = 00:00:02 . Memory (MB): peak = 3216.074 ; gain = 313.992 ; free physical = 21988 ; free virtual = 44019
+
+Starting Final Cleanup Task
+
+Starting Logic Optimization Task
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Ending Logic Optimization Task | Checksum: 140fd98dd
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.54 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 22101 ; free virtual = 44132
+Ending Final Cleanup Task | Checksum: 140fd98dd
+
+Time (s): cpu = 00:00:03 ; elapsed = 00:00:02 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 22101 ; free virtual = 44132
+
+Starting Netlist Obfuscation Task
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 22101 ; free virtual = 44132
+Ending Netlist Obfuscation Task | Checksum: 140fd98dd
+
+Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 22101 ; free virtual = 44132
+INFO: [Common 17-83] Releasing license: Implementation
+50 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+opt_design completed successfully
+opt_design: Time (s): cpu = 00:00:13 ; elapsed = 00:00:08 . Memory (MB): peak = 3216.074 ; gain = 696.676 ; free physical = 22101 ; free virtual = 44132
+INFO: [Vivado 12-24828] Executing command : report_drc -file design_1_wrapper_drc_opted.rpt -pb design_1_wrapper_drc_opted.pb -rpx design_1_wrapper_drc_opted.rpx
+Command: report_drc -file design_1_wrapper_drc_opted.rpt -pb design_1_wrapper_drc_opted.pb -rpx design_1_wrapper_drc_opted.rpx
+INFO: [IP_Flow 19-1839] IP Catalog is up to date.
+INFO: [DRC 23-27] Running DRC with 8 threads
+INFO: [Vivado_Tcl 2-168] The results of DRC are in file /home/che03/CHE/fpga/vivado_v2_32/zed_knn/zed_knn.runs/impl_1/design_1_wrapper_drc_opted.rpt.
+report_drc completed successfully
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Wrote PlaceDB: Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 22086 ; free virtual = 44117
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 22086 ; free virtual = 44117
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.11 ; elapsed = 00:00:00.03 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 22085 ; free virtual = 44118
+Writing XDEF routing special nets.
+Wrote RouteStorage: Time (s): cpu = 00:00:00.11 ; elapsed = 00:00:00.03 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 22085 ; free virtual = 44118
+Wrote Netlist Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 22085 ; free virtual = 44118
+Wrote Device Cache: Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 22083 ; free virtual = 44118
+Write Physdb Complete: Time (s): cpu = 00:00:00.18 ; elapsed = 00:00:00.05 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 22083 ; free virtual = 44118
+INFO: [Common 17-1381] The checkpoint '/home/che03/CHE/fpga/vivado_v2_32/zed_knn/zed_knn.runs/impl_1/design_1_wrapper_opt.dcp' has been generated.
+Command: place_design
+Attempting to get a license for feature 'Implementation' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7z020'
+INFO: [Common 17-83] Releasing license: Implementation
+INFO: [DRC 23-27] Running DRC with 8 threads
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+INFO: [Vivado_Tcl 4-199] Please refer to the DRC report (report_drc) for more information.
+Running DRC as a precondition to command place_design
+INFO: [DRC 23-27] Running DRC with 8 threads
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+INFO: [Vivado_Tcl 4-199] Please refer to the DRC report (report_drc) for more information.
+INFO: [Place 30-611] Multithreading enabled for place_design using a maximum of 8 CPUs
+
+Starting Placer Task
+
+Phase 1 Placer Initialization
+
+Phase 1.1 Placer Initialization Netlist Sorting
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 22059 ; free virtual = 44093
+Phase 1.1 Placer Initialization Netlist Sorting | Checksum: 1254ff8eb
+
+Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 22059 ; free virtual = 44093
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 22059 ; free virtual = 44093
+
+Phase 1.2 IO Placement/ Clock Placement/ Build Placer Device
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Phase 1.2 IO Placement/ Clock Placement/ Build Placer Device | Checksum: b1378061
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.8 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 22057 ; free virtual = 44091
+
+Phase 1.3 Build Placer Netlist Model
+Phase 1.3 Build Placer Netlist Model | Checksum: 150361aa1
+
+Time (s): cpu = 00:00:05 ; elapsed = 00:00:02 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 22057 ; free virtual = 44091
+
+Phase 1.4 Constrain Clocks/Macros
+Phase 1.4 Constrain Clocks/Macros | Checksum: 150361aa1
+
+Time (s): cpu = 00:00:05 ; elapsed = 00:00:02 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 22057 ; free virtual = 44091
+Phase 1 Placer Initialization | Checksum: 150361aa1
+
+Time (s): cpu = 00:00:05 ; elapsed = 00:00:02 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 22057 ; free virtual = 44091
+
+Phase 2 Global Placement
+
+Phase 2.1 Floorplanning
+Phase 2.1 Floorplanning | Checksum: 144ffdf83
+
+Time (s): cpu = 00:00:07 ; elapsed = 00:00:03 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 22057 ; free virtual = 44091
+
+Phase 2.2 Update Timing before SLR Path Opt
+Phase 2.2 Update Timing before SLR Path Opt | Checksum: 15ee7dc56
+
+Time (s): cpu = 00:00:08 ; elapsed = 00:00:03 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 22057 ; free virtual = 44092
+
+Phase 2.3 Post-Processing in Floorplanning
+Phase 2.3 Post-Processing in Floorplanning | Checksum: 13fec034a
+
+Time (s): cpu = 00:00:08 ; elapsed = 00:00:03 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 22057 ; free virtual = 44092
+
+Phase 2.4 Global Place Phase1
+Phase 2.4 Global Place Phase1 | Checksum: 1f1865f50
+
+Time (s): cpu = 00:00:26 ; elapsed = 00:00:07 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 22059 ; free virtual = 44094
+
+Phase 2.5 Global Place Phase2
+
+Phase 2.5.1 UpdateTiming Before Physical Synthesis
+Phase 2.5.1 UpdateTiming Before Physical Synthesis | Checksum: 27414933f
+
+Time (s): cpu = 00:00:27 ; elapsed = 00:00:08 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 22059 ; free virtual = 44094
+
+Phase 2.5.2 Physical Synthesis In Placer
+INFO: [Physopt 32-1035] Found 0 LUTNM shape to break, 245 LUT instances to create LUTNM shape
+INFO: [Physopt 32-1044] Break lutnm for timing: one critical 0, two critical 0, total 0, new lutff created 0
+INFO: [Physopt 32-1138] End 1 Pass. Optimized 107 nets or LUTs. Breaked 0 LUT, combined 107 existing LUTs and moved 0 existing LUT
+INFO: [Physopt 32-65] No nets found for high-fanout optimization.
+INFO: [Physopt 32-232] Optimized 0 net. Created 0 new instance.
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-456] No candidate cells for DSP register optimization found in the design.
+INFO: [Physopt 32-775] End 2 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-1123] No candidate cells found for Shift Register to Pipeline optimization
+INFO: [Physopt 32-775] End 2 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-1401] No candidate cells found for Shift Register optimization.
+INFO: [Physopt 32-677] No candidate cells for Shift Register optimization found in the design
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-526] No candidate cells for BRAM register optimization found in the design
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-846] No candidate cells for URAM register optimization found in the design
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-846] No candidate cells for URAM register optimization found in the design
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-949] No candidate nets found for dynamic/static region interface net replication
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 22059 ; free virtual = 44094
+
+Summary of Physical Synthesis Optimizations
+============================================
+
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+|  Optimization                                     |  Added Cells  |  Removed Cells  |  Optimized Cells/Nets  |  Dont Touch  |  Iterations  |  Elapsed   |
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+|  LUT Combining                                    |            0  |            107  |                   107  |           0  |           1  |  00:00:00  |
+|  Retime                                           |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Very High Fanout                                 |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  DSP Register                                     |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Shift Register to Pipeline                       |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Shift Register                                   |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  BRAM Register                                    |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  URAM Register                                    |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Dynamic/Static Region Interface Net Replication  |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Total                                            |            0  |            107  |                   107  |           0  |           9  |  00:00:00  |
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+Phase 2.5.2 Physical Synthesis In Placer | Checksum: 268af0e5d
+
+Time (s): cpu = 00:00:29 ; elapsed = 00:00:09 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 22059 ; free virtual = 44094
+Phase 2.5 Global Place Phase2 | Checksum: 282387154
+
+Time (s): cpu = 00:00:30 ; elapsed = 00:00:09 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 22059 ; free virtual = 44094
+Phase 2 Global Placement | Checksum: 282387154
+
+Time (s): cpu = 00:00:30 ; elapsed = 00:00:09 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 22059 ; free virtual = 44094
+
+Phase 3 Detail Placement
+
+Phase 3.1 Commit Multi Column Macros
+Phase 3.1 Commit Multi Column Macros | Checksum: 2ec1440b0
+
+Time (s): cpu = 00:00:31 ; elapsed = 00:00:09 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 22053 ; free virtual = 44087
+
+Phase 3.2 Commit Most Macros & LUTRAMs
+Phase 3.2 Commit Most Macros & LUTRAMs | Checksum: 2746354c6
+
+Time (s): cpu = 00:00:34 ; elapsed = 00:00:11 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 21948 ; free virtual = 43982
+
+Phase 3.3 Area Swap Optimization
+Phase 3.3 Area Swap Optimization | Checksum: 2564d71a8
+
+Time (s): cpu = 00:00:35 ; elapsed = 00:00:11 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 21947 ; free virtual = 43982
+
+Phase 3.4 Pipeline Register Optimization
+Phase 3.4 Pipeline Register Optimization | Checksum: 1ab769eef
+
+Time (s): cpu = 00:00:35 ; elapsed = 00:00:11 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 21947 ; free virtual = 43981
+
+Phase 3.5 Fast Optimization
+Phase 3.5 Fast Optimization | Checksum: 1dcb9bc0a
+
+Time (s): cpu = 00:00:39 ; elapsed = 00:00:12 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 21941 ; free virtual = 43975
+
+Phase 3.6 Small Shape Detail Placement
+Phase 3.6 Small Shape Detail Placement | Checksum: 12c4f9f07
+
+Time (s): cpu = 00:00:41 ; elapsed = 00:00:15 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 21939 ; free virtual = 43973
+
+Phase 3.7 Re-assign LUT pins
+Phase 3.7 Re-assign LUT pins | Checksum: 1d10b42bb
+
+Time (s): cpu = 00:00:42 ; elapsed = 00:00:15 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 21939 ; free virtual = 43973
+
+Phase 3.8 Pipeline Register Optimization
+Phase 3.8 Pipeline Register Optimization | Checksum: 299cf8c37
+
+Time (s): cpu = 00:00:42 ; elapsed = 00:00:15 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 21939 ; free virtual = 43973
+
+Phase 3.9 Fast Optimization
+Phase 3.9 Fast Optimization | Checksum: 29573563f
+
+Time (s): cpu = 00:00:47 ; elapsed = 00:00:17 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 21938 ; free virtual = 43973
+Phase 3 Detail Placement | Checksum: 29573563f
+
+Time (s): cpu = 00:00:47 ; elapsed = 00:00:17 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 21938 ; free virtual = 43973
+
+Phase 4 Post Placement Optimization and Clean-Up
+
+Phase 4.1 Post Commit Optimization
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+
+Phase 4.1.1 Post Placement Optimization
+Post Placement Optimization Initialization | Checksum: 1eaec95eb
+
+Phase 4.1.1.1 BUFG Insertion
+
+Starting Physical Synthesis Task
+
+Phase 1 Physical Synthesis Initialization
+INFO: [Physopt 32-721] Multithreading enabled for phys_opt_design using a maximum of 8 CPUs
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-5.446 | TNS=-994.024 |
+Phase 1 Physical Synthesis Initialization | Checksum: 141995ef5
+
+Time (s): cpu = 00:00:00.38 ; elapsed = 00:00:00.1 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 21938 ; free virtual = 43972
+INFO: [Place 46-33] Processed net design_1_i/knn_v2_0/inst/gmem1_m_axi_U/bus_write/wreq_burst_conv/burst_sequential/rs_req/ap_rst_n_0, BUFG insertion was skipped due to placement/routing conflicts.
+INFO: [Place 46-33] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/icmp_ln126_reg_2587[0]_i_1_n_0, BUFG insertion was skipped due to placement/routing conflicts.
+INFO: [Place 46-56] BUFG insertion identified 2 candidate nets. Inserted BUFG: 0, Replicated BUFG Driver: 0, Skipped due to Placement/Routing Conflicts: 2, Skipped due to Timing Degradation: 0, Skipped due to netlist editing failed: 0.
+Ending Physical Synthesis Task | Checksum: 1218483bd
+
+Time (s): cpu = 00:00:00.67 ; elapsed = 00:00:00.27 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 21938 ; free virtual = 43972
+Phase 4.1.1.1 BUFG Insertion | Checksum: 1eaec95eb
+
+Time (s): cpu = 00:00:52 ; elapsed = 00:00:18 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 21938 ; free virtual = 43972
+
+Phase 4.1.1.2 Post Placement Timing Optimization
+INFO: [Place 30-746] Post Placement Timing Summary WNS=-4.735. For the most accurate timing information please run report_timing.
+Phase 4.1.1.2 Post Placement Timing Optimization | Checksum: 2114dce94
+
+Time (s): cpu = 00:01:04 ; elapsed = 00:00:27 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 22053 ; free virtual = 44088
+
+Time (s): cpu = 00:01:04 ; elapsed = 00:00:27 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 22053 ; free virtual = 44088
+Phase 4.1 Post Commit Optimization | Checksum: 2114dce94
+
+Time (s): cpu = 00:01:04 ; elapsed = 00:00:27 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 22053 ; free virtual = 44088
+
+Phase 4.2 Post Placement Cleanup
+Phase 4.2 Post Placement Cleanup | Checksum: 2114dce94
+
+Time (s): cpu = 00:01:05 ; elapsed = 00:00:27 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 22053 ; free virtual = 44088
+
+Phase 4.3 Placer Reporting
+
+Phase 4.3.1 Print Estimated Congestion
+INFO: [Place 30-612] Post-Placement Estimated Congestion 
+ ____________________________________________________
+|           | Global Congestion | Short Congestion  |
+| Direction | Region Size       | Region Size       |
+|___________|___________________|___________________|
+|      North|                1x1|                4x4|
+|___________|___________________|___________________|
+|      South|                1x1|                4x4|
+|___________|___________________|___________________|
+|       East|                8x8|                8x8|
+|___________|___________________|___________________|
+|       West|                2x2|                2x2|
+|___________|___________________|___________________|
+
+Phase 4.3.1 Print Estimated Congestion | Checksum: 2114dce94
+
+Time (s): cpu = 00:01:05 ; elapsed = 00:00:27 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 22053 ; free virtual = 44088
+Phase 4.3 Placer Reporting | Checksum: 2114dce94
+
+Time (s): cpu = 00:01:05 ; elapsed = 00:00:27 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 22053 ; free virtual = 44088
+
+Phase 4.4 Final Placement Cleanup
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 22053 ; free virtual = 44088
+
+Time (s): cpu = 00:01:05 ; elapsed = 00:00:27 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 22053 ; free virtual = 44088
+Phase 4 Post Placement Optimization and Clean-Up | Checksum: 1d1e65655
+
+Time (s): cpu = 00:01:05 ; elapsed = 00:00:27 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 22053 ; free virtual = 44088
+Ending Placer Task | Checksum: e91d4bab
+
+Time (s): cpu = 00:01:05 ; elapsed = 00:00:28 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 22053 ; free virtual = 44088
+95 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+place_design completed successfully
+place_design: Time (s): cpu = 00:01:07 ; elapsed = 00:00:28 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 22053 ; free virtual = 44088
+INFO: [Vivado 12-24838] Running report commands "report_control_sets, report_io, report_utilization" in parallel.
+Running report generation with 3 threads.
+INFO: [Vivado 12-24828] Executing command : report_control_sets -verbose -file design_1_wrapper_control_sets_placed.rpt
+report_control_sets: Time (s): cpu = 00:00:00.18 ; elapsed = 00:00:00.09 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 22051 ; free virtual = 44086
+INFO: [Vivado 12-24828] Executing command : report_io -file design_1_wrapper_io_placed.rpt
+report_io: Time (s): cpu = 00:00:00.29 ; elapsed = 00:00:00.16 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 22050 ; free virtual = 44085
+INFO: [Vivado 12-24828] Executing command : report_utilization -file design_1_wrapper_utilization_placed.rpt -pb design_1_wrapper_utilization_placed.pb
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.14 ; elapsed = 00:00:00.03 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 22048 ; free virtual = 44085
+Wrote PlaceDB: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.53 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 22031 ; free virtual = 44085
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 22031 ; free virtual = 44085
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Writing XDEF routing special nets.
+Wrote RouteStorage: Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.03 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 22031 ; free virtual = 44085
+Wrote Netlist Cache: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 22029 ; free virtual = 44085
+Wrote Device Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 22028 ; free virtual = 44085
+Write Physdb Complete: Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.58 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 22028 ; free virtual = 44085
+INFO: [Common 17-1381] The checkpoint '/home/che03/CHE/fpga/vivado_v2_32/zed_knn/zed_knn.runs/impl_1/design_1_wrapper_placed.dcp' has been generated.
+Command: phys_opt_design
+Attempting to get a license for feature 'Implementation' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7z020'
+
+Starting Initial Update Timing Task
+
+Time (s): cpu = 00:00:03 ; elapsed = 00:00:00.68 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 22044 ; free virtual = 44084
+INFO: [Vivado_Tcl 4-1435] PhysOpt_Tcl_Interface Runtime Before Starting Physical Synthesis Task | CPU: 2.85s |  WALL: 0.73s
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 22044 ; free virtual = 44084
+
+Starting Physical Synthesis Task
+
+Phase 1 Physical Synthesis Initialization
+INFO: [Physopt 32-721] Multithreading enabled for phys_opt_design using a maximum of 8 CPUs
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.735 | TNS=-873.360 |
+Phase 1 Physical Synthesis Initialization | Checksum: 1698c1cfd
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.85 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 22044 ; free virtual = 44084
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.735 | TNS=-873.360 |
+
+Phase 2 DSP Register Optimization
+INFO: [Physopt 32-456] No candidate cells for DSP register optimization found in the design.
+INFO: [Physopt 32-775] End 2 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+Phase 2 DSP Register Optimization | Checksum: 1698c1cfd
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.91 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 22044 ; free virtual = 44084
+
+Phase 3 Critical Path Optimization
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.735 | TNS=-873.360 |
+INFO: [Physopt 32-663] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/reg_525[63].  Re-placed instance design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/reg_525_reg[63]
+INFO: [Physopt 32-735] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/reg_525[63]. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.666 | TNS=-873.291 |
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/reg_525[63]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/reg_533_reg[59]_i_1_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/reg_533_reg[55]_i_1_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/reg_533_reg[51]_i_1_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/reg_533_reg[47]_i_1_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/reg_533_reg[43]_i_1_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/reg_533_reg[39]_i_1_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/reg_533_reg[35]_i_1_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/reg_533_reg[31]_i_1_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/reg_533_reg[27]_i_1_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/reg_533_reg[23]_i_1_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/reg_533_reg[19]_i_1_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 9 pins.
+INFO: [Physopt 32-735] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/reg_533[19]_i_4_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.645 | TNS=-864.501 |
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/reg_533[35]_i_3_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/D[63]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product__0_n_105. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-81] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/B[1]. Replicated 1 times.
+INFO: [Physopt 32-735] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/B[1]. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.609 | TNS=-858.285 |
+INFO: [Physopt 32-663] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/reg_537[53].  Re-placed instance design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/reg_537_reg[53]
+INFO: [Physopt 32-735] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/reg_537[53]. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.593 | TNS=-858.108 |
+INFO: [Physopt 32-663] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/reg_537[56].  Re-placed instance design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/reg_537_reg[56]
+INFO: [Physopt 32-735] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/reg_537[56]. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.580 | TNS=-857.944 |
+INFO: [Physopt 32-663] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/reg_537[55].  Re-placed instance design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/reg_537_reg[55]
+INFO: [Physopt 32-735] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/reg_537[55]. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.571 | TNS=-857.822 |
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 10 pins.
+INFO: [Physopt 32-735] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/reg_533[23]_i_4_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.547 | TNS=-853.142 |
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/reg_537[59]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U65/reg_537_reg[55]_i_1_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U65/reg_537_reg[51]_i_1_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U65/reg_537_reg[47]_i_1_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U65/reg_537_reg[43]_i_1_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U65/reg_537_reg[39]_i_1_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U65/reg_537_reg[35]_i_1_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U65/reg_537_reg[31]_i_1_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U65/reg_537_reg[27]_i_1_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U65/reg_537_reg[23]_i_1_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U65/reg_537_reg[19]_i_1_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 9 pins.
+INFO: [Physopt 32-735] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U65/reg_537[19]_i_4_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.532 | TNS=-845.152 |
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 9 pins.
+INFO: [Physopt 32-735] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/reg_533[19]_i_3_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.462 | TNS=-834.988 |
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U65/reg_537[19]_i_4_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U65/D[59]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U65/tmp_product__2_n_105. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 22 pins.
+INFO: [Physopt 32-735] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U65/tmp_product_i_27_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.455 | TNS=-823.880 |
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product__2_n_105. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 17 pins.
+INFO: [Physopt 32-735] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_25__0_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.427 | TNS=-816.325 |
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/B[11]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-663] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_49_n_0.  Re-placed instance design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_49
+INFO: [Physopt 32-735] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_49_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.401 | TNS=-814.141 |
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 20 pins.
+INFO: [Physopt 32-735] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_31__0_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.365 | TNS=-807.760 |
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 20 pins.
+INFO: [Physopt 32-735] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_28__0_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.363 | TNS=-806.269 |
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U65/tmp_product_i_17_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-663] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U65/tmp_product_i_84_n_0.  Re-placed instance design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U65/tmp_product_i_84
+INFO: [Physopt 32-735] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U65/tmp_product_i_84_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.358 | TNS=-804.997 |
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 22 pins.
+INFO: [Physopt 32-735] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/B[10]. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.355 | TNS=-804.745 |
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 20 pins.
+INFO: [Physopt 32-735] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_17__0_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.354 | TNS=-804.573 |
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 20 pins.
+INFO: [Physopt 32-735] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_24__0_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.352 | TNS=-804.203 |
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 22 pins.
+INFO: [Physopt 32-735] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_19__0_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.351 | TNS=-803.181 |
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 20 pins.
+INFO: [Physopt 32-735] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U65/tmp_product_i_28_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.346 | TNS=-802.333 |
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 20 pins.
+INFO: [Physopt 32-735] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_26__0_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.343 | TNS=-801.825 |
+INFO: [Physopt 32-663] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/B[9].  Re-placed instance design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_7__0
+INFO: [Physopt 32-735] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/B[9]. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.343 | TNS=-801.825 |
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 17 pins.
+INFO: [Physopt 32-735] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_30__0_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.343 | TNS=-801.484 |
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U65/tmp_product_i_27_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-663] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U65/tmp_product_i_113_n_0.  Re-placed instance design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U65/tmp_product_i_113
+INFO: [Physopt 32-735] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U65/tmp_product_i_113_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.341 | TNS=-800.424 |
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_33__0_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_134__0_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-663] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_369_n_0.  Re-placed instance design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_369
+INFO: [Physopt 32-735] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_369_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.339 | TNS=-800.060 |
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/reg_525[63]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/D[63]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product__2_n_105. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_23__0_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_102__0_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_293__0_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/grp_fu_509_p0133_out. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/ap_enable_reg_pp0_iter0_reg. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.339 | TNS=-800.060 |
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 22048 ; free virtual = 44089
+Phase 3 Critical Path Optimization | Checksum: 1698c1cfd
+
+Time (s): cpu = 00:00:25 ; elapsed = 00:00:06 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 22048 ; free virtual = 44089
+
+Phase 4 Critical Path Optimization
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.339 | TNS=-800.060 |
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/reg_525[63]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/reg_533_reg[59]_i_1_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/reg_533_reg[55]_i_1_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/reg_533_reg[51]_i_1_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/reg_533_reg[47]_i_1_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/reg_533_reg[43]_i_1_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/reg_533_reg[39]_i_1_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/reg_533_reg[35]_i_1_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/reg_533_reg[31]_i_1_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/reg_533_reg[27]_i_1_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/reg_533_reg[23]_i_1_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/reg_533_reg[19]_i_1_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/D[63]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product__2_n_105. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_23__0_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_102__0_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_293__0_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/grp_fu_509_p0133_out. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product__1_n_106. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-81] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/ap_enable_reg_pp0_iter0_reg. Replicated 7 times.
+INFO: [Physopt 32-735] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/ap_enable_reg_pp0_iter0_reg. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.329 | TNS=-796.498 |
+INFO: [Physopt 32-81] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/ap_enable_reg_pp0_iter0_reg. Replicated 1 times.
+INFO: [Physopt 32-735] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/ap_enable_reg_pp0_iter0_reg. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.328 | TNS=-796.227 |
+INFO: [Physopt 32-81] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/ap_enable_reg_pp0_iter0_reg. Replicated 1 times.
+INFO: [Physopt 32-735] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/ap_enable_reg_pp0_iter0_reg. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.327 | TNS=-795.956 |
+INFO: [Physopt 32-81] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/ap_enable_reg_pp0_iter0_reg. Replicated 2 times.
+INFO: [Physopt 32-735] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/ap_enable_reg_pp0_iter0_reg. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.323 | TNS=-787.765 |
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_33__0_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_134__0_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-710] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_134__0_n_0. Critical path length was reduced through logic transformation on cell design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_134__0_comp.
+INFO: [Physopt 32-735] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_369_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.316 | TNS=-786.561 |
+INFO: [Physopt 32-663] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_30__0_n_0.  Re-placed instance design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_30__0
+INFO: [Physopt 32-735] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_30__0_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.296 | TNS=-782.881 |
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/reg_533[35]_i_3_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product__0_n_105. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/B[4]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_70_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 24 pins.
+INFO: [Physopt 32-735] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_221_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.290 | TNS=-782.375 |
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 17 pins.
+INFO: [Physopt 32-735] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_30__0_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.288 | TNS=-782.063 |
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_21__0_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_97_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_284__0_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-81] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/grp_fu_509_p0127_out. Replicated 1 times.
+INFO: [Physopt 32-735] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/grp_fu_509_p0127_out. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.288 | TNS=-782.063 |
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 20 pins.
+INFO: [Physopt 32-735] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_18__0_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.285 | TNS=-781.493 |
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 23 pins.
+INFO: [Physopt 32-735] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/B[1]. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.284 | TNS=-781.409 |
+INFO: [Physopt 32-81] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/B[6]. Replicated 1 times.
+INFO: [Physopt 32-735] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/B[6]. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.284 | TNS=-781.409 |
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 20 pins.
+INFO: [Physopt 32-735] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_29__0_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.272 | TNS=-779.549 |
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 19 pins.
+INFO: [Physopt 32-735] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/grp_fu_509_p0127_out_repN. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.261 | TNS=-777.822 |
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 20 pins.
+INFO: [Physopt 32-735] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_27__0_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.259 | TNS=-776.790 |
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/B[11]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_49_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-663] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_172__0_n_0.  Re-placed instance design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_172__0
+INFO: [Physopt 32-735] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_172__0_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.249 | TNS=-775.950 |
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 17 pins.
+INFO: [Physopt 32-735] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_25__0_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.241 | TNS=-773.100 |
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/reg_537[59]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U65/reg_537_reg[55]_i_1_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U65/reg_537_reg[51]_i_1_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U65/reg_537_reg[47]_i_1_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U65/reg_537_reg[43]_i_1_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U65/reg_537_reg[39]_i_1_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U65/reg_537_reg[35]_i_1_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U65/reg_537_reg[31]_i_1_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U65/reg_537_reg[27]_i_1_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U65/reg_537_reg[23]_i_1_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U65/reg_537_reg[19]_i_1_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U65/reg_537[19]_i_4_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U65/D[59]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U65/tmp_product__2_n_105. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U65/tmp_product_i_30_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-663] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U65/tmp_product_i_122_n_0.  Re-placed instance design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U65/tmp_product_i_122
+INFO: [Physopt 32-735] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U65/tmp_product_i_122_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.238 | TNS=-769.691 |
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_221_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/grp_fu_509_p0127_out. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_n_106. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-81] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/ap_enable_reg_pp0_iter0_reg_repN. Replicated 2 times.
+INFO: [Physopt 32-735] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/ap_enable_reg_pp0_iter0_reg_repN. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.222 | TNS=-768.333 |
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_31__0_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_126__0_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-81] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/ap_CS_fsm_reg[16]. Replicated 1 times.
+INFO: [Physopt 32-735] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/ap_CS_fsm_reg[16]. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.208 | TNS=-766.196 |
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U65/tmp_product_i_17_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U65/tmp_product_i_84_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 12 pins.
+INFO: [Physopt 32-735] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U65/tmp_product_i_238_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.208 | TNS=-765.862 |
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 16 pins.
+INFO: [Physopt 32-735] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_22__0_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.207 | TNS=-765.709 |
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_24__0_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-663] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_106_n_0.  Re-placed instance design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_106
+INFO: [Physopt 32-735] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_106_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.206 | TNS=-765.528 |
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_32__0_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 23 pins.
+INFO: [Physopt 32-735] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_130_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.205 | TNS=-763.918 |
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 18 pins.
+INFO: [Physopt 32-735] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U65/tmp_product_i_237__0_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.198 | TNS=-761.056 |
+INFO: [Physopt 32-81] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/ap_enable_reg_pp0_iter0_reg_repN_11. Replicated 1 times.
+INFO: [Physopt 32-735] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/ap_enable_reg_pp0_iter0_reg_repN_11. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.192 | TNS=-760.543 |
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 20 pins.
+INFO: [Physopt 32-735] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_26__0_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.183 | TNS=-759.037 |
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/ap_enable_reg_pp0_iter0_reg_repN_11. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/reg_525[63]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/reg_533[35]_i_3_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/D[63]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product__0_n_105. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/B[4]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-663] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_70_n_0.  Re-placed instance design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_70
+INFO: [Physopt 32-735] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_70_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.182 | TNS=-758.953 |
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/B[13]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-663] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_43_n_0.  Re-placed instance design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_43
+INFO: [Physopt 32-735] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_43_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.181 | TNS=-758.869 |
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product__2_n_105. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_32__0_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_129__0_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_356_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/grp_fu_509_p0132_out. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-663] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/ap_CS_fsm_pp0_stage14.  Re-placed instance design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/ap_CS_fsm_reg[14]
+INFO: [Physopt 32-735] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/ap_CS_fsm_pp0_stage14. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.179 | TNS=-756.863 |
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_18__0_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_88_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 23 pins.
+INFO: [Physopt 32-735] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_263_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.172 | TNS=-755.791 |
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_87__0_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_258__0_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/grp_fu_509_p0134_out. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-663] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/ap_CS_fsm_pp0_stage16.  Re-placed instance design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/ap_CS_fsm_reg[16]
+INFO: [Physopt 32-735] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/ap_CS_fsm_pp0_stage16. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.169 | TNS=-755.338 |
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_17__0_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_86__0_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 17 pins.
+INFO: [Physopt 32-735] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_257__0_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.165 | TNS=-754.734 |
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_85_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 17 pins.
+INFO: [Physopt 32-735] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_256__0_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.163 | TNS=-754.342 |
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_42__0_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 22 pins.
+INFO: [Physopt 32-735] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_155__0_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.163 | TNS=-754.342 |
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/B[2]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_76_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-663] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_233_n_0.  Re-placed instance design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_233
+INFO: [Physopt 32-735] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_233_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.162 | TNS=-754.258 |
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_130_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-663] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_360_n_0.  Re-placed instance design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_360
+INFO: [Physopt 32-735] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_360_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.160 | TNS=-753.434 |
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 22 pins.
+INFO: [Physopt 32-735] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/B[12]. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.160 | TNS=-753.351 |
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/reg_537[59]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U65/reg_537[19]_i_4_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U65/D[59]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U65/tmp_product__2_n_105. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-663] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U65/tmp_product_i_32_n_0.  Re-placed instance design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U65/tmp_product_i_32
+INFO: [Physopt 32-735] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U65/tmp_product_i_32_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.159 | TNS=-750.985 |
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/B[11]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_49_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-663] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_172__0_n_0.  Re-placed instance design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_172__0
+INFO: [Physopt 32-735] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_172__0_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.155 | TNS=-750.649 |
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/B[10]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_52_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-608] Optimized 1 net.  Swapped 20 pins.
+INFO: [Physopt 32-735] Processed net design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_179_n_0. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.155 | TNS=-750.649 |
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-4.155 | TNS=-750.649 |
+Netlist sorting complete. Time (s): cpu = 00:00:00.05 ; elapsed = 00:00:00.05 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 21930 ; free virtual = 43971
+Phase 4 Critical Path Optimization | Checksum: 15d2a7a5f
+
+Time (s): cpu = 00:01:40 ; elapsed = 00:00:22 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 21930 ; free virtual = 43971
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 21930 ; free virtual = 43971
+INFO: [Physopt 32-603] Post Physical Optimization Timing Summary | WNS=-4.155 | TNS=-750.649 |
+
+Summary of Physical Synthesis Optimizations
+============================================
+
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+|  Optimization   |  WNS Gain (ns)  |  TNS Gain (ns)  |  Added Cells  |  Removed Cells  |  Optimized Cells/Nets  |  Dont Touch  |  Iterations  |  Elapsed   |
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+|  DSP Register   |          0.000  |          0.000  |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Critical Path  |          0.580  |        122.711  |           18  |              0  |                    66  |           0  |           2  |  00:00:21  |
+|  Total          |          0.580  |        122.711  |           18  |              0  |                    66  |           0  |           3  |  00:00:21  |
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 21930 ; free virtual = 43971
+Ending Physical Synthesis Task | Checksum: 9d771625
+
+Time (s): cpu = 00:01:40 ; elapsed = 00:00:22 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 21930 ; free virtual = 43971
+INFO: [Common 17-83] Releasing license: Implementation
+445 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+phys_opt_design completed successfully
+phys_opt_design: Time (s): cpu = 00:01:43 ; elapsed = 00:00:22 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 21930 ; free virtual = 43971
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.08 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 21929 ; free virtual = 43971
+Wrote PlaceDB: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.52 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 21913 ; free virtual = 43973
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 21913 ; free virtual = 43973
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Writing XDEF routing special nets.
+Wrote RouteStorage: Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.02 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 21913 ; free virtual = 43973
+Wrote Netlist Cache: Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.02 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 21911 ; free virtual = 43972
+Wrote Device Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 21911 ; free virtual = 43973
+Write Physdb Complete: Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.57 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 21911 ; free virtual = 43973
+INFO: [Common 17-1381] The checkpoint '/home/che03/CHE/fpga/vivado_v2_32/zed_knn/zed_knn.runs/impl_1/design_1_wrapper_physopt.dcp' has been generated.
+Command: route_design
+Attempting to get a license for feature 'Implementation' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7z020'
+INFO: [DRC 23-27] Running DRC with 8 threads
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+INFO: [Vivado_Tcl 4-199] Please refer to the DRC report (report_drc) for more information.
+
+
+Starting Routing Task
+INFO: [Route 35-254] Multithreading enabled for route_design using a maximum of 8 CPUs
+
+Phase 1 Build RT Design
+Checksum: PlaceDB: 29397607 ConstDB: 0 ShapeSum: 31746c56 RouteDB: 15f972f0
+Post Restoration Checksum: NetGraph: 7ad0d784 | NumContArr: 9b7d870d | Constraints: c2a8fa9d | Timing: c2a8fa9d
+Phase 1 Build RT Design | Checksum: 29ba053cb
+
+Time (s): cpu = 00:00:19 ; elapsed = 00:00:15 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 21979 ; free virtual = 44025
+
+Phase 2 Router Initialization
+
+Phase 2.1 Fix Topology Constraints
+Phase 2.1 Fix Topology Constraints | Checksum: 29ba053cb
+
+Time (s): cpu = 00:00:19 ; elapsed = 00:00:15 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 21979 ; free virtual = 44025
+
+Phase 2.2 Pre Route Cleanup
+Phase 2.2 Pre Route Cleanup | Checksum: 29ba053cb
+
+Time (s): cpu = 00:00:19 ; elapsed = 00:00:15 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 21979 ; free virtual = 44025
+ Number of Nodes with overlaps = 0
+
+Phase 2.3 Update Timing
+Phase 2.3 Update Timing | Checksum: 25dc3ab3e
+
+Time (s): cpu = 00:00:24 ; elapsed = 00:00:16 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 21939 ; free virtual = 43985
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=-4.200 | TNS=-747.256| WHS=-0.188 | THS=-151.046|
+
+
+Phase 2.4 Soft Constraint Pins - Fast Budgeting
+Phase 2.4 Soft Constraint Pins - Fast Budgeting | Checksum: 1c0bb46e5
+
+Time (s): cpu = 00:00:26 ; elapsed = 00:00:16 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 21930 ; free virtual = 43976
+
+Router Utilization Summary
+  Global Vertical Routing Utilization    = 0 %
+  Global Horizontal Routing Utilization  = 0 %
+  Routable Net Status*
+  *Does not include unroutable nets such as driverless and loadless.
+  Run report_route_status for detailed report.
+  Number of Failed Nets               = 15658
+    (Failed Nets is the sum of unrouted and partially routed nets)
+  Number of Unrouted Nets             = 15658
+  Number of Partially Routed Nets     = 0
+  Number of Node Overlaps             = 0
+
+Phase 2 Router Initialization | Checksum: 24910c2ea
+
+Time (s): cpu = 00:00:26 ; elapsed = 00:00:16 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 21930 ; free virtual = 43976
+
+Phase 3 Global Routing
+Phase 3 Global Routing | Checksum: 24910c2ea
+
+Time (s): cpu = 00:00:26 ; elapsed = 00:00:16 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 21930 ; free virtual = 43976
+
+Phase 4 Initial Routing
+
+Phase 4.1 Initial Net Routing Pass
+Phase 4.1 Initial Net Routing Pass | Checksum: 267561556
+
+Time (s): cpu = 00:00:29 ; elapsed = 00:00:17 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 21930 ; free virtual = 43976
+Phase 4 Initial Routing | Checksum: 267561556
+
+Time (s): cpu = 00:00:29 ; elapsed = 00:00:17 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 21930 ; free virtual = 43976
+
+Phase 5 Rip-up And Reroute
+
+Phase 5.1 Global Iteration 0
+ Number of Nodes with overlaps = 2857
+ Number of Nodes with overlaps = 1314
+ Number of Nodes with overlaps = 538
+ Number of Nodes with overlaps = 231
+ Number of Nodes with overlaps = 123
+ Number of Nodes with overlaps = 59
+ Number of Nodes with overlaps = 52
+ Number of Nodes with overlaps = 27
+ Number of Nodes with overlaps = 25
+ Number of Nodes with overlaps = 13
+ Number of Nodes with overlaps = 9
+ Number of Nodes with overlaps = 5
+ Number of Nodes with overlaps = 4
+ Number of Nodes with overlaps = 0
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=-5.238 | TNS=-1298.686| WHS=N/A    | THS=N/A    |
+
+Phase 5.1 Global Iteration 0 | Checksum: 1b1382048
+
+Time (s): cpu = 00:01:46 ; elapsed = 00:00:53 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 21930 ; free virtual = 43976
+
+Phase 5.2 Global Iteration 1
+ Number of Nodes with overlaps = 1323
+ Number of Nodes with overlaps = 630
+ Number of Nodes with overlaps = 281
+ Number of Nodes with overlaps = 131
+ Number of Nodes with overlaps = 77
+ Number of Nodes with overlaps = 32
+ Number of Nodes with overlaps = 39
+ Number of Nodes with overlaps = 22
+ Number of Nodes with overlaps = 8
+ Number of Nodes with overlaps = 6
+ Number of Nodes with overlaps = 5
+ Number of Nodes with overlaps = 2
+ Number of Nodes with overlaps = 0
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=-4.968 | TNS=-1239.165| WHS=N/A    | THS=N/A    |
+
+Phase 5.2 Global Iteration 1 | Checksum: 2aec8b37e
+
+Time (s): cpu = 00:03:00 ; elapsed = 00:01:29 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 21925 ; free virtual = 43972
+
+Phase 5.3 Global Iteration 2
+ Number of Nodes with overlaps = 800
+Phase 5.3 Global Iteration 2 | Checksum: 21825c89d
+
+Time (s): cpu = 00:03:03 ; elapsed = 00:01:33 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 21925 ; free virtual = 43972
+Phase 5 Rip-up And Reroute | Checksum: 21825c89d
+
+Time (s): cpu = 00:03:03 ; elapsed = 00:01:33 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 21925 ; free virtual = 43972
+
+Phase 6 Delay and Skew Optimization
+
+Phase 6.1 Delay CleanUp
+
+Phase 6.1.1 Update Timing
+Phase 6.1.1 Update Timing | Checksum: 15080b35f
+
+Time (s): cpu = 00:03:03 ; elapsed = 00:01:33 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 21925 ; free virtual = 43972
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=-4.853 | TNS=-1172.217| WHS=N/A    | THS=N/A    |
+
+ Number of Nodes with overlaps = 0
+Phase 6.1 Delay CleanUp | Checksum: 15d8c4b72
+
+Time (s): cpu = 00:03:05 ; elapsed = 00:01:34 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 21911 ; free virtual = 43957
+
+Phase 6.2 Clock Skew Optimization
+Phase 6.2 Clock Skew Optimization | Checksum: 15d8c4b72
+
+Time (s): cpu = 00:03:05 ; elapsed = 00:01:34 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 21911 ; free virtual = 43957
+Phase 6 Delay and Skew Optimization | Checksum: 15d8c4b72
+
+Time (s): cpu = 00:03:05 ; elapsed = 00:01:34 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 21911 ; free virtual = 43957
+
+Phase 7 Post Hold Fix
+
+Phase 7.1 Hold Fix Iter
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=-4.843 | TNS=-962.653| WHS=0.015  | THS=0.000  |
+
+Phase 7.1 Hold Fix Iter | Checksum: 1cbd8bd04
+
+Time (s): cpu = 00:03:06 ; elapsed = 00:01:34 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 21911 ; free virtual = 43957
+Phase 7 Post Hold Fix | Checksum: 1cbd8bd04
+
+Time (s): cpu = 00:03:06 ; elapsed = 00:01:34 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 21911 ; free virtual = 43957
+
+Phase 8 Route finalize
+
+Router Utilization Summary
+  Global Vertical Routing Utilization    = 4.68758 %
+  Global Horizontal Routing Utilization  = 6.21357 %
+  Routable Net Status*
+  *Does not include unroutable nets such as driverless and loadless.
+  Run report_route_status for detailed report.
+  Number of Failed Nets               = 0
+    (Failed Nets is the sum of unrouted and partially routed nets)
+  Number of Unrouted Nets             = 0
+  Number of Partially Routed Nets     = 0
+  Number of Node Overlaps             = 0
+
+
+--GLOBAL Congestion:
+Utilization threshold used for congestion level computation: 0.85
+Congestion Report
+North Dir 1x1 Area, Max Cong = 95.4955%, Congestion bounded by tiles (Lower Left Tile -> Upper Right Tile):
+   INT_L_X24Y20 -> INT_L_X24Y20
+   INT_R_X29Y18 -> INT_R_X29Y18
+   INT_L_X28Y8 -> INT_L_X28Y8
+   INT_R_X27Y4 -> INT_R_X27Y4
+South Dir 1x1 Area, Max Cong = 95.4955%, Congestion bounded by tiles (Lower Left Tile -> Upper Right Tile):
+   INT_L_X30Y0 -> INT_L_X30Y0
+East Dir 4x4 Area, Max Cong = 91.636%, Congestion bounded by tiles (Lower Left Tile -> Upper Right Tile):
+   INT_L_X24Y10 -> INT_R_X27Y13
+   INT_L_X24Y6 -> INT_R_X27Y9
+   INT_L_X24Y2 -> INT_R_X27Y5
+   INT_L_X24Y0 -> INT_R_X27Y1
+West Dir 4x4 Area, Max Cong = 89.7978%, Congestion bounded by tiles (Lower Left Tile -> Upper Right Tile):
+   INT_L_X28Y2 -> INT_R_X31Y5
+   INT_L_X28Y0 -> INT_R_X31Y1
+
+------------------------------
+Reporting congestion hotspots
+------------------------------
+Direction: North
+----------------
+Congested clusters found at Level 0
+Effective congestion level: 0 Aspect Ratio: 1 Sparse Ratio: 1
+Direction: South
+----------------
+Congested clusters found at Level 0
+Effective congestion level: 0 Aspect Ratio: 1 Sparse Ratio: 1
+Direction: East
+----------------
+Congested clusters found at Level 2
+Effective congestion level: 3 Aspect Ratio: 0.25 Sparse Ratio: 1
+Direction: West
+----------------
+Congested clusters found at Level 1
+Effective congestion level: 3 Aspect Ratio: 0.571429 Sparse Ratio: 1.125
+
+Phase 8 Route finalize | Checksum: 1cbd8bd04
+
+Time (s): cpu = 00:03:06 ; elapsed = 00:01:34 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 21911 ; free virtual = 43957
+
+Phase 9 Verifying routed nets
+
+ Verification completed successfully
+Phase 9 Verifying routed nets | Checksum: 1cbd8bd04
+
+Time (s): cpu = 00:03:06 ; elapsed = 00:01:34 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 21909 ; free virtual = 43955
+
+Phase 10 Depositing Routes
+Phase 10 Depositing Routes | Checksum: 2108ee408
+
+Time (s): cpu = 00:03:07 ; elapsed = 00:01:34 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 21909 ; free virtual = 43955
+
+Phase 11 Post Process Routing
+Phase 11 Post Process Routing | Checksum: 2108ee408
+
+Time (s): cpu = 00:03:07 ; elapsed = 00:01:34 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 21909 ; free virtual = 43955
+
+Phase 12 Post Router Timing
+INFO: [Route 35-57] Estimated Timing Summary | WNS=-4.843 | TNS=-962.653| WHS=0.015  | THS=0.000  |
+
+WARNING: [Route 35-328] Router estimated timing not met.
+Resolution: For a complete and accurate timing signoff, report_timing_summary must be run after route_design. Alternatively, route_design can be run with the -timing_summary option to enable a complete timing signoff at the end of route_design.
+Phase 12 Post Router Timing | Checksum: 2108ee408
+
+Time (s): cpu = 00:03:07 ; elapsed = 00:01:34 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 21909 ; free virtual = 43955
+Total Elapsed time in route_design: 94.35 secs
+
+Phase 13 Post-Route Event Processing
+Phase 13 Post-Route Event Processing | Checksum: d7e4b0ec
+
+Time (s): cpu = 00:03:07 ; elapsed = 00:01:34 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 21909 ; free virtual = 43955
+INFO: [Route 35-16] Router Completed Successfully
+Ending Routing Task | Checksum: d7e4b0ec
+
+Time (s): cpu = 00:03:07 ; elapsed = 00:01:34 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 21909 ; free virtual = 43955
+
+Routing Is Done.
+INFO: [Common 17-83] Releasing license: Implementation
+460 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+route_design completed successfully
+route_design: Time (s): cpu = 00:03:08 ; elapsed = 00:01:35 . Memory (MB): peak = 3216.074 ; gain = 0.000 ; free physical = 21909 ; free virtual = 43955
+INFO: [Vivado 12-24828] Executing command : report_drc -file design_1_wrapper_drc_routed.rpt -pb design_1_wrapper_drc_routed.pb -rpx design_1_wrapper_drc_routed.rpx
+Command: report_drc -file design_1_wrapper_drc_routed.rpt -pb design_1_wrapper_drc_routed.pb -rpx design_1_wrapper_drc_routed.rpx
+INFO: [IP_Flow 19-1839] IP Catalog is up to date.
+INFO: [DRC 23-27] Running DRC with 8 threads
+INFO: [Vivado_Tcl 2-168] The results of DRC are in file /home/che03/CHE/fpga/vivado_v2_32/zed_knn/zed_knn.runs/impl_1/design_1_wrapper_drc_routed.rpt.
+report_drc completed successfully
+INFO: [Vivado 12-24828] Executing command : report_methodology -file design_1_wrapper_methodology_drc_routed.rpt -pb design_1_wrapper_methodology_drc_routed.pb -rpx design_1_wrapper_methodology_drc_routed.rpx
+Command: report_methodology -file design_1_wrapper_methodology_drc_routed.rpt -pb design_1_wrapper_methodology_drc_routed.pb -rpx design_1_wrapper_methodology_drc_routed.rpx
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+INFO: [DRC 23-133] Running Methodology with 8 threads
+INFO: [Vivado_Tcl 2-1520] The results of Report Methodology are in file /home/che03/CHE/fpga/vivado_v2_32/zed_knn/zed_knn.runs/impl_1/design_1_wrapper_methodology_drc_routed.rpt.
+report_methodology completed successfully
+INFO: [Vivado 12-24828] Executing command : report_timing_summary -max_paths 10 -routable_nets -report_unconstrained -file design_1_wrapper_timing_summary_routed.rpt -pb design_1_wrapper_timing_summary_routed.pb -rpx design_1_wrapper_timing_summary_routed.rpx -warn_on_violation 
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 8 CPUs
+CRITICAL WARNING: [Timing 38-282] The design failed to meet the timing requirements. Please see the timing summary report for details on the timing violations.
+INFO: [Vivado 12-24838] Running report commands "report_bus_skew, report_incremental_reuse, report_route_status" in parallel.
+Running report generation with 3 threads.
+INFO: [Vivado 12-24828] Executing command : report_incremental_reuse -file design_1_wrapper_incremental_reuse_routed.rpt
+INFO: [Vivado_Tcl 4-1062] Incremental flow is disabled. No incremental reuse Info to report.
+INFO: [Vivado 12-24828] Executing command : report_bus_skew -warn_on_violation -file design_1_wrapper_bus_skew_routed.rpt -pb design_1_wrapper_bus_skew_routed.pb -rpx design_1_wrapper_bus_skew_routed.rpx
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 8 CPUs
+INFO: [Vivado 12-24828] Executing command : report_route_status -file design_1_wrapper_route_status.rpt -pb design_1_wrapper_route_status.pb
+INFO: [Vivado 12-24828] Executing command : report_power -file design_1_wrapper_power_routed.rpt -pb design_1_wrapper_power_summary_routed.pb -rpx design_1_wrapper_power_routed.rpx
+Command: report_power -file design_1_wrapper_power_routed.rpt -pb design_1_wrapper_power_summary_routed.pb -rpx design_1_wrapper_power_routed.rpx
+Running Vector-less Activity Propagation...
+
+Finished Running Vector-less Activity Propagation
+WARNING: [Power 33-332] Found switching activity that implies high-fanout reset nets being asserted for excessive periods of time which may result in inaccurate power analysis.
+Resolution: To review and fix problems, please run Power Constraints Advisor in the GUI from Tools > Power Constraints Advisor or run report_power with the -advisory option to generate a text report.
+480 Infos, 2 Warnings, 1 Critical Warnings and 0 Errors encountered.
+report_power completed successfully
+INFO: [Vivado 12-24828] Executing command : report_clock_utilization -file design_1_wrapper_clock_utilization_routed.rpt
+generate_parallel_reports: Time (s): cpu = 00:00:24 ; elapsed = 00:00:07 . Memory (MB): peak = 3346.348 ; gain = 130.273 ; free physical = 21812 ; free virtual = 43869
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.08 ; elapsed = 00:00:00.02 . Memory (MB): peak = 3346.348 ; gain = 0.000 ; free physical = 21811 ; free virtual = 43869
+Wrote PlaceDB: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.52 . Memory (MB): peak = 3346.348 ; gain = 0.000 ; free physical = 21797 ; free virtual = 43873
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3346.348 ; gain = 0.000 ; free physical = 21797 ; free virtual = 43873
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Writing XDEF routing special nets.
+Wrote RouteStorage: Time (s): cpu = 00:00:00.14 ; elapsed = 00:00:00.08 . Memory (MB): peak = 3346.348 ; gain = 0.000 ; free physical = 21796 ; free virtual = 43873
+Wrote Netlist Cache: Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3346.348 ; gain = 0.000 ; free physical = 21793 ; free virtual = 43873
+Wrote Device Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3346.348 ; gain = 0.000 ; free physical = 21792 ; free virtual = 43873
+Write Physdb Complete: Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.63 . Memory (MB): peak = 3346.348 ; gain = 0.000 ; free physical = 21792 ; free virtual = 43873
+INFO: [Common 17-1381] The checkpoint '/home/che03/CHE/fpga/vivado_v2_32/zed_knn/zed_knn.runs/impl_1/design_1_wrapper_routed.dcp' has been generated.
+Command: write_bitstream -force design_1_wrapper.bit
+Attempting to get a license for feature 'Implementation' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7z020'
+Running DRC as a precondition to command write_bitstream
+INFO: [IP_Flow 19-1839] IP Catalog is up to date.
+INFO: [DRC 23-27] Running DRC with 8 threads
+INFO: [Vivado 12-3199] DRC finished with 0 Errors
+INFO: [Vivado 12-3200] Please refer to the DRC report (report_drc) for more information.
+INFO: [Designutils 20-2272] Running write_bitstream with 8 threads.
+Loading data files...
+Loading site data...
+Loading route data...
+Processing options...
+Creating bitmap...
+Creating bitstream...
+Writing bitstream ./design_1_wrapper.bit...
+INFO: [Vivado 12-1842] Bitgen Completed Successfully.
+INFO: [Common 17-83] Releasing license: Implementation
+491 Infos, 2 Warnings, 1 Critical Warnings and 0 Errors encountered.
+write_bitstream completed successfully
+write_bitstream: Time (s): cpu = 00:00:21 ; elapsed = 00:00:28 . Memory (MB): peak = 3678.016 ; gain = 283.645 ; free physical = 21416 ; free virtual = 43483
+INFO: [Common 17-206] Exiting Vivado at Sat Dec 12 14:23:16 2026...
+[Sat Dec 12 14:23:16 2026] impl_1 finished
+wait_on_runs: Time (s): cpu = 00:13:15 ; elapsed = 00:06:17 . Memory (MB): peak = 1908.957 ; gain = 0.000 ; free physical = 23975 ; free virtual = 46041
+# if {[get_property PROGRESS [get_runs impl_1]] ne "100%"} {
+#     puts "BUILD_FAILED: impl_1 status = [get_property STATUS [get_runs impl_1]]"
+#     exit 1
+# }
+# open_run impl_1
+INFO: [Device 21-403] Loading part xc7z020clg484-1
+Netlist sorting complete. Time (s): cpu = 00:00:00.09 ; elapsed = 00:00:00.1 . Memory (MB): peak = 1980.746 ; gain = 0.000 ; free physical = 23765 ; free virtual = 45832
+INFO: [Netlist 29-17] Analyzing 1064 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2025.1.1
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Read ShapeDB Complete: Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.02 . Memory (MB): peak = 2076.340 ; gain = 2.000 ; free physical = 23663 ; free virtual = 45730
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Project 1-853] Binary constraint restore complete.
+INFO: [Designutils 20-5722] Start Reading Physical Databases.
+Reading placement.
+Read Netlist Cache: Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2654.777 ; gain = 0.000 ; free physical = 23125 ; free virtual = 45192
+Reading placer database...
+Read Device Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2654.777 ; gain = 0.000 ; free physical = 23124 ; free virtual = 45191
+Read PlaceDB: Time (s): cpu = 00:00:00.47 ; elapsed = 00:00:00.47 . Memory (MB): peak = 2656.777 ; gain = 2.000 ; free physical = 23122 ; free virtual = 45188
+Read PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2656.777 ; gain = 0.000 ; free physical = 23122 ; free virtual = 45188
+Reading routing.
+Read RouteStorage: Time (s): cpu = 00:00:00.19 ; elapsed = 00:00:00.07 . Memory (MB): peak = 2664.973 ; gain = 8.195 ; free physical = 23113 ; free virtual = 45180
+Read Physdb Files: Time (s): cpu = 00:00:00.68 ; elapsed = 00:00:00.56 . Memory (MB): peak = 2664.973 ; gain = 10.195 ; free physical = 23113 ; free virtual = 45180
+Restored from archive | CPU: 0.710000 secs | Memory: 20.679665 MB |
+Finished XDEF File Restore: Time (s): cpu = 00:00:00.71 ; elapsed = 00:00:00.59 . Memory (MB): peak = 2664.973 ; gain = 19.102 ; free physical = 23113 ; free virtual = 45180
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2664.973 ; gain = 0.000 ; free physical = 23113 ; free virtual = 45181
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 4 instances were transformed.
+  RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 2 instances
+  RAM32X1D => RAM32X1D (RAMD32(x2)): 2 instances
+
+open_run: Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 2665.008 ; gain = 756.051 ; free physical = 23113 ; free virtual = 45180
+# report_utilization                -file $out/utilization.rpt
+# report_utilization -hierarchical  -file $out/utilization_hier.rpt
+# report_timing_summary             -file $out/timing_summary.rpt
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 8 CPUs
+# report_power                      -file $out/power.rpt
+Command: report_power -file /home/che03/CHE/fpga/vivado_v2_32/power.rpt
+Running Vector-less Activity Propagation...
+
+Finished Running Vector-less Activity Propagation
+WARNING: [Power 33-332] Found switching activity that implies high-fanout reset nets being asserted for excessive periods of time which may result in inaccurate power analysis.
+Resolution: To review and fix problems, please run Power Constraints Advisor in the GUI from Tools > Power Constraints Advisor or run report_power with the -advisory option to generate a text report.
+0 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+report_power completed successfully
+# set wns [get_property SLACK [get_timing_paths -max_paths 1 -nworst 1 -setup]]
+# puts "WNS_NS: $wns"
+WNS_NS: -4.839
+# puts "FMAX_MHZ: [format %.1f [expr {1000.0 / (1000.0 / $fclk - $wns)}]]"
+FMAX_MHZ: 67.4
+# write_hw_platform -fixed -include_bit -force $out/zed_knn_platform.xsa
+INFO: [Project 1-1918] Creating Hardware Platform: /home/che03/CHE/fpga/vivado_v2_32/zed_knn_platform.xsa ...
+INFO: [Project 1-1943] The Hardware Platform can be used for Hardware
+INFO: [Project 1-1941] Successfully created Hardware Platform: /home/che03/CHE/fpga/vivado_v2_32/zed_knn_platform.xsa
+INFO: [Hsi 55-2053] elapsed time for repository (/home/cadmgr/xilinx/2025.1.1/data/embeddedsw) loading 0 seconds
+# puts "BUILD_OK"
+BUILD_OK
+INFO: [Common 17-206] Exiting Vivado at Sat Dec 12 14:23:32 2026...

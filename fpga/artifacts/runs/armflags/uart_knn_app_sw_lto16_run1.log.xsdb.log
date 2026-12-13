@@ -1,0 +1,17 @@
+attempting to launch hw_server
+
+****** Xilinx hw_server v2025.1
+  **** Build date : May  6 2025 at 15:14:51
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+INFO: hw_server application started
+INFO: Use Ctrl-C to exit hw_server application
+
+INFO: To connect to this hw_server instance use url: TCP:127.0.0.1:3121
+
+FPGA programmed: /home/che03/CHE/fpga/workspace/zed_platform/export/zed_platform/hw/sdt/zed_knn_platform.bit
+PS7 initialised (clocks, DDR, MIO, level shifters)
+ELF downloaded: /home/che03/CHE/fpga/workspace/knn_app_sw_lto16/build/knn_app_sw_lto16.elf
+RUNNING
+host wall clock from RUNNING to RESULT: 59.122312689 s (1 s polling)

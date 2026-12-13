@@ -1,0 +1,22 @@
+
+==================================================
+  kNN HAR on ZedBoard: ARM baseline vs ARM + FPGA
+==================================================
+K=3  float  features=43  train=7383  test=3163  row=44 floats
+kernel: knn_v1 (optimised)
+compiler: gcc 13.3.0
+optimisation: ON (__OPTIMIZE__), NEON: ON, fast-math: ON
+timer: 333333343 counts/s (A9 global timer, running)
+clock check: cpu_cycles=20000042 gtimer_ticks=10000021 cpu_per_tick=2.00 gtimer_ctrl=0x00000001 arm_clk_ctrl=0x1F000200
+STAMP start xtime=0000000000C92F9A gtimer=0000000000C92FA8
+  setup: pack training set           0.004027 s
+  setup: cache flush of training set 0.002343 s
+train @ 0x003B6980   query_row @ 0x002DC100   query_hw @ 0x0032EAC0   classes @ 0x0032B940
+
+[1] SW baseline on the ARM (1 pass)...
+STAMP sw_begin xtime=00000000015CCDE8 gtimer=00000000015CCDF6
+STAMP sw_end xtime=00000000E7279271 gtimer=00000000E727927F
+[1b] SW on both A9 cores (1 pass each: streaming split, batch split)...
+ERROR: CPU1 is not running (no DUAL_READY in the mailbox): two-core runs skipped
+STAMP sw2_end xtime=0000000274AC57B6 gtimer=0000000274AC57C4
+[2] ARM + FPGA, one start per query (5 passes)...

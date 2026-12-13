@@ -1,0 +1,29 @@
+# session start 2026-11-13 04:13:20.154 | gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0 | nproc=8
+IDLE_START|2026-11-13 04:13:20.178
+IDLE_END|2026-11-13 04:14:20.185
+1|Vofast|w_k3_d_Vofast|1|0|default|109|2026-11-13 04:14:50.836|2026-11-13 04:15:13.201|RESULT passes=109 median_s=0.200191 min_s=0.188640 mean_s=0.205121 sd_s=0.015528 throughput=15799.91 fail=791 checksum=14414718799558193097
+1|Vunroll|w_k3_d_Vunroll|1|0|default|111|2026-11-13 04:15:43.819|2026-11-13 04:16:06.445|RESULT passes=111 median_s=0.203063 min_s=0.191169 mean_s=0.203779 sd_s=0.006833 throughput=15576.42 fail=791 checksum=14414718799558193097
+1|Vall|w_k3_d_Vall|1|0|default|134|2026-11-13 04:16:36.975|2026-11-13 04:16:58.253|RESULT passes=134 median_s=0.157624 min_s=0.152229 mean_s=0.158752 sd_s=0.004474 throughput=20066.80 fail=791 checksum=14414718799558193097
+1|Vbest_gen|w_k3_d_Vbest_gen|1|0|default|91|2026-11-13 04:17:28.998|2026-11-13 04:17:51.268|RESULT passes=91 median_s=0.243857 min_s=0.234973 mean_s=0.244660 sd_s=0.005690 throughput=12970.71 fail=791 checksum=14414718799558193097
+1|Vlto|w_k3_d_Vlto|1|0|default|138|2026-11-13 04:18:21.768|2026-11-13 04:18:44.270|RESULT passes=138 median_s=0.163346 min_s=0.153270 mean_s=0.163016 sd_s=0.004767 throughput=19363.76 fail=791 checksum=14414718799558193097
+1|V0|w_k3_d_V0|1|0|default|32|2026-11-13 04:19:16.370|2026-11-13 04:19:38.775|RESULT passes=32 median_s=0.699433 min_s=0.690421 mean_s=0.699961 sd_s=0.007052 throughput=4522.23 fail=791 checksum=14414718799558193097
+1|Vbest|w_k3_d_Vbest|1|0|default|109|2026-11-13 04:20:09.399|2026-11-13 04:20:31.342|RESULT passes=109 median_s=0.199621 min_s=0.192063 mean_s=0.201261 sd_s=0.007598 throughput=15845.03 fail=791 checksum=14414718799558193097
+1|V0_gen|w_k3_d_V0_gen|1|0|default|30|2026-11-13 04:21:03.613|2026-11-13 04:21:25.933|RESULT passes=30 median_s=0.743109 min_s=0.732767 mean_s=0.743799 sd_s=0.007157 throughput=4256.44 fail=791 checksum=14414718799558193097
+2|Vbest_gen|w_k3_d_Vbest_gen|1|0|default|90|2026-11-13 04:21:56.685|2026-11-13 04:22:18.712|RESULT passes=90 median_s=0.243315 min_s=0.235751 mean_s=0.244676 sd_s=0.006029 throughput=12999.59 fail=791 checksum=14414718799558193097
+2|Vunroll|w_k3_d_Vunroll|1|0|default|103|2026-11-13 04:22:49.364|2026-11-13 04:23:10.232|RESULT passes=103 median_s=0.201753 min_s=0.191959 mean_s=0.202547 sd_s=0.006825 throughput=15677.60 fail=791 checksum=14414718799558193097
+2|Vall|w_k3_d_Vall|1|0|default|141|2026-11-13 04:23:40.716|2026-11-13 04:24:03.198|RESULT passes=141 median_s=0.159316 min_s=0.151598 mean_s=0.159407 sd_s=0.004338 throughput=19853.64 fail=791 checksum=14414718799558193097
+2|V0_gen|w_k3_d_V0_gen|1|0|default|30|2026-11-13 04:24:35.435|2026-11-13 04:24:57.684|RESULT passes=30 median_s=0.740576 min_s=0.729036 mean_s=0.741418 sd_s=0.007124 throughput=4271.00 fail=791 checksum=14414718799558193097
+2|V0|w_k3_d_V0|1|0|default|32|2026-11-13 04:25:29.786|2026-11-13 04:25:52.449|RESULT passes=32 median_s=0.693389 min_s=0.685782 mean_s=0.695388 sd_s=0.008869 throughput=4561.65 fail=791 checksum=14414718799558193097
+2|Vlto|w_k3_d_Vlto|1|0|default|144|2026-11-13 04:26:22.521|2026-11-13 04:26:46.229|RESULT passes=144 median_s=0.162794 min_s=0.151515 mean_s=0.163161 sd_s=0.006287 throughput=19429.46 fail=791 checksum=14414718799558193097
+2|Vbest|w_k3_d_Vbest|1|0|default|111|2026-11-13 04:27:16.628|2026-11-13 04:27:38.765|RESULT passes=111 median_s=0.198075 min_s=0.190442 mean_s=0.199384 sd_s=0.007008 throughput=15968.72 fail=791 checksum=14414718799558193097
+2|Vofast|w_k3_d_Vofast|1|0|default|114|2026-11-13 04:28:09.366|2026-11-13 04:28:33.334|RESULT passes=114 median_s=0.202299 min_s=0.192829 mean_s=0.210193 sd_s=0.026968 throughput=15635.30 fail=791 checksum=14414718799558193097
+3|Vlto|w_k3_d_Vlto|1|0|default|141|2026-11-13 04:29:03.819|2026-11-13 04:29:26.284|RESULT passes=141 median_s=0.158685 min_s=0.151399 mean_s=0.159284 sd_s=0.004599 throughput=19932.61 fail=791 checksum=14414718799558193097
+3|Vunroll|w_k3_d_Vunroll|1|0|default|110|2026-11-13 04:29:56.904|2026-11-13 04:30:19.107|RESULT passes=110 median_s=0.198392 min_s=0.190687 mean_s=0.201780 sd_s=0.011095 throughput=15943.14 fail=791 checksum=14414718799558193097
+3|V0|w_k3_d_V0|1|0|default|32|2026-11-13 04:30:51.224|2026-11-13 04:31:13.545|RESULT passes=32 median_s=0.695314 min_s=0.688144 mean_s=0.697358 sd_s=0.006518 throughput=4549.02 fail=791 checksum=14414718799558193097
+3|Vbest|w_k3_d_Vbest|1|0|default|109|2026-11-13 04:31:44.160|2026-11-13 04:32:06.265|RESULT passes=109 median_s=0.201754 min_s=0.192196 mean_s=0.202740 sd_s=0.005644 throughput=15677.47 fail=791 checksum=14414718799558193097
+3|Vofast|w_k3_d_Vofast|1|0|default|115|2026-11-13 04:32:36.854|2026-11-13 04:32:59.701|RESULT passes=115 median_s=0.197187 min_s=0.189725 mean_s=0.198614 sd_s=0.007168 throughput=16040.64 fail=791 checksum=14414718799558193097
+3|V0_gen|w_k3_d_V0_gen|1|0|default|30|2026-11-13 04:33:31.944|2026-11-13 04:33:54.187|RESULT passes=30 median_s=0.739101 min_s=0.731953 mean_s=0.741199 sd_s=0.009903 throughput=4279.52 fail=791 checksum=14414718799558193097
+3|Vbest_gen|w_k3_d_Vbest_gen|1|0|default|92|2026-11-13 04:34:24.920|2026-11-13 04:34:47.131|RESULT passes=92 median_s=0.240304 min_s=0.232945 mean_s=0.241352 sd_s=0.005416 throughput=13162.51 fail=791 checksum=14414718799558193097
+3|Vall|w_k3_d_Vall|1|0|default|139|2026-11-13 04:35:17.622|2026-11-13 04:35:39.833|RESULT passes=139 median_s=0.159378 min_s=0.152738 mean_s=0.159741 sd_s=0.003982 throughput=19845.95 fail=791 checksum=14414718799558193097
+IDLE2_START|2026-11-13 04:35:39.837
+IDLE2_END|2026-11-13 04:36:39.843

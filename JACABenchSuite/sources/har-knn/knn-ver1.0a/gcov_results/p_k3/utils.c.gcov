@@ -1,0 +1,205 @@
+        -:    0:Source:src/utils.c
+        -:    1:
+        -:    2:#include <stdio.h>
+        -:    3:#include <float.h>
+        -:    4:#include <stdlib.h>
+        -:    5:
+        -:    6:#include "utils.h"
+        -:    7:
+        -:    8:
+        -:    9:/*
+        -:   10:* Verify if the classifications equal the original ones stored in key
+        -:   11:*/
+function verify_results called 0 returned 0% blocks executed 0%
+    #####:   12:void verify_results(int num_new_points, const Point *new_points, const CLASS_ID_TYPE *key) {
+        -:   13:	
+    #####:   14:    if (key == NULL) {
+branch  0 never executed (fallthrough)
+branch  1 never executed
+    #####:   15:        printf("Skipping verification.\n");
+call    0 never executed
+    #####:   16:        return;
+        -:   17:    }
+        -:   18:
+    #####:   19:    int passed = 1;
+    #####:   20:    printf("Verifying results...\n");
+call    0 never executed
+    #####:   21:    for (int i = 0; i < num_new_points; ++i) {
+branch  0 never executed
+branch  1 never executed (fallthrough)
+        -:   22:
+    #####:   23:        CLASS_ID_TYPE classified = new_points[i].classification_id;
+    #####:   24:        CLASS_ID_TYPE truth = key[i];
+        -:   25:
+    #####:   26:        if (classified == truth) {
+branch  0 never executed (fallthrough)
+branch  1 never executed
+    #####:   27:            printf(" %d %s %d\n", classified, "=", truth);
+call    0 never executed
+        -:   28:        } else {
+    #####:   29:            printf(" %d %s %d\n", classified, "!=", truth);
+call    0 never executed
+    #####:   30:            passed = 0;
+        -:   31:        }
+        -:   32:
+        -:   33:    }
+        -:   34:
+    #####:   35:    printf("Verification is complete: ");
+call    0 never executed
+    #####:   36:    if (passed == 1) {
+branch  0 never executed (fallthrough)
+branch  1 never executed
+    #####:   37:        printf("Passed!\n");
+call    0 never executed
+        -:   38:    } else {
+    #####:   39:        printf("Failed!\n");
+call    0 never executed
+        -:   40:    }
+        -:   41:}
+        -:   42:
+        -:   43:
+        -:   44:/*
+        -:   45:* Show points
+        -:   46:*/
+function show_points called 0 returned 0% blocks executed 0%
+    #####:   47:void show_points(int num_points, Point *points, int num_features) {
+        -:   48:
+    #####:   49:    for (int i = 0; i < num_points; i++) {
+branch  0 never executed
+branch  1 never executed (fallthrough)
+    #####:   50:		show_point(points[i], num_features);
+call    0 never executed
+        -:   51:    }
+    #####:   52:}
+        -:   53:
+        -:   54:/*
+        -:   55:* show the values of a point: features and class.
+        -:   56:*/
+function show_point called 0 returned 0% blocks executed 0%
+    #####:   57:void show_point(Point point, int num_features) {
+        -:   58:
+    #####:   59:    for (int j = 0; j < num_features; j++) {
+branch  0 never executed
+branch  1 never executed (fallthrough)
+    #####:   60:		if(j == 0)
+branch  0 never executed (fallthrough)
+branch  1 never executed
+    #####:   61:			printf("%.3f", point.features[j]);
+call    0 never executed
+        -:   62:		else
+    #####:   63:			printf(",%.3f", point.features[j]);
+call    0 never executed
+        -:   64:    }
+    #####:   65:    printf(", class = %d\n", point.classification_id);
+call    0 never executed
+    #####:   66:}
+        -:   67:
+        -:   68:
+        -:   69:/*
+        -:   70:* Output points: 
+        -:   71:* 	format = 1 => values seprated by a bank space
+        -:   72:*	format ! 1 => output according to the array initialization of C
+        -:   73:*/
+function output_points called 0 returned 0% blocks executed 0%
+    #####:   74:void output_points(int num_points, Point *points, int num_features, int format) {
+        -:   75:
+    #####:   76:	if(format == 1) {
+branch  0 never executed (fallthrough)
+branch  1 never executed
+    #####:   77:    for (int i = 0; i < num_points; i++) {
+branch  0 never executed
+branch  1 never executed
+    #####:   78:		output_point(points[i], num_features, format);
+call    0 never executed
+        -:   79:    }
+        -:   80:	} else {
+    #####:   81:	for (int i = 0; i < num_points; i++) {
+branch  0 never executed
+branch  1 never executed (fallthrough)
+    #####:   82:		printf("{{");
+call    0 never executed
+    #####:   83:		output_point(points[i], num_features, format);
+call    0 never executed
+    #####:   84:		printf("}");
+call    0 never executed
+    #####:   85:		if(i != num_points-1) printf(",\n");
+branch  0 never executed (fallthrough)
+branch  1 never executed
+call    2 never executed
+        -:   86:    }
+        -:   87:	}
+        -:   88:		
+    #####:   89:}
+        -:   90:
+        -:   91:/*
+        -:   92:* Output the values of a point: features and class.
+        -:   93:*/
+function output_point called 0 returned 0% blocks executed 0%
+    #####:   94:void output_point(Point point, int num_features, int format) {
+    #####:   95:	if(format == 1) {
+branch  0 never executed (fallthrough)
+branch  1 never executed
+    #####:   96:		for (int j = 0; j < num_features; j++) {
+branch  0 never executed
+branch  1 never executed (fallthrough)
+    #####:   97:			if(j == 0)
+branch  0 never executed (fallthrough)
+branch  1 never executed
+    #####:   98:				printf("%.3f", point.features[j]);
+call    0 never executed
+        -:   99:			else
+    #####:  100:				printf(" %.3f", point.features[j]);
+call    0 never executed
+        -:  101:		}
+    #####:  102:		printf(" %d\n", point.classification_id);
+call    0 never executed
+        -:  103:	} else {
+    #####:  104:		for (int j = 0; j < num_features; j++) {
+branch  0 never executed
+branch  1 never executed (fallthrough)
+    #####:  105:			if(j == 0)
+branch  0 never executed (fallthrough)
+branch  1 never executed
+    #####:  106:				printf("%.3f", point.features[j]);
+call    0 never executed
+        -:  107:			else
+    #####:  108:				printf(",%.3f", point.features[j]);
+call    0 never executed
+        -:  109:		}
+    #####:  110:		printf("},%d", point.classification_id);
+call    0 never executed
+        -:  111:	}
+    #####:  112:}
+        -:  113:
+function output_minmax called 0 returned 0% blocks executed 0%
+    #####:  114:void output_minmax(DATA_TYPE *min, DATA_TYPE *max, int num_features) {
+    #####:  115:	printf("{");
+call    0 never executed
+    #####:  116:	for (int j = 0; j < num_features; j++) {
+branch  0 never executed
+branch  1 never executed (fallthrough)
+    #####:  117:		if(j<num_features-1) printf("%.4f,",min[j]);
+branch  0 never executed (fallthrough)
+branch  1 never executed
+call    2 never executed
+    #####:  118:		else printf("%.4f",min[j]);
+call    0 never executed
+        -:  119:	}
+    #####:  120:	printf("}\n");
+call    0 never executed
+        -:  121:	
+    #####:  122:	printf("{");
+call    0 never executed
+    #####:  123:	for (int j = 0; j < num_features; j++) {
+branch  0 never executed
+branch  1 never executed (fallthrough)
+    #####:  124:		if(j<num_features-1) printf("%.4f,",max[j]);
+branch  0 never executed (fallthrough)
+branch  1 never executed
+call    2 never executed
+    #####:  125:		else printf("%.4f",max[j]);
+call    0 never executed
+        -:  126:	}
+    #####:  127:	printf("}\n");
+call    0 never executed
+    #####:  128:}

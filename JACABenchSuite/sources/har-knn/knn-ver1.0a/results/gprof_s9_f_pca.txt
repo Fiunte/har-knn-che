@@ -1,0 +1,12 @@
+Flat profile:
+
+Each sample counts as 0.01 seconds.
+  %   cumulative   self              self     total           
+ time   seconds   seconds    calls  us/call  us/call  name    
+ 46.07      1.23     1.23 58389903     0.02     0.02  pca_block_mask
+ 28.46      1.99     0.76    63261    12.01    41.89  get_3_NN
+ 23.22      2.61     0.62 106431994     0.01     0.01  pca_prune_l2
+  1.50      2.65     0.04    63261     0.63     0.63  pca_project_constprop_0
+  0.75      2.67     0.02                             _init
+  0.00      2.67     0.00    63261     0.00    41.89  knn_classifyinstance_3
+  0.00      2.67     0.00    63261     0.00     0.63  knn_pca_query

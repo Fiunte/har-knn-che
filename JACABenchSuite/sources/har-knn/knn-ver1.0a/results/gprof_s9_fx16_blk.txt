@@ -1,0 +1,12 @@
+Flat profile:
+
+Each sample counts as 0.01 seconds.
+  %   cumulative   self              self     total           
+ time   seconds   seconds    calls  us/call  us/call  name    
+ 93.85     16.02    16.02 29226582     0.55     0.58  fxb_block_constprop_0
+  5.57     16.97     0.95 29226582     0.03     0.03  fxb_any
+  0.29     17.02     0.05    63261     0.79   269.04  fxb_scan_constprop_0
+  0.18     17.05     0.03                             _init
+  0.12     17.07     0.02    63261     0.32     0.32  fx_top3_finish
+  0.00     17.07     0.00  3037692     0.00     0.00  fx_from
+  0.00     17.07     0.00    70644     0.00     0.00  fx_convert

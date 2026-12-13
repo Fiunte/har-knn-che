@@ -1,0 +1,14 @@
+# Fourth ARM study (CP3, 2026-12-12; main_swbench.c, one A9 core): query blocking with the query-lane loop kept for
+# the loop vectoriser (KNN_QB_NOUNROLL; QB=16 was slower than QB=8 and 32 in study 3), the blocked training set with
+# PCA block pruning and the first-component-sorted outward scan (DT=2: float only; double bound on the VFP vs float
+# bound on NEON, KNN_PCA_F32), and the best combination with EA every 4 features for float.
+# Run: scripts/arm_flag_study.sh scripts/arm_study4.txt
+qb8nu     | -O3 | - |        |                                   | DT=4 FX_FRAC=13 USE_SQRT=0 FIXED_NF KNN_QB=8 KNN_QB_NOUNROLL=1
+qb16nu    | -O3 | - |        |                                   | DT=4 FX_FRAC=13 USE_SQRT=0 FIXED_NF KNN_QB=16 KNN_QB_NOUNROLL=1
+qb32nu    | -O3 | - |        |                                   | DT=4 FX_FRAC=13 USE_SQRT=0 FIXED_NF KNN_QB=32 KNN_QB_NOUNROLL=1
+pcasort   | -O3 | - |        | -Wl,--defsym=_HEAP_SIZE=0x800000  | DT=2 USE_SQRT=0 FIXED_NF KNN_BLK=16 KNN_VBYTES=16 KNN_PCA=8 KNN_PCA2=16 KNN_BLK_SORT=1
+pcasortf  | -O3 | - |        | -Wl,--defsym=_HEAP_SIZE=0x800000  | DT=2 USE_SQRT=0 FIXED_NF KNN_BLK=16 KNN_VBYTES=16 KNN_PCA=8 KNN_PCA2=16 KNN_BLK_SORT=1 KNN_PCA_F32=1
+pcasortfea| -O3 | - |        | -Wl,--defsym=_HEAP_SIZE=0x800000  | DT=2 USE_SQRT=0 FIXED_NF KNN_BLK=16 KNN_VBYTES=16 KNN_PCA=8 KNN_PCA2=16 KNN_BLK_SORT=1 KNN_PCA_F32=1 KNN_EA=4
+pcaf      | -O3 | - |        | -Wl,--defsym=_HEAP_SIZE=0x800000  | DT=2 USE_SQRT=0 FIXED_NF KNN_BLK=16 KNN_VBYTES=16 KNN_PCA=8 KNN_PCA2=16 KNN_PCA_F32=1
+pcasortf4 | -O3 | - |        | -Wl,--defsym=_HEAP_SIZE=0x800000  | DT=2 USE_SQRT=0 FIXED_NF KNN_BLK=16 KNN_VBYTES=16 KNN_PCA=4 KNN_PCA2=16 KNN_BLK_SORT=1 KNN_PCA_F32=1
+best4     | -O3 | - | -flto  | -flto -O3 -Wl,--defsym=_HEAP_SIZE=0x400000 | DT=4 FX_FRAC=13 USE_SQRT=0 KNN_L2PF=0x70000007 FIXED_NF KNN_BLK=16 KNN_VBYTES=16 KNN_EA=4 FX_EA=8 FX_ORDER=1

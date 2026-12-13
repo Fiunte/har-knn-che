@@ -1,0 +1,4 @@
+# re-run of the blocked lines of arm_study2.txt after the posix_memalign fix (newlib of the BSP has none)
+blk16    | -O3 | - |        | -Wl,--defsym=_HEAP_SIZE=0x400000  | DT=4 FX_FRAC=13 USE_SQRT=0 FIXED_NF KNN_BLK=16 KNN_VBYTES=16
+blk32    | -O3 | - |        | -Wl,--defsym=_HEAP_SIZE=0x400000  | DT=4 FX_FRAC=13 USE_SQRT=0 FIXED_NF KNN_BLK=32 KNN_VBYTES=16
+blk16ea  | -O3 | - |        | -Wl,--defsym=_HEAP_SIZE=0x400000  | DT=4 FX_FRAC=13 USE_SQRT=0 FIXED_NF KNN_BLK=16 KNN_VBYTES=16 KNN_EA=8

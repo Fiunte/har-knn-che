@@ -1,0 +1,15 @@
+HWiNFO rows 13091, offset +0.20 s (estimated from the power edges); estimate 0.20 [0.00..0.40] contrast 14.4 W
+idle: cooldown 28.3 W, start 27.6 W, end 27.0 W
+offset used +0.20 s | idle 28.3 W | trim 2.0s start / 1.0s end | baseline V0
+tag            T n  s/pass    inf/s speedup   P(W) E_med(mJ) E_int(mJ)  inf/mJ inf/mJ_int inf/mJ_act E_gain spread%  Tpk clkBusy thr%   PL% clkAvg
+V0             1 3  0.6942     4557    1.00   43.7   30359.9   31004.2    0.10       0.10       0.30   1.00    38.9   66    1711  0.0   0.0   4400
+V1             1 3  0.6585     4804    1.05   41.1   26959.7   27123.0    0.12       0.12       0.38   1.13    30.9   64    1562  0.0   0.0   4399
+Vos            1 3  0.7165     4414    0.97   43.0   30780.5   31031.8    0.10       0.10       0.30   0.99    31.1   65    1723  0.0   0.0   4399
+VO1            1 3  0.6945     4554    1.00   40.9   28473.1   28716.1    0.11       0.11       0.36   1.07     2.0   62    1544  0.0   0.0   4400
+Vnovec         1 3  0.6933     4562    1.00   43.4   30102.4   29942.8    0.11       0.11       0.30   1.01    20.0   66    1569  0.0   0.0   4400
+Vnoinl         1 3  0.6577     4809    1.06   42.0   27617.1   27653.2    0.11       0.11       0.35   1.10     1.4   64    1638  0.0   0.0   4400
+Vofast0        1 3  0.3784     8360    1.83   43.7   16508.9   16579.6    0.19       0.19       0.54   1.84     3.9   65    1674  0.0   0.0   4399
+V2a            1 3  0.5204     6078    1.33   42.2   21946.4   22092.6    0.14       0.14       0.44   1.38    35.2   62    1649  0.0   0.0   4400
+
+E_med = plateau power x median pass time | E_int = measured energy of the whole run / passes | inf/mJ_act = idle-subtracted | E_gain = E_med(baseline)/E_med | spread% = (max-min)/median of E_med over rounds
+runs with HWiNFO coverage <90%: 0 | runs with thermal throttling or >=5% power-limit samples: 0

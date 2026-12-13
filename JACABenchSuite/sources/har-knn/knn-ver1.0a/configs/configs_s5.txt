@@ -1,0 +1,8 @@
+V0|w_k3_d_V0|1|0|default
+Vbest|w_k3_d_Vbest|1|0|default
+Vofast|w_k3_d_Vofast|1|0|default
+Vunroll|w_k3_d_Vunroll|1|0|default
+Vlto|w_k3_d_Vlto|1|0|default
+Vall|w_k3_d_Vall|1|0|default
+V0_gen|w_k3_d_V0_gen|1|0|default
+Vbest_gen|w_k3_d_Vbest_gen|1|0|default

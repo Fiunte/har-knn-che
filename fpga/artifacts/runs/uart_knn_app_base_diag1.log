@@ -1,0 +1,50 @@
+
+==================================================
+  kNN HAR on ZedBoard: ARM baseline vs ARM + FPGA
+==================================================
+K=3  float  features=43  train=7383  test=3163  row=44 floats
+compiler: gcc 13.3.0
+optimisation: ON (__OPTIMIZE__), NEON: ON, fast-math: ON
+timer: 333333343 counts/s (A9 global timer, running)
+clock check: cpu_cycles=20000042 gtimer_ticks=10000021 cpu_per_tick=2.00 gtimer_ctrl=0x00000001 arm_clk_ctrl=0x1F000200
+STAMP start xtime=0000000000C92FC0 gtimer=0000000000C92FCE
+  setup: pack training set           0.001099 s
+  setup: cache flush of training set 0.000581 s
+train @ 0x00370680   query_row @ 0x002DC100   query_hw @ 0x002E87C0   classes @ 0x002E5640
+
+[1] SW baseline on the ARM (1 pass)...
+STAMP sw_begin xtime=00000000015C9359 gtimer=00000000015C9367
+STAMP sw_end xtime=00000000E456AF9B gtimer=00000000E456AFA9
+[2] ARM + FPGA, one start per query (5 passes)...
+STAMP hs_end xtime=00000002E42D9E61 gtimer=00000002E42D9E6F
+[3] ARM + FPGA, one start for all queries (5 passes)...
+STAMP hb_end xtime=00000004E37364F1 gtimer=00000004E37364FF
+
+---- times (median of the passes, whole test set of 3163 queries) ----
+  SW  (ARM only)                     2.855572 s
+      best pass                      2.855572 s
+  HW-stream (ARM + FPGA)             1.287873 s
+      best pass                      1.287860 s
+  HW-batch  total                    1.286434 s
+      ARM prep (norm+pack+flush)     0.001447 s
+      kernel (start..results)        1.284986 s
+
+---- per instance / throughput ----
+  SW         902 us/inference   1107 inferences/s
+  HW-stream  407 us/inference   2455 inferences/s
+  HW-batch   406 us/inference   2458 inferences/s   (kernel only: 406 us/inference)
+
+---- speedup over the ARM baseline ----
+  HW-stream  (streaming, fair)       2.21 x
+  HW-batch   (incl. ARM prep)        2.21 x
+  HW-batch   (kernel only)           2.22 x
+
+---- correctness (classes of the SW baseline are the reference) ----
+  checksum SW        = C80B5E6030CFAFC9
+  checksum HW-stream = C80B5E6030CFAFC9
+  checksum HW-batch  = C80B5E6030CFAFC9
+  classes different from SW: HW-stream = 0, HW-batch = 0
+  correct classifications (of 3163): SW = 2372, HW-stream = 2372, HW-batch = 2372
+
+>>> TEST PASSED: FPGA classes identical to the ARM baseline <<<
+RESULT sw_us=2855572 hw_stream_us=1287873 hw_batch_total_us=1286434 hw_batch_kernel_us=1284986 bad_stream=0 bad_batch=0

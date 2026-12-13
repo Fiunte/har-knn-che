@@ -1,0 +1,28 @@
+fnf16 flags: optimised NEON fast-math, passes per variant: 2
+fnf16 ACTLR=0x00000047 (bit2 L1 D prefetch, bit1 L2 prefetch hint)  L2 prefetch ctrl=0x30000000  L2 aux ctrl=0x72360000
+fnf16 RESULTSW name=float us=11495132 best_us=11495068 correct=2372 checksum=C80B5E6030CFAFC9
+fnf16 RESULTSW name=fixed us=6627704 best_us=6627607 correct=2372 checksum=C80B5E6030CFAFC9
+ea16 flags: optimised NEON fast-math, passes per variant: 2
+ea16 ACTLR=0x00000047 (bit2 L1 D prefetch, bit1 L2 prefetch hint)  L2 prefetch ctrl=0x30000000  L2 aux ctrl=0x72360000
+ea16 RESULTSW name=float us=7816453 best_us=7816416 correct=2372 checksum=C80B5E6030CFAFC9
+ea16 RESULTSW name=fixed us=6335573 best_us=6335471 correct=2372 checksum=C80B5E6030CFAFC9
+ea16b flags: optimised NEON fast-math, passes per variant: 2
+ea16b ACTLR=0x00000047 (bit2 L1 D prefetch, bit1 L2 prefetch hint)  L2 prefetch ctrl=0x30000000  L2 aux ctrl=0x72360000
+ea16b RESULTSW name=float us=8319620 best_us=8319580 correct=2372 checksum=C80B5E6030CFAFC9
+ea16b RESULTSW name=fixed us=4938290 best_us=4938235 correct=2372 checksum=C80B5E6030CFAFC9
+blk16 BUILD FAILED (see runs/armflags/build_blk16.log)
+blk32 BUILD FAILED (see runs/armflags/build_blk32.log)
+blk16ea BUILD FAILED (see runs/armflags/build_blk16ea.log)
+qb8 flags: optimised NEON fast-math, passes per variant: 2
+qb8 ACTLR=0x00000047 (bit2 L1 D prefetch, bit1 L2 prefetch hint)  L2 prefetch ctrl=0x30000000  L2 aux ctrl=0x72360000
+qb8 RESULTSW name=float us=11496483 best_us=11496437 correct=2372 checksum=C80B5E6030CFAFC9
+qb8 RESULTSW name=float_qb us=7127369 best_us=7127358 correct=2372 checksum=C80B5E6030CFAFC9
+qb8 RESULTSW name=fixed us=6627626 best_us=6627580 correct=2372 checksum=C80B5E6030CFAFC9
+ltol2 flags: optimised NEON fast-math, passes per variant: 2
+ltol2 ACTLR=0x00000047 (bit2 L1 D prefetch, bit1 L2 prefetch hint)  L2 prefetch ctrl=0x70000007  L2 aux ctrl=0x72360000
+ltol2 RESULTSW name=float us=9037650 best_us=9037622 correct=2372 checksum=C80B5E6030CFAFC9
+ltol2 RESULTSW name=fixed us=6470119 best_us=6470092 correct=2372 checksum=C80B5E6030CFAFC9
+ltol2ea flags: optimised NEON fast-math, passes per variant: 2
+ltol2ea ACTLR=0x00000047 (bit2 L1 D prefetch, bit1 L2 prefetch hint)  L2 prefetch ctrl=0x70000007  L2 aux ctrl=0x72360000
+ltol2ea RESULTSW name=float us=7187333 best_us=7187265 correct=2372 checksum=C80B5E6030CFAFC9
+ltol2ea RESULTSW name=fixed us=5176458 best_us=5176431 correct=2372 checksum=C80B5E6030CFAFC9

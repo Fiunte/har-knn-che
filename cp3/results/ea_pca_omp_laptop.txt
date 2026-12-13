@@ -1,0 +1,36 @@
+# OpenMP float early abandoning, chunk size E (KNN_EA=E; 0 = none). WISDM K=3, CP1 BESTS flags + -fopenmp, KNN_SIMD=0 FIXED_NF.
+# Laptop i7-4710HQ, 3 interleaved rounds, REPEAT=30 (4 threads) / 6 (1 thread). Only the ratios are meaningful (laptop clock varies).
+# round E median_s checksum (4 threads)
+1 0 median_s=0.054782 checksum=14414718799558193097 
+1 8 median_s=0.134431 checksum=14414718799558193097 
+1 16 median_s=0.104251 checksum=14414718799558193097 
+1 24 median_s=0.061472 checksum=14414718799558193097 
+1 32 median_s=0.062429 checksum=14414718799558193097 
+1 40 median_s=0.053089 checksum=14414718799558193097 
+2 0 median_s=0.054887 checksum=14414718799558193097 
+2 8 median_s=0.134061 checksum=14414718799558193097 
+2 16 median_s=0.104225 checksum=14414718799558193097 
+2 24 median_s=0.062258 checksum=14414718799558193097 
+2 32 median_s=0.062542 checksum=14414718799558193097 
+2 40 median_s=0.054449 checksum=14414718799558193097 
+3 0 median_s=0.053174 checksum=14414718799558193097 
+3 8 median_s=0.138520 checksum=14414718799558193097 
+3 16 median_s=0.104625 checksum=14414718799558193097 
+3 24 median_s=0.060604 checksum=14414718799558193097 
+3 32 median_s=0.063615 checksum=14414718799558193097 
+3 40 median_s=0.051532 checksum=14414718799558193097 
+# 1 thread, medians of 3 rounds: E=0 0.158838 0.158733 0.160382 | E=24 0.186905 0.175311 0.175753 | E=40 0.151312 0.150369 0.151132
+
+# OpenMP PCA pruning (KNN_PCA=4 KNN_PCA2=16) vs plain OpenMP, same flags; columns: threads, 0=plain 1=PCA, median, checksum (3 interleaved rounds)
+1 0 median_s=0.161449 checksum=14414718799558193097 
+1 1 median_s=0.144340 checksum=14414718799558193097 
+1 0 median_s=0.158472 checksum=14414718799558193097 
+1 1 median_s=0.143274 checksum=14414718799558193097 
+1 0 median_s=0.157680 checksum=14414718799558193097 
+1 1 median_s=0.148112 checksum=14414718799558193097 
+4 0 median_s=0.054160 checksum=14414718799558193097 
+4 1 median_s=0.060664 checksum=14414718799558193097 
+4 0 median_s=0.055290 checksum=14414718799558193097 
+4 1 median_s=0.059472 checksum=14414718799558193097 
+4 0 median_s=0.055032 checksum=14414718799558193097 
+4 1 median_s=0.060033 checksum=14414718799558193097 

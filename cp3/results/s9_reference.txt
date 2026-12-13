@@ -1,0 +1,9 @@
+# Reference class checksums (FNV-1a of the classes, main.c) of the -O2 float build, no sqrt; double, float and
+# fx16 mode 0 Q3.13 give the same classes in every case below (laptop, cp3/results/s9_exact*_laptop.txt).
+# scenario K  fail  checksum
+wisdm   3   791  14414718799558193097
+wisdm   5   762  10641461564600838663
+wisdm  20   770  1656841244236313934
+pamap2  3   236  16595757139848420726
+pamap2  5   216  13999498602412500624
+pamap2 20   217  1550020451149251219

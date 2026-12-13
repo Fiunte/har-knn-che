@@ -1,0 +1,148 @@
+
+
+================================================================
+== Vitis HLS Report for 'knn_v0_Pipeline_VITIS_LOOP_109_4'
+================================================================
+* Date:           Tue Nov 24 03:11:01 2026
+
+* Version:        2025.1.1 (Build 6214317 on Sep 11 2025)
+* Project:        knn_v0_hls
+* Solution:       hls (Vivado IP Flow Target)
+* Product family: zynq
+* Target device:  xc7z020-clg484-1
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+----------+----------+------------+
+    |  Clock |  Target  | Estimated| Uncertainty|
+    +--------+----------+----------+------------+
+    |ap_clk  |  10.00 ns|  4.842 ns|     1.20 ns|
+    +--------+----------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+-----------+-----------+-----+-----+------------------------------------------------+
+    |  Latency (cycles) |   Latency (absolute)  |  Interval |                    Pipeline                    |
+    |   min   |   max   |    min    |    max    | min | max |                      Type                      |
+    +---------+---------+-----------+-----------+-----+-----+------------------------------------------------+
+    |        5|        5|  50.000 ns|  50.000 ns|    4|    4|  loop auto-rewind stp (delay=0 clock cycles(s))|
+    +---------+---------+-----------+-----------+-----+-----+------------------------------------------------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        +--------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |                    |  Latency (cycles) | Iteration|  Initiation Interval  | Trip |          |
+        |      Loop Name     |   min   |   max   |  Latency |  achieved |   target  | Count| Pipelined|
+        +--------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |- VITIS_LOOP_109_4  |        3|        3|         2|          1|          1|     3|       yes|
+        +--------------------+---------+---------+----------+-----------+-----------+------+----------+
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+-----+--------+-------+-----+
+|       Name      | BRAM_18K| DSP |   FF   |  LUT  | URAM|
++-----------------+---------+-----+--------+-------+-----+
+|DSP              |        -|    -|       -|      -|    -|
+|Expression       |        -|    -|       0|     22|    -|
+|FIFO             |        -|    -|       -|      -|    -|
+|Instance         |        -|    -|       -|      -|    -|
+|Memory           |        -|    -|       -|      -|    -|
+|Multiplexer      |        -|    -|       0|     36|    -|
+|Register         |        -|    -|      31|      -|    -|
++-----------------+---------+-----+--------+-------+-----+
+|Total            |        0|    0|      31|     58|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Available        |      280|  220|  106400|  53200|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Utilization (%)  |        0|    0|      ~0|     ~0|    0|
++-----------------+---------+-----+--------+-------+-----+
+
++ Detail: 
+    * Instance: 
+    N/A
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +---------------------+----------+----+---+----+------------+------------+
+    |    Variable Name    | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +---------------------+----------+----+---+----+------------+------------+
+    |add_ln109_fu_98_p2   |         +|   0|  0|  10|           2|           1|
+    |icmp_ln109_fu_92_p2  |      icmp|   0|  0|  10|           2|           2|
+    |ap_enable_pp0        |       xor|   0|  0|   2|           1|           2|
+    +---------------------+----------+----+---+----+------------+------------+
+    |Total                |          |   0|  0|  22|           5|           5|
+    +---------------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +-------------------------+----+-----------+-----+-----------+
+    |           Name          | LUT| Input Size| Bits| Total Bits|
+    +-------------------------+----+-----------+-----+-----------+
+    |ap_done_int              |   9|          2|    1|          2|
+    |ap_enable_reg_pp0_iter1  |   9|          2|    1|          2|
+    |ap_sig_allocacmp_m_1     |   9|          2|    2|          4|
+    |m_fu_34                  |   9|          2|    2|          4|
+    +-------------------------+----+-----------+-----+-----------+
+    |Total                    |  36|          8|    6|         12|
+    +-------------------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +------------------------------------------+---+----+-----+-----------+
+    |                   Name                   | FF| LUT| Bits| Const Bits|
+    +------------------------------------------+---+----+-----+-----------+
+    |ap_CS_fsm                                 |  1|   0|    1|          0|
+    |ap_done_reg                               |  1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter1                   |  1|   0|    1|          0|
+    |best_points_classification_id_03_fu_46    |  8|   0|    8|          0|
+    |best_points_classification_id_1_02_fu_42  |  8|   0|    8|          0|
+    |best_points_classification_id_2_01_fu_38  |  8|   0|    8|          0|
+    |m_1_reg_174                               |  2|   0|    2|          0|
+    |m_fu_34                                   |  2|   0|    2|          0|
+    +------------------------------------------+---+----+-----+-----------+
+    |Total                                     | 31|   0|   31|          0|
+    +------------------------------------------+---+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++----------------------------------------+-----+-----+------------+----------------------------------+--------------+
+|                RTL Ports               | Dir | Bits|  Protocol  |           Source Object          |    C Type    |
++----------------------------------------+-----+-----+------------+----------------------------------+--------------+
+|ap_clk                                  |   in|    1|  ap_ctrl_hs|  knn_v0_Pipeline_VITIS_LOOP_109_4|  return value|
+|ap_rst                                  |   in|    1|  ap_ctrl_hs|  knn_v0_Pipeline_VITIS_LOOP_109_4|  return value|
+|ap_start                                |   in|    1|  ap_ctrl_hs|  knn_v0_Pipeline_VITIS_LOOP_109_4|  return value|
+|ap_done                                 |  out|    1|  ap_ctrl_hs|  knn_v0_Pipeline_VITIS_LOOP_109_4|  return value|
+|ap_idle                                 |  out|    1|  ap_ctrl_hs|  knn_v0_Pipeline_VITIS_LOOP_109_4|  return value|
+|ap_ready                                |  out|    1|  ap_ctrl_hs|  knn_v0_Pipeline_VITIS_LOOP_109_4|  return value|
+|dist_points_classification_id_address0  |  out|   13|   ap_memory|     dist_points_classification_id|         array|
+|dist_points_classification_id_ce0       |  out|    1|   ap_memory|     dist_points_classification_id|         array|
+|dist_points_classification_id_q0        |   in|    8|   ap_memory|     dist_points_classification_id|         array|
+|ids0_out                                |  out|    8|      ap_vld|                          ids0_out|       pointer|
+|ids0_out_ap_vld                         |  out|    1|      ap_vld|                          ids0_out|       pointer|
+|ids1_out                                |  out|    8|      ap_vld|                          ids1_out|       pointer|
+|ids1_out_ap_vld                         |  out|    1|      ap_vld|                          ids1_out|       pointer|
+|ids2_out                                |  out|    8|      ap_vld|                          ids2_out|       pointer|
+|ids2_out_ap_vld                         |  out|    1|      ap_vld|                          ids2_out|       pointer|
++----------------------------------------+-----+-----+------------+----------------------------------+--------------+
+

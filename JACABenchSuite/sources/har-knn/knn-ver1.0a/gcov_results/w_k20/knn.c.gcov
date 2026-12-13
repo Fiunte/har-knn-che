@@ -1,0 +1,667 @@
+        -:    0:Source:src/knn.c
+        -:    1:/**
+        -:    2:*	k-NN
+        -:    3:*
+        -:    4:*	Versions
+        -:    5:*	- v1.0, January 2025 (from previous versions)
+        -:    6:*	- OpenMP version (Checkpoint 1): intra-query parallelism, see the
+        -:    7:*	  "#ifdef _OPENMP" blocks. Compiling WITHOUT -fopenmp gives exactly the
+        -:    8:*	  original serial code, so the same file serves as baseline and as
+        -:    9:*	  parallel version.
+        -:   10:*
+        -:   11:*	by João MP Cardoso
+        -:   12:*	Email: jmpc@fe.up.pt
+        -:   13:*
+        -:   14:*	SPeCS, FEUP.DEI, University of Porto, Portugal
+        -:   15:*/
+        -:   16:
+        -:   17:#include <math.h>
+        -:   18:#include <limits.h>
+        -:   19:#include "knn.h"
+        -:   20:#include "params.h"
+        -:   21:
+        -:   22:#ifdef _OPENMP
+        -:   23:#include <omp.h>
+        -:   24:
+        -:   25:/*
+        -:   26:*  Compile-time switches of the OpenMP version (pass with -D...)
+        -:   27:*
+        -:   28:*  KNN_SIMD 0|1
+        -:   29:*     0 (default): every distance is summed in the original order j=0..d-1
+        -:   30:*                  => bit-identical to the serial baseline, PROVIDED the compiler
+        -:   31:*                  does not contract a*b+c into fused multiply-adds (FMA). That
+        -:   32:*                  holds without -march=native / -mfma, or when compiling with
+        -:   33:*                  -ffp-contract=off. With FMA contraction the rounding of the
+        -:   34:*                  sum changes and a distance may differ in the last bit(s).
+        -:   35:*     1          : '#pragma omp simd reduction' lets the compiler vectorise the
+        -:   36:*                  sum over j. The sum is re-associated, so a distance may differ
+        -:   37:*                  from the baseline in the last bit(s). Mathematically identical,
+        -:   38:*                  but check the output against the baseline.
+        -:   39:*
+        -:   40:*  KNN_BASELINE_QUIRK 0|1   (K==3 specialised path only)
+        -:   41:*     1 (default): reproduce what the baseline really returns. select_3_nearest()
+        -:   42:*                  copies the winners onto dist_points[0..2] in place and may read
+        -:   43:*                  a slot it has already overwritten when one of the 3 true
+        -:   44:*                  neighbours is training instance 0 or 1. 1 keeps the classes
+        -:   45:*                  identical to the baseline (and to the VERIFY golden keys).
+        -:   46:*     0          : return the true 3-NN.
+        -:   47:*
+        -:   48:*  KNN_PAR_SELECT 0|1       (general K path only)
+        -:   49:*     0 (default): distances computed in parallel, then the ORIGINAL serial
+        -:   50:*                  select_k_nearest(): identical to the baseline by construction,
+        -:   51:*                  including the tie behaviour of its swap-based selection.
+        -:   52:*     1          : every thread keeps its own top-k and the lists are merged
+        -:   53:*                  (removes the O(k*n) serial part). Exact k-NN; ties between
+        -:   54:*                  equal distances are broken by lowest training index, which
+        -:   55:*                  can differ from the baseline only on EXACT distance ties.
+        -:   56:*/
+        -:   57:#ifndef KNN_SIMD
+        -:   58:#define KNN_SIMD 0
+        -:   59:#endif
+        -:   60:#ifndef KNN_BASELINE_QUIRK
+        -:   61:#define KNN_BASELINE_QUIRK 1
+        -:   62:#endif
+        -:   63:#ifndef KNN_PAR_SELECT
+        -:   64:#define KNN_PAR_SELECT 0
+        -:   65:#endif
+        -:   66:
+        -:   67:/*
+        -:   68:*  Distance between two points: same operations, same order as the baseline.
+        -:   69:*/
+        -:   70:static inline DATA_TYPE knn_distance(const DATA_TYPE *a, const DATA_TYPE *b, int num_features) {
+        -:   71:	DATA_TYPE distance = (DATA_TYPE) 0.0;
+        -:   72:
+        -:   73:	#if DIST_METHOD == 1 // Euclidean distance
+        -:   74:	#if KNN_SIMD
+        -:   75:	#pragma omp simd reduction(+:distance)
+        -:   76:	#endif
+        -:   77:	for (int j = 0; j < num_features; j++) {
+        -:   78:		DATA_TYPE diff = (DATA_TYPE) a[j] - (DATA_TYPE) b[j];
+        -:   79:		distance += diff * diff;
+        -:   80:	}
+        -:   81:	#if USE_SQRT == 1
+        -:   82:		#if MATH_TYPE == 1 && DT == 2 // float
+        -:   83:			distance = sqrtf(distance);
+        -:   84:		#else // double
+        -:   85:			distance = sqrt(distance);
+        -:   86:		#endif
+        -:   87:	#endif
+        -:   88:
+        -:   89:	#elif DIST_METHOD == 2 // Manhattan distance
+        -:   90:	#if KNN_SIMD
+        -:   91:	#pragma omp simd reduction(+:distance)
+        -:   92:	#endif
+        -:   93:	for (int j = 0; j < num_features; j++) {
+        -:   94:		#if MATH_TYPE == 1 && DT == 2 // float
+        -:   95:		DATA_TYPE absdiff = fabsf((DATA_TYPE) a[j] - (DATA_TYPE) b[j]);
+        -:   96:		#else // double
+        -:   97:		DATA_TYPE absdiff = fabs((DATA_TYPE) a[j] - (DATA_TYPE) b[j]);
+        -:   98:		#endif
+        -:   99:		distance += absdiff;
+        -:  100:	}
+        -:  101:	#endif
+        -:  102:
+        -:  103:	return distance;
+        -:  104:}
+        -:  105:
+        -:  106:/*
+        -:  107:*  Total order used by every selection below: (distance, training index).
+        -:  108:*  Serial scan => the lowest index wins a tie. Using the same order in the
+        -:  109:*  per-thread lists and in the merge makes the result independent of the number
+        -:  110:*  of threads and of the order in which threads finish.
+        -:  111:*/
+        -:  112:static inline int lex_less(DATA_TYPE da, int ia, DATA_TYPE db, int ib) {
+        -:  113:	return (da < db) || (da == db && ia < ib);
+        -:  114:}
+        -:  115:#endif // _OPENMP
+        -:  116:
+        -:  117:
+        -:  118:#if SPECIALIZED == 1 && K == 3
+        -:  119:#define SWAP(a,b,c) c = a; a = b; b = c;  
+        -:  120:
+        -:  121:/**
+        -:  122:*  Get the 3 nearest points.
+        -:  123:*  This version stores the 3 nearest points in the first 3 positions of dist_point
+        -:  124:*/
+        -:  125:void select_3_nearest(BestPoint *dist_points, int num_points) {
+        -:  126:
+        -:  127:    DATA_TYPE md1, md2, md3, mdaux;
+        -:  128:    int di1, di2, di3, diaux;
+        -:  129:
+        -:  130:	md1 = dist_points[0].distance;
+        -:  131:	di1 = 0;
+        -:  132:	md2 = dist_points[1].distance;
+        -:  133:	di2 = 1;
+        -:  134:	md3 = dist_points[2].distance;
+        -:  135:	di3 = 2;
+        -:  136:	
+        -:  137:	if(md1 > md2) {
+        -:  138:		SWAP(md1, md2, mdaux);
+        -:  139:		SWAP(di1, di2, diaux);
+        -:  140:	} 
+        -:  141:	if(md2 > md3) {
+        -:  142:		SWAP(md2, md3, mdaux);
+        -:  143:		SWAP(di2, di3, diaux);
+        -:  144:	}
+        -:  145:	if(md1 > md2) {
+        -:  146:		SWAP(md1, md2, mdaux);
+        -:  147:		SWAP(di1, di2, diaux);
+        -:  148:	}
+        -:  149:		
+        -:  150:	for(int i = 3; i < num_points; i++) {
+        -:  151:		mdaux = dist_points[i].distance;
+        -:  152:		diaux = i;
+        -:  153:		
+        -:  154:		if(mdaux < md1) {
+        -:  155:			md3 = md2; di3 = di2;
+        -:  156:			md2 = md1; di2 = di1;
+        -:  157:			md1 = mdaux; di1 = diaux;
+        -:  158:		} else if(mdaux < md2) {
+        -:  159:			md3 = md2; di3 = di2;
+        -:  160:			md2 = mdaux; di2 = diaux;
+        -:  161:		} else if(mdaux < md3) {
+        -:  162:			md3 = mdaux; di3 = diaux;
+        -:  163:		}
+        -:  164:	}
+        -:  165:            
+        -:  166:	dist_points[0].distance = dist_points[di1].distance;
+        -:  167:	dist_points[0].classification_id = dist_points[di1].classification_id;
+        -:  168:	
+        -:  169:	dist_points[1].distance = dist_points[di2].distance;
+        -:  170:	dist_points[1].classification_id = dist_points[di2].classification_id;
+        -:  171:	
+        -:  172:	dist_points[2].distance = dist_points[di3].distance;
+        -:  173:	dist_points[2].classification_id = dist_points[di3].classification_id;
+        -:  174:}
+        -:  175:
+        -:  176:/*
+        -:  177:*	Classify using the 3 nearest neighbors identified by the get_3_NN
+        -:  178:*	function. The classification uses plurality voting.
+        -:  179:*
+        -:  180:*	Note: it assumes that classes are identified from 0 to num_classes - 1.
+        -:  181:*/
+        -:  182:CLASS_ID_TYPE plurality_voting_3(BestPoint *best_points) {
+        -:  183:
+        -:  184:	CLASS_ID_TYPE ids0 = best_points[0].classification_id;
+        -:  185:    CLASS_ID_TYPE ids1 = best_points[1].classification_id;
+        -:  186:    CLASS_ID_TYPE ids2 = best_points[2].classification_id;
+        -:  187:	
+        -:  188:	CLASS_ID_TYPE classification_id = ids0; // assuming they are sorted then the first one is the class
+        -:  189:		
+        -:  190:    if(ids0 == ids2)
+        -:  191:        classification_id = ids0;
+        -:  192:    else if(ids1 == ids2)
+        -:  193:        classification_id = ids1;
+        -:  194:	
+        -:  195:    return classification_id;
+        -:  196:}
+        -:  197:
+        -:  198:void copy_3_nearest(BestPoint *dist_points, BestPoint *best_points) {
+        -:  199:    best_points[0].classification_id = dist_points[0].classification_id;
+        -:  200:    best_points[0].distance = dist_points[0].distance;
+        -:  201:	
+        -:  202:    best_points[1].classification_id = dist_points[1].classification_id;
+        -:  203:    best_points[1].distance = dist_points[1].distance;
+        -:  204:	
+        -:  205:    best_points[2].classification_id = dist_points[2].classification_id;
+        -:  206:    best_points[2].distance = dist_points[2].distance;
+        -:  207:}
+        -:  208:
+        -:  209:#ifdef _OPENMP
+        -:  210:/* ------------------------------------------------------------------------
+        -:  211:*  OpenMP get_3_NN: fused distance + top-3, parallel over the training set.
+        -:  212:*
+        -:  213:*  Each thread scans a contiguous chunk of the training points, keeps its own
+        -:  214:*  sorted top-3 (private, in registers/stack) and the per-thread lists are
+        -:  215:*  combined by a user-defined reduction. No dist_points[] array is needed any
+        -:  216:*  more, so there is no shared write traffic at all.
+        -:  217:* ------------------------------------------------------------------------ */
+        -:  218:typedef struct {
+        -:  219:	DATA_TYPE d[3];   // distances, ascending
+        -:  220:	int       ix[3];  // training-set indices of those distances
+        -:  221:} Top3;
+        -:  222:
+        -:  223:static inline void top3_init(Top3 *t) {
+        -:  224:	for (int m = 0; m < 3; m++) { t->d[m] = MAX_FP_VAL; t->ix[m] = INT_MAX; }
+        -:  225:}
+        -:  226:
+        -:  227:// insert candidate (nd, ni); keeps the 3 smallest (distance, index) pairs sorted
+        -:  228:static inline void top3_insert(Top3 *t, DATA_TYPE nd, int ni) {
+        -:  229:	if (!lex_less(nd, ni, t->d[2], t->ix[2])) return; // common case: not among the 3 best
+        -:  230:	if (lex_less(nd, ni, t->d[1], t->ix[1])) {
+        -:  231:		t->d[2] = t->d[1]; t->ix[2] = t->ix[1];
+        -:  232:		if (lex_less(nd, ni, t->d[0], t->ix[0])) {
+        -:  233:			t->d[1] = t->d[0]; t->ix[1] = t->ix[0];
+        -:  234:			t->d[0] = nd;      t->ix[0] = ni;
+        -:  235:		} else {
+        -:  236:			t->d[1] = nd;      t->ix[1] = ni;
+        -:  237:		}
+        -:  238:	} else {
+        -:  239:		t->d[2] = nd; t->ix[2] = ni;
+        -:  240:	}
+        -:  241:}
+        -:  242:
+        -:  243:static inline void top3_merge(Top3 *out, const Top3 *in) {
+        -:  244:	for (int m = 0; m < 3; m++) top3_insert(out, in->d[m], in->ix[m]);
+        -:  245:}
+        -:  246:
+        -:  247:// combiner is commutative and associative (it computes "the 3 smallest of the union")
+        -:  248:#pragma omp declare reduction(top3_min : Top3 : top3_merge(&omp_out, &omp_in)) \
+        -:  249:	initializer(top3_init(&omp_priv))
+        -:  250:
+        -:  251:void get_3_NN(Point *new_point, Point *known_points, int num_points,
+        -:  252:	BestPoint *best_points, int num_features) {
+        -:  253:
+        -:  254:	Top3 best;
+        -:  255:	top3_init(&best);
+        -:  256:
+        -:  257:	// if(!omp_in_parallel()): when the caller already runs in a parallel region
+        -:  258:	// (query-level parallelism in main.c) this loop simply runs serially.
+        -:  259:	#pragma omp parallel for schedule(static) if(!omp_in_parallel()) \
+        -:  260:		reduction(top3_min : best) \
+        -:  261:		default(none) shared(new_point, known_points) firstprivate(num_points, num_features)
+        -:  262:	for (int i = 0; i < num_points; i++) {
+        -:  263:		DATA_TYPE dist = knn_distance(new_point->features, known_points[i].features, num_features);
+        -:  264:		top3_insert(&best, dist, i);
+        -:  265:	}
+        -:  266:
+        -:  267:	// true 3 nearest neighbours, sorted by (distance, index)
+        -:  268:	BestPoint nb[3];
+        -:  269:	for (int m = 0; m < 3; m++) {
+        -:  270:		nb[m].classification_id = known_points[best.ix[m]].classification_id;
+        -:  271:		nb[m].distance = best.d[m];
+        -:  272:	}
+        -:  273:
+        -:  274:	#if KNN_BASELINE_QUIRK
+        -:  275:	// Emulate the in-place copy of select_3_nearest():
+        -:  276:	//   dist_points[0] = dist_points[di1];
+        -:  277:	//   dist_points[1] = dist_points[di2];   <- reads the NEW slot 0 when di2 == 0
+        -:  278:	//   dist_points[2] = dist_points[di3];   <- reads the NEW slot 0/1 when di3 == 0/1
+        -:  279:	best_points[0] = nb[0];
+        -:  280:	best_points[1] = (best.ix[1] == 0) ? best_points[0] : nb[1];
+        -:  281:	best_points[2] = (best.ix[2] == 0) ? best_points[0] :
+        -:  282:	                 (best.ix[2] == 1) ? best_points[1] : nb[2];
+        -:  283:	#else
+        -:  284:	for (int m = 0; m < 3; m++) best_points[m] = nb[m];
+        -:  285:	#endif
+        -:  286:}
+        -:  287:
+        -:  288:#else // serial baseline, unchanged
+        -:  289:
+        -:  290:void get_3_NN(Point *new_point, Point *known_points, int num_points,
+        -:  291:	BestPoint *best_points, int num_features) {
+        -:  292:		      
+        -:  293:	//printf("num points %d, num featurs %d\n", num_points, num_features);
+        -:  294:	#if DIMEM == 0
+        -:  295:	BestPoint dist_points[num_points];
+        -:  296:    #else
+        -:  297:	BestPoint *dist_points = (BestPoint *) malloc(num_points*sizeof(BestPoint));
+        -:  298:	#endif 
+        -:  299:	 
+        -:  300:    // calculate the Euclidean distance between the Point to classify and each Point in the
+        -:  301:    // training dataset (knowledge base)
+        -:  302:    for (int i = 0; i < num_points; i++) {
+        -:  303:        DATA_TYPE distance = (DATA_TYPE) 0.0;
+        -:  304:
+        -:  305:		#if DIST_METHOD == 1 // calculate the Euclidean distance
+        -:  306:        for (int j = 0; j < num_features; j++) {
+        -:  307:            DATA_TYPE diff = (DATA_TYPE) new_point->features[j] - (DATA_TYPE) known_points[i].features[j];
+        -:  308:            distance += diff * diff;
+        -:  309:        }
+        -:  310:		#if USE_SQRT == 1
+        -:  311:			#if MATH_TYPE == 1 && DT == 2 // float
+        -:  312:				distance = sqrtf(distance);
+        -:  313:			#else // double
+        -:  314:				distance = sqrt(distance);
+        -:  315:			#endif
+        -:  316:		#endif
+        -:  317:	
+        -:  318:		#elif DIST_METHOD == 2 // calculate the Manhattan distance
+        -:  319:		for (int j = 0; j < num_features; j++) {
+        -:  320:			#if MATH_TYPE == 1 && DT == 2 // float
+        -:  321:            DATA_TYPE absdiff = fabsf((DATA_TYPE) new_point->features[j] - (DATA_TYPE) known_points[i].features[j]);
+        -:  322:            #else // double
+        -:  323:            DATA_TYPE absdiff = fabs((DATA_TYPE) new_point->features[j] - (DATA_TYPE) known_points[i].features[j]);
+        -:  324:			#endif
+        -:  325:			distance += absdiff;
+        -:  326:        }
+        -:  327:		#endif
+        -:  328:		
+        -:  329:        dist_points[i].classification_id = known_points[i].classification_id;
+        -:  330:        dist_points[i].distance = distance;
+        -:  331:    }
+        -:  332:
+        -:  333:	// select the k nearest Points: 3 first elements of dist_points
+        -:  334:    select_3_nearest(dist_points, num_points);
+        -:  335:	
+        -:  336:	// copy the 3 first elements of dist_points to the best_points data structure
+        -:  337:    copy_3_nearest(dist_points, best_points);
+        -:  338:	
+        -:  339:	#if DIMEM != 0
+        -:  340:	free(dist_points);
+        -:  341:	#endif
+        -:  342:}
+        -:  343:#endif // _OPENMP
+        -:  344:
+        -:  345:/*
+        -:  346:* Classify a given Point (instance) with a code version specialized for k=3.
+        -:  347:* It returns the classified class ID.
+        -:  348:*/
+        -:  349:CLASS_ID_TYPE knn_classifyinstance_3(Point *new_point, Point *known_points, int num_points, int num_features) {
+        -:  350:
+        -:  351:	//BestPoint *best_points = (BestPoint *) calloc(k, sizeof(BestPoint)) ;
+        -:  352:    BestPoint best_points[3]; // Array with the k nearest points to the Point to classify
+        -:  353:
+        -:  354:    // calculate the distances of the new point to each of the known points and get
+        -:  355:    // the k nearest points
+        -:  356:    get_3_NN(new_point, known_points, num_points, best_points, num_features);
+        -:  357:
+        -:  358:	// use plurality voting of 3 classes to return the class inferred for the new point
+        -:  359:	CLASS_ID_TYPE classID = plurality_voting_3(best_points);
+        -:  360:	
+        -:  361:	return classID;
+        -:  362:}
+        -:  363:
+        -:  364:#else
+        -:  365:/**
+        -:  366:*  Copy the top k nearest points (first k elements of dist_points)
+        -:  367:*  to a data structure (best_points) with k points
+        -:  368:*/
+function copy_k_nearest called 3163 returned 100% blocks executed 100%
+     3163:  369:void copy_k_nearest(BestPoint *dist_points, BestPoint *best_points, K_TYPE k) {
+        -:  370:
+    66423:  371:    for(int i = 0; i < k; i++) {   // we only need the top k minimum distances
+branch  0 taken 63260
+branch  1 taken 3163 (fallthrough)
+    63260:  372:       best_points[i].classification_id = dist_points[i].classification_id;
+    63260:  373:       best_points[i].distance = dist_points[i].distance;
+        -:  374:    }
+        -:  375:
+     3163:  376:}
+        -:  377:
+        -:  378:/**
+        -:  379:*  Get the k nearest points.
+        -:  380:*  This version stores the k nearest points in the first k positions of dist_point
+        -:  381:*/
+function select_k_nearest called 3163 returned 100% blocks executed 100%
+     3163:  382:void select_k_nearest(BestPoint *dist_points, int num_points, K_TYPE k) {
+        -:  383:
+        -:  384:    DATA_TYPE min_distance, distance_i;
+        -:  385:    CLASS_ID_TYPE class_id_1;
+        -:  386:    int index;
+        -:  387:
+    66423:  388:    for(int i = 0; i < k; i++) {  // we only need the top k minimum distances
+branch  0 taken 63260
+branch  1 taken 3163 (fallthrough)
+    63260:  389:		min_distance = dist_points[i].distance;
+    63260:  390:		index = i;
+466447610:  391:		for(int j = i+1; j < num_points; j++) {
+branch  0 taken 466384350
+branch  1 taken 63260 (fallthrough)
+466384350:  392:            if(dist_points[j].distance < min_distance) {
+branch  0 taken 789112 (fallthrough)
+branch  1 taken 465595238
+   789112:  393:                min_distance = dist_points[j].distance;
+   789112:  394:                index = j;
+        -:  395:            }
+        -:  396:		}
+    63260:  397:		if(index != i) { //swap
+branch  0 taken 63248 (fallthrough)
+branch  1 taken 12
+    63248:  398:			distance_i = dist_points[index].distance;
+    63248:  399:			class_id_1 = dist_points[index].classification_id;
+        -:  400:
+    63248:  401:			dist_points[index].distance = dist_points[i].distance;
+    63248:  402:			dist_points[index].classification_id = dist_points[i].classification_id;
+        -:  403:
+    63248:  404:			dist_points[i].distance = distance_i;
+    63248:  405:			dist_points[i].classification_id = class_id_1;
+        -:  406:		}
+        -:  407:    }
+     3163:  408:}
+        -:  409:
+        -:  410:#ifdef _OPENMP
+        -:  411:#if KNN_PAR_SELECT == 0
+        -:  412:/*
+        -:  413:* OpenMP get_k_NN, variant A (default): the n distances are computed in
+        -:  414:* parallel, the selection is the unchanged serial select_k_nearest().
+        -:  415:* Each iteration writes its own dist_points[i] => no race, no synchronisation.
+        -:  416:*/
+        -:  417:void get_k_NN(Point *new_point, Point *known_points, int num_points,
+        -:  418:	BestPoint *best_points, K_TYPE k,  int num_features) {
+        -:  419:
+        -:  420:	#if DIMEM == 0
+        -:  421:	BestPoint dist_points[num_points];
+        -:  422:    #else
+        -:  423:	BestPoint *dist_points = (BestPoint *) malloc(num_points*sizeof(BestPoint));
+        -:  424:	#endif 
+        -:  425:
+        -:  426:	#pragma omp parallel for schedule(static) if(!omp_in_parallel()) \
+        -:  427:		default(none) shared(dist_points, new_point, known_points) \
+        -:  428:		firstprivate(num_points, num_features)
+        -:  429:	for (int i = 0; i < num_points; i++) {
+        -:  430:		dist_points[i].classification_id = known_points[i].classification_id;
+        -:  431:		dist_points[i].distance = knn_distance(new_point->features, known_points[i].features, num_features);
+        -:  432:	}
+        -:  433:
+        -:  434:	// select the k nearest Points: k first elements of dist_points
+        -:  435:	select_k_nearest(dist_points, num_points, k);
+        -:  436:
+        -:  437:	// copy the k first elements of dist_points to the best_points data structure
+        -:  438:	copy_k_nearest(dist_points, best_points, k);
+        -:  439:
+        -:  440:	#if DIMEM != 0
+        -:  441:	free(dist_points);
+        -:  442:	#endif
+        -:  443:}
+        -:  444:
+        -:  445:#else
+        -:  446:/*
+        -:  447:* OpenMP get_k_NN, variant B (-DKNN_PAR_SELECT=1): fused distance + per-thread
+        -:  448:* top-k, merged in a critical section. No dist_points[] array, no O(k*n) serial
+        -:  449:* selection.
+        -:  450:*/
+        -:  451:typedef struct {
+        -:  452:	DATA_TYPE d;
+        -:  453:	int       idx;
+        -:  454:} Cand;
+        -:  455:
+        -:  456:// c[0..k-1] is sorted ascending by (distance, index); insert (nd, ni) if it belongs
+        -:  457:static inline void topk_insert(Cand *c, int k, DATA_TYPE nd, int ni) {
+        -:  458:	if (!lex_less(nd, ni, c[k-1].d, c[k-1].idx)) return;
+        -:  459:	int p = k - 1;
+        -:  460:	while (p > 0 && lex_less(nd, ni, c[p-1].d, c[p-1].idx)) {
+        -:  461:		c[p] = c[p-1];
+        -:  462:		p--;
+        -:  463:	}
+        -:  464:	c[p].d = nd;
+        -:  465:	c[p].idx = ni;
+        -:  466:}
+        -:  467:
+        -:  468:void get_k_NN(Point *new_point, Point *known_points, int num_points,
+        -:  469:	BestPoint *best_points, K_TYPE k,  int num_features) {
+        -:  470:
+        -:  471:	Cand best[k];                                   // global result (shared)
+        -:  472:	for (int m = 0; m < k; m++) { best[m].d = MAX_FP_VAL; best[m].idx = INT_MAX; }
+        -:  473:
+        -:  474:	#pragma omp parallel if(!omp_in_parallel()) \
+        -:  475:		default(none) shared(best, new_point, known_points) \
+        -:  476:		firstprivate(num_points, num_features, k)
+        -:  477:	{
+        -:  478:		Cand loc[k];                                // private to each thread
+        -:  479:		for (int m = 0; m < k; m++) { loc[m].d = MAX_FP_VAL; loc[m].idx = INT_MAX; }
+        -:  480:		DATA_TYPE worst = MAX_FP_VAL;               // current k-th best of this thread
+        -:  481:
+        -:  482:		#pragma omp for schedule(static) nowait
+        -:  483:		for (int i = 0; i < num_points; i++) {
+        -:  484:			DATA_TYPE dist = knn_distance(new_point->features, known_points[i].features, num_features);
+        -:  485:			if (dist <= worst) {                    // rare after the first few points
+        -:  486:				topk_insert(loc, k, dist, i);
+        -:  487:				worst = loc[k-1].d;
+        -:  488:			}
+        -:  489:		}
+        -:  490:
+        -:  491:		#pragma omp critical(knn_merge)             // T short merges per query
+        -:  492:		for (int m = 0; m < k; m++) topk_insert(best, k, loc[m].d, loc[m].idx);
+        -:  493:	}
+        -:  494:
+        -:  495:	for (int m = 0; m < k; m++) {
+        -:  496:		best_points[m].classification_id = known_points[best[m].idx].classification_id;
+        -:  497:		best_points[m].distance = best[m].d;
+        -:  498:	}
+        -:  499:}
+        -:  500:#endif // KNN_PAR_SELECT
+        -:  501:
+        -:  502:#else // serial baseline, unchanged
+        -:  503:
+        -:  504:/*
+        -:  505:* Main kNN function.
+        -:  506:* It calculates the distances and calculates the nearest k points.
+        -:  507:*/
+function get_k_NN called 3163 returned 100% blocks executed 100%
+     3163:  508:void get_k_NN(Point *new_point, Point *known_points, int num_points,
+     3163:  509:	BestPoint *best_points, K_TYPE k,  int num_features) {
+        -:  510:		      
+        -:  511:	//printf("num points %d, num featurs %d\n", num_points, num_features);
+        -:  512:	#if DIMEM == 0
+     3163:  513:	BestPoint dist_points[num_points];
+        -:  514:    #else
+        -:  515:	BestPoint *dist_points = (BestPoint *) malloc(num_points*sizeof(BestPoint));
+        -:  516:	#endif 
+        -:  517:	 
+        -:  518:    // calculate the Euclidean distance between the Point to classify and each Point in the
+        -:  519:    // training dataset (knowledge base)
+ 23355592:  520:    for (int i = 0; i < num_points; i++) {
+branch  0 taken 23352429
+branch  1 taken 3163 (fallthrough)
+ 23352429:  521:        DATA_TYPE distance = (DATA_TYPE) 0.0;
+        -:  522:
+        -:  523:		#if DIST_METHOD == 1 // calculate the Euclidean distance
+1027506876:  524:        for (int j = 0; j < num_features; j++) {
+branch  0 taken 1004154447
+branch  1 taken 23352429 (fallthrough)
+1004154447:  525:            DATA_TYPE diff = (DATA_TYPE) new_point->features[j] - (DATA_TYPE) known_points[i].features[j];
+1004154447:  526:            distance += diff * diff;
+        -:  527:        }
+        -:  528:		#if USE_SQRT == 1
+        -:  529:			#if MATH_TYPE == 1 && DT == 2 // float
+        -:  530:				distance = sqrtf(distance);
+        -:  531:			#else // double
+ 23352429:  532:				distance = sqrt(distance);
+        -:  533:			#endif
+        -:  534:		#endif
+        -:  535:	
+        -:  536:		#elif DIST_METHOD == 2 // calculate the Manhattan distance
+        -:  537:		for (int j = 0; j < num_features; j++) {
+        -:  538:			#if MATH_TYPE == 1 && DT == 2 // float
+        -:  539:            DATA_TYPE absdiff = fabsf((DATA_TYPE) new_point->features[j] - (DATA_TYPE) known_points[i].features[j]);
+        -:  540:            #else // double
+        -:  541:            DATA_TYPE absdiff = fabs((DATA_TYPE) new_point->features[j] - (DATA_TYPE) known_points[i].features[j]);
+        -:  542:			#endif
+        -:  543:			distance += absdiff;
+        -:  544:        }
+        -:  545:		#endif
+        -:  546:		
+ 23352429:  547:        dist_points[i].classification_id = known_points[i].classification_id;
+ 23352429:  548:        dist_points[i].distance = distance;
+        -:  549:    }
+        -:  550:
+        -:  551:	
+        -:  552:	// select the k nearest Points: k first elements of dist_points
+     3163:  553:    select_k_nearest(dist_points, num_points, k);
+call    0 returned 3163
+        -:  554:	
+        -:  555:	// copy the k first elements of dist_points to the best_points data structure
+     3163:  556:    copy_k_nearest(dist_points, best_points, k);
+call    0 returned 3163
+        -:  557:	
+        -:  558:	#if DIMEM != 0
+        -:  559:	free(dist_points);
+        -:  560:	#endif
+     3163:  561:}
+        -:  562:#endif // _OPENMP
+        -:  563:
+        -:  564:/*
+        -:  565:*	Classify using the k nearest neighbors identified by the get_k_NN
+        -:  566:*	function. The classification uses plurality voting.
+        -:  567:*
+        -:  568:*	Note: it assumes that classes are identified from 0 to num_classes - 1.
+        -:  569:*/
+function plurality_voting called 3163 returned 100% blocks executed 100%
+     3163:  570:CLASS_ID_TYPE plurality_voting(K_TYPE k, BestPoint *best_points, int num_classes) {
+        -:  571:
+        -:  572:	#if DIMEM == 0
+     3163:  573:	K_TYPE histogram[num_classes];  // maximum equals the value of k;
+        -:  574:	//initialize the histogram
+    22141:  575:    for (int i = 0; i < num_classes; i++) {
+branch  0 taken 18978
+branch  1 taken 3163 (fallthrough)
+    18978:  576:        histogram[i] = 0;
+        -:  577:    }
+        -:  578:    #else
+        -:  579:	K_TYPE *histogram = (K_TYPE *) calloc(NUM_CLASSES, sizeof(CLASS_ID_TYPE)) ;
+        -:  580:	#endif
+        -:  581:
+        -:  582:    // build the histogram
+    66423:  583:    for (int i = 0; i < k; i++) {
+branch  0 taken 63260
+branch  1 taken 3163 (fallthrough)
+    63260:  584:        BestPoint p = best_points[i];
+    63260:  585:        histogram[(int) p.classification_id] += 1;
+        -:  586:    }
+        -:  587:	
+     3163:  588:	CLASS_ID_TYPE classification_id = best_points[0].classification_id;
+     3163:  589:    K_TYPE max = 1; // maximum is k
+    22141:  590:    for (int i = 0; i < num_classes; i++) {
+branch  0 taken 18978
+branch  1 taken 3163 (fallthrough)
+        -:  591:
+    18978:  592:        if (histogram[i] > max) {
+branch  0 taken 3975 (fallthrough)
+branch  1 taken 15003
+     3975:  593:            max = histogram[i];
+     3975:  594:            classification_id = (CLASS_ID_TYPE) i;
+        -:  595:        }
+        -:  596:    }
+        -:  597:
+        -:  598:	#if DIMEM != 0
+        -:  599:	free(histogram);
+        -:  600:	#endif
+        -:  601:	
+     3163:  602:    return classification_id;
+        -:  603:}
+        -:  604:
+        -:  605:/*
+        -:  606:* Classify a given Point (instance).
+        -:  607:* It returns the classified class ID.
+        -:  608:*/
+function knn_classifyinstance called 3163 returned 100% blocks executed 100%
+     3163:  609:CLASS_ID_TYPE knn_classifyinstance(Point *new_point, K_TYPE k, int num_classes, Point *known_points, int num_points, int num_features) {
+        -:  610:
+        -:  611:	#if DIMEM != 0
+        -:  612:	BestPoint *best_points = (BestPoint *) calloc(k, sizeof(BestPoint)) ;
+        -:  613:    #else
+     3163:  614:	BestPoint best_points[k]; // Array with the k nearest points to the Point to classify
+        -:  615:	#endif
+        -:  616:	
+        -:  617:    // calculate the distances of the new point to each of the known points and get
+        -:  618:    // the k nearest points
+     3163:  619:    get_k_NN(new_point, known_points, num_points, best_points, k, num_features);
+call    0 returned 3163
+        -:  620:
+        -:  621:	// use plurality voting to return the class inferred for the new point
+     3163:  622:	CLASS_ID_TYPE classID = plurality_voting(k, best_points, num_classes);
+call    0 returned 3163
+        -:  623:
+        -:  624:	// content of the k best
+        -:  625:	//for (int i = 0; i < k; i++) {
+        -:  626:		//printf("ID = %d | distance = %e\n",best_points[i].classification_id, best_points[i].distance);
+        -:  627:    //}
+        -:  628:	#if DIMEM != 0
+        -:  629:	free(best_points);
+        -:  630:	#endif
+        -:  631:	
+     3163:  632:	return classID;
+        -:  633:}
+        -:  634:
+        -:  635:#endif

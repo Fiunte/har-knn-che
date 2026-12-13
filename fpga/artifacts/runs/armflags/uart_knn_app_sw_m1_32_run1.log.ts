@@ -1,0 +1,9 @@
+1797047072.003778527 
+1797047072.007693666 ==== kNN SW bench (one A9 core, no FPGA) ====
+1797047072.009622031 compiler: gcc 13.3.0
+1797047072.014559881 flags: optimised NEON fast-math, passes per variant: 2
+1797047072.024364280 ACTLR=0x00000047 (bit2 L1 D prefetch, bit1 L2 prefetch hint)  L2 prefetch ctrl=0x30000000  L2 aux ctrl=0x72360000
+1797047072.054127347 fixed point: W=32 F=24 mode 1
+1797047108.228128119 RESULTSW name=float us=12058985 best_us=12058949 correct=2372 checksum=C80B5E6030CFAFC9
+1797047233.134753365 RESULTSW name=fixed us=41634062 best_us=41634014 correct=2372 checksum=C80B5E6030CFAFC9
+1797047233.136301182 RESULT swbench done

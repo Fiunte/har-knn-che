@@ -1,0 +1,8 @@
+
+==== kNN SW bench (one A9 core, no FPGA) ====
+compiler: gcc 13.3.0, K=20
+flags: optimised NEON fast-math, passes per variant: 2
+ACTLR=0x00000047 (bit2 L1 D prefetch, bit1 L2 prefetch hint)  L2 prefetch ctrl=0x30000000  L2 aux ctrl=0x72360000
+blocked training set: B=16, 16-byte vectors, 2229120 bytes
+RESULTSW name=float_blk us=3636244 best_us=3636151 correct=791 checksum=1582C76351578293
+RESULT swbench done

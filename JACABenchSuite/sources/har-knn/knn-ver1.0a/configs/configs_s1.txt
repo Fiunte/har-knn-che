@@ -1,0 +1,14 @@
+V0|w_k3_d_V0|1|0|default
+V1|w_k3_d_V1|1|0|default
+V2a|w_k3_d_V2a|1|0|default
+V2b|w_k3_d_V2b|1|0|default
+Vref|w_k3_d_Vref|1|0|default
+V3|w_k3_d_V3|1|0|default
+Vbest|w_k3_d_Vbest|1|0|default
+Vbest_nosqrt|w_k3_d_Vbest_nosqrt|1|0|default
+OMP_T1|w_k3_d_OMP_simd0|1|0|default
+OMP_T2|w_k3_d_OMP_simd0|2|0|default
+OMP_T4|w_k3_d_OMP_simd0|4|0|default
+OMP_T8|w_k3_d_OMP_simd0|8|0|default
+OMP_nosqrt_T4|w_k3_d_OMP_nosqrt|4|0|default
+OMP_nosqrt_T8|w_k3_d_OMP_nosqrt|8|0|default

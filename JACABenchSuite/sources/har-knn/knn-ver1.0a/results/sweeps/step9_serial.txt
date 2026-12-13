@@ -1,0 +1,12 @@
+Vbest median_s=0.196950
+Vbest_fixnf median_s=0.158367
+Vfused median_s=0.172505
+Vfused_fixnf median_s=0.128913
+Vbest median_s=0.194416
+Vbest_fixnf median_s=0.160189
+Vfused median_s=0.175914
+Vfused_fixnf median_s=0.133457
+Vbest median_s=0.197046
+Vbest_fixnf median_s=0.153237
+Vfused median_s=0.179040
+Vfused_fixnf median_s=0.129514

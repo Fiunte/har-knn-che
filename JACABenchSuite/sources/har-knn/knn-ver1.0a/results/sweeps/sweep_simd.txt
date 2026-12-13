@@ -1,0 +1,4 @@
+simd0 T=1 RESULT passes=30 median_s=0.229109 min_s=0.225398 mean_s=0.229468 sd_s=0.002623 throughput=13805.65 fail=791 checksum=14414718799558193097
+simd0 T=4 RESULT passes=30 median_s=0.101511 min_s=0.083428 mean_s=0.101122 sd_s=0.003695 throughput=31159.08 fail=791 checksum=14414718799558193097
+simd1 T=1 RESULT passes=30 median_s=0.418104 min_s=0.415598 mean_s=0.418272 sd_s=0.001872 throughput=7565.10 fail=791 checksum=14414718799558193097
+simd1 T=4 RESULT passes=30 median_s=0.123229 min_s=0.117878 mean_s=0.122764 sd_s=0.001550 throughput=25667.69 fail=791 checksum=14414718799558193097

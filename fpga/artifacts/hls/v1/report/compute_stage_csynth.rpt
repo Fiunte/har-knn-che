@@ -1,0 +1,191 @@
+
+
+================================================================
+== Vitis HLS Report for 'compute_stage'
+================================================================
+* Date:           Mon Nov 23 18:24:36 2026
+
+* Version:        2025.1.1 (Build 6214317 on Sep 11 2025)
+* Project:        knn_v1_hls
+* Solution:       hls (Vivado IP Flow Target)
+* Product family: zynq
+* Target device:  xc7z020-clg484-1
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+----------+----------+------------+
+    |  Clock |  Target  | Estimated| Uncertainty|
+    +--------+----------+----------+------------+
+    |ap_clk  |  10.00 ns|  9.448 ns|     1.20 ns|
+    +--------+----------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+---------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval | Pipeline|
+    |   min   |   max   |    min   |    max   | min | max |   Type  |
+    +---------+---------+----------+----------+-----+-----+---------+
+    |        ?|        ?|         ?|         ?|    ?|    ?|       no|
+    +---------+---------+----------+----------+-----+-----+---------+
+
+    + Detail: 
+        * Instance: 
+        +----------------------------------------------------+-----------------------------------------+---------+---------+----------+----------+-----+--------+------------------------------------------------+
+        |                                                    |                                         |  Latency (cycles) |  Latency (absolute) |   Interval   |                    Pipeline                    |
+        |                      Instance                      |                  Module                 |   min   |   max   |    min   |    max   | min |   max  |                      Type                      |
+        +----------------------------------------------------+-----------------------------------------+---------+---------+----------+----------+-----+--------+------------------------------------------------+
+        |grp_compute_stage_Pipeline_VITIS_LOOP_96_2_fu_283   |compute_stage_Pipeline_VITIS_LOOP_96_2   |       24|       24|  0.240 us|  0.240 us|   23|      23|  loop auto-rewind stp (delay=0 clock cycles(s))|
+        |grp_compute_stage_Pipeline_VITIS_LOOP_120_5_fu_332  |compute_stage_Pipeline_VITIS_LOOP_120_5  |      116|   180274|  1.160 us|  1.803 ms|   88|  180246|  loop auto-rewind stp (delay=0 clock cycles(s))|
+        +----------------------------------------------------+-----------------------------------------+---------+---------+----------+----------+-----+--------+------------------------------------------------+
+
+        * Loop: 
+        +-------------------+---------+---------+--------------+-----------+-----------+------+----------+
+        |                   |  Latency (cycles) |   Iteration  |  Initiation Interval  | Trip |          |
+        |     Loop Name     |   min   |   max   |    Latency   |  achieved |   target  | Count| Pipelined|
+        +-------------------+---------+---------+--------------+-----------+-----------+------+----------+
+        |- VITIS_LOOP_91_1  |        ?|        ?|  145 ~ 180303|          -|          -|     ?|        no|
+        +-------------------+---------+---------+--------------+-----------+-----------+------+----------+
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+-----+--------+-------+-----+
+|       Name      | BRAM_18K| DSP |   FF   |  LUT  | URAM|
++-----------------+---------+-----+--------+-------+-----+
+|DSP              |        -|    -|       -|      -|    -|
+|Expression       |        -|    -|       0|    172|    -|
+|FIFO             |        -|    -|       -|      -|    -|
+|Instance         |        -|   14|    5304|   4207|    -|
+|Memory           |        -|    -|       -|      -|    -|
+|Multiplexer      |        -|    -|       0|     91|    -|
+|Register         |        -|    -|     104|      -|    -|
++-----------------+---------+-----+--------+-------+-----+
+|Total            |        0|   14|    5408|   4470|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Available        |      280|  220|  106400|  53200|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Utilization (%)  |        0|    6|       5|      8|    0|
++-----------------+---------+-----+--------+-------+-----+
+
++ Detail: 
+    * Instance: 
+    +----------------------------------------------------+-----------------------------------------+---------+----+------+------+-----+
+    |                      Instance                      |                  Module                 | BRAM_18K| DSP|  FF  |  LUT | URAM|
+    +----------------------------------------------------+-----------------------------------------+---------+----+------+------+-----+
+    |grp_compute_stage_Pipeline_VITIS_LOOP_120_5_fu_332  |compute_stage_Pipeline_VITIS_LOOP_120_5  |        0|  14|  3915|  4132|    0|
+    |grp_compute_stage_Pipeline_VITIS_LOOP_96_2_fu_283   |compute_stage_Pipeline_VITIS_LOOP_96_2   |        0|   0|  1389|    75|    0|
+    +----------------------------------------------------+-----------------------------------------+---------+----+------+------+-----+
+    |Total                                               |                                         |        0|  14|  5304|  4207|    0|
+    +----------------------------------------------------+-----------------------------------------+---------+----+------+------+-----+
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +------------------------+----------+----+---+----+------------+------------+
+    |      Variable Name     | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +------------------------+----------+----+---+----+------------+------------+
+    |add_ln91_fu_404_p2      |         +|   0|  0|  38|          31|           1|
+    |icmp_ln155_fu_640_p2    |      icmp|   0|  0|  23|          16|           1|
+    |icmp_ln156_1_fu_660_p2  |      icmp|   0|  0|  23|          16|           1|
+    |icmp_ln156_fu_654_p2    |      icmp|   0|  0|  23|          16|           1|
+    |icmp_ln91_fu_399_p2     |      icmp|   0|  0|  39|          32|          32|
+    |ap_block_state1         |        or|   0|  0|   2|           1|           1|
+    |c1_fu_646_p3            |    select|   0|  0|   8|           1|           8|
+    |c2_fu_674_p3            |    select|   0|  0|   8|           1|           8|
+    |select_ln156_fu_666_p3  |    select|   0|  0|   8|           1|           8|
+    +------------------------+----------+----+---+----+------------+------------+
+    |Total                   |          |   0|  0| 172|         115|          61|
+    +------------------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +---------------------+----+-----------+-----+-----------+
+    |         Name        | LUT| Input Size| Bits| Total Bits|
+    +---------------------+----+-----------+-----+-----------+
+    |ap_NS_fsm            |  37|          7|    1|          7|
+    |ap_done              |   9|          2|    1|          2|
+    |num_queries_blk_n    |   9|          2|    1|          2|
+    |num_queries_c_blk_n  |   9|          2|    1|          2|
+    |num_train_blk_n      |   9|          2|    1|          2|
+    |q_fu_60              |   9|          2|   31|         62|
+    |res_blk_n            |   9|          2|    1|          2|
+    +---------------------+----+-----------+-----+-----------+
+    |Total                |  91|         19|   37|         79|
+    +---------------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +-----------------------------------------------------------------+----+----+-----+-----------+
+    |                               Name                              | FF | LUT| Bits| Const Bits|
+    +-----------------------------------------------------------------+----+----+-----+-----------+
+    |ap_CS_fsm                                                        |   6|   0|    6|          0|
+    |ap_done_reg                                                      |   1|   0|    1|          0|
+    |grp_compute_stage_Pipeline_VITIS_LOOP_120_5_fu_332_ap_start_reg  |   1|   0|    1|          0|
+    |grp_compute_stage_Pipeline_VITIS_LOOP_96_2_fu_283_ap_start_reg   |   1|   0|    1|          0|
+    |num_queries_2_reg_988                                            |  32|   0|   32|          0|
+    |num_train_1_reg_993                                              |  32|   0|   32|          0|
+    |q_fu_60                                                          |  31|   0|   31|          0|
+    +-----------------------------------------------------------------+----+----+-----+-----------+
+    |Total                                                            | 104|   0|  104|          0|
+    +-----------------------------------------------------------------+----+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++------------------------------+-----+-----+------------+---------------+--------------+
+|           RTL Ports          | Dir | Bits|  Protocol  | Source Object |    C Type    |
++------------------------------+-----+-----+------------+---------------+--------------+
+|ap_clk                        |   in|    1|  ap_ctrl_hs|  compute_stage|  return value|
+|ap_rst                        |   in|    1|  ap_ctrl_hs|  compute_stage|  return value|
+|ap_start                      |   in|    1|  ap_ctrl_hs|  compute_stage|  return value|
+|ap_done                       |  out|    1|  ap_ctrl_hs|  compute_stage|  return value|
+|ap_continue                   |   in|    1|  ap_ctrl_hs|  compute_stage|  return value|
+|ap_idle                       |  out|    1|  ap_ctrl_hs|  compute_stage|  return value|
+|ap_ready                      |  out|    1|  ap_ctrl_hs|  compute_stage|  return value|
+|qs_dout                       |   in|   64|     ap_fifo|             qs|       pointer|
+|qs_empty_n                    |   in|    1|     ap_fifo|             qs|       pointer|
+|qs_read                       |  out|    1|     ap_fifo|             qs|       pointer|
+|qs_num_data_valid             |   in|    6|     ap_fifo|             qs|       pointer|
+|qs_fifo_cap                   |   in|    6|     ap_fifo|             qs|       pointer|
+|ts_dout                       |   in|   64|     ap_fifo|             ts|       pointer|
+|ts_empty_n                    |   in|    1|     ap_fifo|             ts|       pointer|
+|ts_read                       |  out|    1|     ap_fifo|             ts|       pointer|
+|ts_num_data_valid             |   in|    7|     ap_fifo|             ts|       pointer|
+|ts_fifo_cap                   |   in|    7|     ap_fifo|             ts|       pointer|
+|res_din                       |  out|   24|     ap_fifo|            res|       pointer|
+|res_full_n                    |   in|    1|     ap_fifo|            res|       pointer|
+|res_write                     |  out|    1|     ap_fifo|            res|       pointer|
+|res_num_data_valid            |   in|    3|     ap_fifo|            res|       pointer|
+|res_fifo_cap                  |   in|    3|     ap_fifo|            res|       pointer|
+|num_train_dout                |   in|   32|     ap_fifo|      num_train|       pointer|
+|num_train_empty_n             |   in|    1|     ap_fifo|      num_train|       pointer|
+|num_train_read                |  out|    1|     ap_fifo|      num_train|       pointer|
+|num_train_num_data_valid      |   in|    3|     ap_fifo|      num_train|       pointer|
+|num_train_fifo_cap            |   in|    3|     ap_fifo|      num_train|       pointer|
+|num_queries_dout              |   in|   32|     ap_fifo|    num_queries|       pointer|
+|num_queries_empty_n           |   in|    1|     ap_fifo|    num_queries|       pointer|
+|num_queries_read              |  out|    1|     ap_fifo|    num_queries|       pointer|
+|num_queries_num_data_valid    |   in|    3|     ap_fifo|    num_queries|       pointer|
+|num_queries_fifo_cap          |   in|    3|     ap_fifo|    num_queries|       pointer|
+|num_queries_c_din             |  out|   32|     ap_fifo|  num_queries_c|       pointer|
+|num_queries_c_full_n          |   in|    1|     ap_fifo|  num_queries_c|       pointer|
+|num_queries_c_write           |  out|    1|     ap_fifo|  num_queries_c|       pointer|
+|num_queries_c_num_data_valid  |   in|    3|     ap_fifo|  num_queries_c|       pointer|
+|num_queries_c_fifo_cap        |   in|    3|     ap_fifo|  num_queries_c|       pointer|
++------------------------------+-----+-----+------------+---------------+--------------+
+

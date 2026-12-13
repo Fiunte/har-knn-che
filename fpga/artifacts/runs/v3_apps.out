@@ -1,0 +1,4 @@
+t16q48 RESULTV3 TW=16 NQ=48 PORTS=1 sw_us=9358344 batch_total_us=75879 batch_kernel_us=54623 group_us=76495 single_us=2616762 correct=2372 bad_batch=0 bad_group=0 bad_single=0
+t10q32 RESULTV3 TW=10 NQ=32 PORTS=1 sw_us=9357973 batch_total_us=83784 batch_kernel_us=59632 group_us=84594 single_us=1917263 correct=2372 bad_batch=0 bad_group=0 bad_single=0
+t10q1p2 RESULTV3 TW=10 NQ=1 PORTS=2 sw_us=9357923 batch_total_us=959276 batch_kernel_us=935087 group_us=965448 single_us=965429 correct=2372 bad_batch=0 bad_group=0 bad_single=0
+t16q1p2 RESULTV3 TW=16 NQ=1 PORTS=2 sw_us=9358321 batch_total_us=1306710 batch_kernel_us=1285426 group_us=1313247 single_us=1313227 correct=2372 bad_batch=0 bad_group=0 bad_single=0

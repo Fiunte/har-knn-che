@@ -1,0 +1,24 @@
+
+==================================================
+  kNN HAR on ZedBoard: ARM baseline vs ARM + FPGA
+==================================================
+K=3  float  features=43  train=7383  test=3163  row=44 floats
+kernel: knn_v1 (optimised)
+compiler: gcc 13.3.0
+optimisation: ON (__OPTIMIZE__), NEON: ON, fast-math: ON
+timer: 333333343 counts/s (A9 global timer, running)
+clock check: cpu_cycles=20000056 gtimer_ticks=10000028 cpu_per_tick=2.00 gtimer_ctrl=0x00000001 arm_clk_ctrl=0x1F000200
+STAMP start xtime=0000000000C92FA1 gtimer=0000000000C92FAF
+
+MEMTEST sizeof(Point)=176 B, 300 queries per size, best of 3 repetitions
+MEMTEST n_train subset_KB ns_per_point_x100 MB_per_s
+MEMTEST 100 17 35204 499
+MEMTEST 150 25 35048 502
+MEMTEST 500 85 37144 473
+MEMTEST 1000 171 37482 469
+MEMTEST 2000 343 37545 468
+MEMTEST 2500 429 37579 468
+MEMTEST 3500 601 44397 396
+MEMTEST 5000 859 49519 355
+MEMTEST 7383 1268 51864 339
+RESULT memtest done

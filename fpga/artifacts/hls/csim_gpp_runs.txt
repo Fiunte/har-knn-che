@@ -1,0 +1,37 @@
+g++: g++ (GCC) 8.5.0 20210514 (Red Hat 8.5.0-28)  include: /home/cadmgr/xilinx/2025.1.1/Vitis/include
+== ./tb_knn 
+exit=0
+knn HLS testbench: D=43  DROW=44  VEC=2  W=22  n=4336  m=1082  classes=6  quirk=1
+  reference (baseline)   checksum = 11642661384150541952   accuracy on synthetic clusters = 100.00 %
+  knn_v0                 mismatches = 0 (special queries: 0)   checksum = 11642661384150541952   OK
+  knn_v1 (batch)         mismatches = 0 (special queries: 0)   checksum = 11642661384150541952   OK
+  knn_v1 (streaming)     mismatches = 0 (special queries: 0)   checksum = 11642661384150541952   OK
+TEST PASSED
+== ./tb_knn 7383 3163 1
+exit=0
+knn HLS testbench: D=43  DROW=44  VEC=2  W=22  n=7383  m=3163  classes=6  quirk=1
+  reference (baseline)   checksum = 8905522879758108898   accuracy on synthetic clusters = 100.00 %
+  knn_v0                 mismatches = 0 (special queries: 0)   checksum = 8905522879758108898   OK
+  knn_v1 (batch)         mismatches = 0 (special queries: 0)   checksum = 8905522879758108898   OK
+  knn_v1 (streaming)     mismatches = 0 (special queries: 0)   checksum = 8905522879758108898   OK
+TEST PASSED
+== ./tb_knn 7383 3163 2
+exit=0
+knn HLS testbench: D=43  DROW=44  VEC=2  W=22  n=7383  m=3163  classes=6  quirk=1
+  reference (baseline)   checksum = 13558950516322398536   accuracy on synthetic clusters = 100.00 %
+  knn_v0                 mismatches = 0 (special queries: 0)   checksum = 13558950516322398536   OK
+  knn_v1 (batch)         mismatches = 0 (special queries: 0)   checksum = 13558950516322398536   OK
+  knn_v1 (streaming)     mismatches = 0 (special queries: 0)   checksum = 13558950516322398536   OK
+TEST PASSED
+== ./tb_knn 2000 500 7
+exit=0
+knn HLS testbench: D=43  DROW=44  VEC=2  W=22  n=2000  m=500  classes=6  quirk=1
+  reference (baseline)   checksum = 13640812893434358712   accuracy on synthetic clusters = 100.00 %
+  knn_v0                 mismatches = 0 (special queries: 0)   checksum = 13640812893434358712   OK
+  knn_v1 (batch)         mismatches = 0 (special queries: 0)   checksum = 13640812893434358712   OK
+  knn_v1 (streaming)     mismatches = 0 (special queries: 0)   checksum = 13640812893434358712   OK
+TEST PASSED
+== vitis-run csim (knn_v1 cfg)
+exit=0
+TEST PASSED
+INFO: [SIM 211-1] CSim done with 0 errors.

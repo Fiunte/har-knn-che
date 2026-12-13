@@ -1,0 +1,13 @@
+# ARM flag and format study (main_swbench.c, one A9 core, no FPGA). Run: scripts/arm_flag_study.sh [this file]
+# tag | OPT | CFLAGS ("-" = default: -mcpu=cortex-a9 -mfpu=neon -mfloat-abi=hard -ftree-vectorize -ffast-math) | EXTRA_CFLAGS | EXTRA_LDFLAGS | EXTRA_DEFS
+base16  | -O3 | -  |                         |           | DT=4 FX_FRAC=13 USE_SQRT=0
+o2_16   | -O2 | -  |                         |           | DT=4 FX_FRAC=13 USE_SQRT=0
+os16    | -Os | -  |                         |           | DT=4 FX_FRAC=13 USE_SQRT=0
+unrl16  | -O3 | -  | -funroll-loops          |           | DT=4 FX_FRAC=13 USE_SQRT=0
+lto16   | -O3 | -  | -flto                   | -flto -O3 | DT=4 FX_FRAC=13 USE_SQRT=0
+nofm16  | -O3 | -mcpu=cortex-a9 -mfpu=neon -mfloat-abi=hard -ftree-vectorize |  |  | DT=4 FX_FRAC=13 USE_SQRT=0
+pfa16   | -O3 | -  | -fprefetch-loop-arrays  |           | DT=4 FX_FRAC=13 USE_SQRT=0
+l2pf16  | -O3 | -  |                         |           | DT=4 FX_FRAC=13 USE_SQRT=0 KNN_L2PF=0x70000007
+m1_16   | -O3 | -  |                         |           | DT=4 FX_FRAC=12 FX_MODE=1 USE_SQRT=0
+m0_32   | -O3 | -  |                         |           | DT=3 FX_FRAC=24 USE_SQRT=0
+m1_32   | -O3 | -  |                         |           | DT=3 FX_FRAC=24 FX_MODE=1 USE_SQRT=0

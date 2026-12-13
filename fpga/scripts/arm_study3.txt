@@ -1,0 +1,9 @@
+# Third ARM study (CP3, 2026-12-12; main_swbench.c, one A9 core): block size, EA interval, query blocks sized for
+# the L2 (512 KB: 8/16/32 queries), and the best combination with -flto and the L2 prefetch setting.
+# Run: scripts/arm_flag_study.sh scripts/arm_study3.txt
+blk8     | -O3 | - |        | -Wl,--defsym=_HEAP_SIZE=0x400000  | DT=4 FX_FRAC=13 USE_SQRT=0 FIXED_NF KNN_BLK=8 KNN_VBYTES=16
+blk16ea4 | -O3 | - |        | -Wl,--defsym=_HEAP_SIZE=0x400000  | DT=4 FX_FRAC=13 USE_SQRT=0 FIXED_NF KNN_BLK=16 KNN_VBYTES=16 KNN_EA=4 FX_EA=4 FX_ORDER=1
+blk8ea8  | -O3 | - |        | -Wl,--defsym=_HEAP_SIZE=0x400000  | DT=4 FX_FRAC=13 USE_SQRT=0 FIXED_NF KNN_BLK=8 KNN_VBYTES=16 KNN_EA=8 FX_EA=16 FX_ORDER=1
+qb16     | -O3 | - |        |                                   | DT=4 FX_FRAC=13 USE_SQRT=0 FIXED_NF KNN_QB=16
+qb32     | -O3 | - |        |                                   | DT=4 FX_FRAC=13 USE_SQRT=0 FIXED_NF KNN_QB=32
+best     | -O3 | - | -flto  | -flto -O3 -Wl,--defsym=_HEAP_SIZE=0x400000 | DT=4 FX_FRAC=13 USE_SQRT=0 KNN_L2PF=0x70000007 FIXED_NF KNN_BLK=16 KNN_VBYTES=16 KNN_EA=8 FX_EA=8 FX_ORDER=1

@@ -1,0 +1,272 @@
+
+
+================================================================
+== Vitis HLS Report for 'compute_stage_Pipeline_VITIS_LOOP_96_2'
+================================================================
+* Date:           Mon Nov 23 18:24:36 2026
+
+* Version:        2025.1.1 (Build 6214317 on Sep 11 2025)
+* Project:        knn_v1_hls
+* Solution:       hls (Vivado IP Flow Target)
+* Product family: zynq
+* Target device:  xc7z020-clg484-1
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+----------+----------+------------+
+    |  Clock |  Target  | Estimated| Uncertainty|
+    +--------+----------+----------+------------+
+    |ap_clk  |  10.00 ns|  4.956 ns|     1.20 ns|
+    +--------+----------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+------------------------------------------------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval |                    Pipeline                    |
+    |   min   |   max   |    min   |    max   | min | max |                      Type                      |
+    +---------+---------+----------+----------+-----+-----+------------------------------------------------+
+    |       24|       24|  0.240 us|  0.240 us|   23|   23|  loop auto-rewind stp (delay=0 clock cycles(s))|
+    +---------+---------+----------+----------+-----+-----+------------------------------------------------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        +-------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |                   |  Latency (cycles) | Iteration|  Initiation Interval  | Trip |          |
+        |     Loop Name     |   min   |   max   |  Latency |  achieved |   target  | Count| Pipelined|
+        +-------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |- VITIS_LOOP_96_2  |       22|       22|         2|          1|          1|    22|       yes|
+        +-------------------+---------+---------+----------+-----------+-----------+------+----------+
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+-----+--------+-------+-----+
+|       Name      | BRAM_18K| DSP |   FF   |  LUT  | URAM|
++-----------------+---------+-----+--------+-------+-----+
+|DSP              |        -|    -|       -|      -|    -|
+|Expression       |        -|    -|       0|     30|    -|
+|FIFO             |        -|    -|       -|      -|    -|
+|Instance         |        -|    -|       -|      -|    -|
+|Memory           |        -|    -|       -|      -|    -|
+|Multiplexer      |        -|    -|       0|     45|    -|
+|Register         |        -|    -|    1389|      -|    -|
++-----------------+---------+-----+--------+-------+-----+
+|Total            |        0|    0|    1389|     75|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Available        |      280|  220|  106400|  53200|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Utilization (%)  |        0|    0|       1|     ~0|    0|
++-----------------+---------+-----+--------+-------+-----+
+
++ Detail: 
+    * Instance: 
+    N/A
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +--------------------------------+----------+----+---+----+------------+------------+
+    |          Variable Name         | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +--------------------------------+----------+----+---+----+------------+------------+
+    |add_ln96_fu_659_p2              |         +|   0|  0|  13|           5|           1|
+    |ap_block_pp0_stage0_01001_grp1  |       and|   0|  0|   2|           1|           1|
+    |icmp_ln96_fu_653_p2             |      icmp|   0|  0|  13|           5|           5|
+    |ap_enable_pp0                   |       xor|   0|  0|   2|           1|           2|
+    +--------------------------------+----------+----+---+----+------------+------------+
+    |Total                           |          |   0|  0|  30|          12|           9|
+    +--------------------------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +-------------------------+----+-----------+-----+-----------+
+    |           Name          | LUT| Input Size| Bits| Total Bits|
+    +-------------------------+----+-----------+-----+-----------+
+    |ap_done_int              |   9|          2|    1|          2|
+    |ap_enable_reg_pp0_iter1  |   9|          2|    1|          2|
+    |ap_sig_allocacmp_j_2     |   9|          2|    5|         10|
+    |j_fu_162                 |   9|          2|    5|         10|
+    |qs_blk_n                 |   9|          2|    1|          2|
+    +-------------------------+----+-----------+-----+-----------+
+    |Total                    |  45|         10|   13|         26|
+    +-------------------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +-------------------------+----+----+-----+-----------+
+    |           Name          | FF | LUT| Bits| Const Bits|
+    +-------------------------+----+----+-----+-----------+
+    |ap_CS_fsm                |   1|   0|    1|          0|
+    |ap_done_reg              |   1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter1  |   1|   0|    1|          0|
+    |empty_48_fu_170          |  32|   0|   32|          0|
+    |empty_49_fu_174          |  32|   0|   32|          0|
+    |empty_50_fu_178          |  32|   0|   32|          0|
+    |empty_51_fu_182          |  32|   0|   32|          0|
+    |empty_52_fu_186          |  32|   0|   32|          0|
+    |empty_53_fu_190          |  32|   0|   32|          0|
+    |empty_54_fu_194          |  32|   0|   32|          0|
+    |empty_55_fu_198          |  32|   0|   32|          0|
+    |empty_56_fu_202          |  32|   0|   32|          0|
+    |empty_57_fu_206          |  32|   0|   32|          0|
+    |empty_58_fu_210          |  32|   0|   32|          0|
+    |empty_59_fu_214          |  32|   0|   32|          0|
+    |empty_60_fu_218          |  32|   0|   32|          0|
+    |empty_61_fu_222          |  32|   0|   32|          0|
+    |empty_62_fu_226          |  32|   0|   32|          0|
+    |empty_63_fu_230          |  32|   0|   32|          0|
+    |empty_64_fu_234          |  32|   0|   32|          0|
+    |empty_65_fu_238          |  32|   0|   32|          0|
+    |empty_66_fu_242          |  32|   0|   32|          0|
+    |empty_67_fu_246          |  32|   0|   32|          0|
+    |empty_68_fu_250          |  32|   0|   32|          0|
+    |empty_69_fu_254          |  32|   0|   32|          0|
+    |empty_70_fu_258          |  32|   0|   32|          0|
+    |empty_71_fu_262          |  32|   0|   32|          0|
+    |empty_72_fu_266          |  32|   0|   32|          0|
+    |empty_73_fu_270          |  32|   0|   32|          0|
+    |empty_74_fu_274          |  32|   0|   32|          0|
+    |empty_75_fu_278          |  32|   0|   32|          0|
+    |empty_76_fu_282          |  32|   0|   32|          0|
+    |empty_77_fu_286          |  32|   0|   32|          0|
+    |empty_78_fu_290          |  32|   0|   32|          0|
+    |empty_79_fu_294          |  32|   0|   32|          0|
+    |empty_80_fu_298          |  32|   0|   32|          0|
+    |empty_81_fu_302          |  32|   0|   32|          0|
+    |empty_82_fu_306          |  32|   0|   32|          0|
+    |empty_83_fu_310          |  32|   0|   32|          0|
+    |empty_84_fu_314          |  32|   0|   32|          0|
+    |empty_85_fu_318          |  32|   0|   32|          0|
+    |empty_86_fu_322          |  32|   0|   32|          0|
+    |empty_87_fu_326          |  32|   0|   32|          0|
+    |empty_88_fu_330          |  32|   0|   32|          0|
+    |empty_89_fu_334          |  32|   0|   32|          0|
+    |empty_fu_166             |  32|   0|   32|          0|
+    |j_2_reg_1388             |   5|   0|    5|          0|
+    |j_fu_162                 |   5|   0|    5|          0|
+    +-------------------------+----+----+-----+-----------+
+    |Total                    |1389|   0| 1389|          0|
+    +-------------------------+----+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++-------------------+-----+-----+------------+----------------------------------------+--------------+
+|     RTL Ports     | Dir | Bits|  Protocol  |              Source Object             |    C Type    |
++-------------------+-----+-----+------------+----------------------------------------+--------------+
+|ap_clk             |   in|    1|  ap_ctrl_hs|  compute_stage_Pipeline_VITIS_LOOP_96_2|  return value|
+|ap_rst             |   in|    1|  ap_ctrl_hs|  compute_stage_Pipeline_VITIS_LOOP_96_2|  return value|
+|ap_start           |   in|    1|  ap_ctrl_hs|  compute_stage_Pipeline_VITIS_LOOP_96_2|  return value|
+|ap_done            |  out|    1|  ap_ctrl_hs|  compute_stage_Pipeline_VITIS_LOOP_96_2|  return value|
+|ap_idle            |  out|    1|  ap_ctrl_hs|  compute_stage_Pipeline_VITIS_LOOP_96_2|  return value|
+|ap_ready           |  out|    1|  ap_ctrl_hs|  compute_stage_Pipeline_VITIS_LOOP_96_2|  return value|
+|qs_dout            |   in|   64|     ap_fifo|                                      qs|       pointer|
+|qs_empty_n         |   in|    1|     ap_fifo|                                      qs|       pointer|
+|qs_read            |  out|    1|     ap_fifo|                                      qs|       pointer|
+|qs_num_data_valid  |   in|    6|     ap_fifo|                                      qs|       pointer|
+|qs_fifo_cap        |   in|    6|     ap_fifo|                                      qs|       pointer|
+|p_out              |  out|   32|      ap_vld|                                   p_out|       pointer|
+|p_out_ap_vld       |  out|    1|      ap_vld|                                   p_out|       pointer|
+|p_out1             |  out|   32|      ap_vld|                                  p_out1|       pointer|
+|p_out1_ap_vld      |  out|    1|      ap_vld|                                  p_out1|       pointer|
+|p_out2             |  out|   32|      ap_vld|                                  p_out2|       pointer|
+|p_out2_ap_vld      |  out|    1|      ap_vld|                                  p_out2|       pointer|
+|p_out3             |  out|   32|      ap_vld|                                  p_out3|       pointer|
+|p_out3_ap_vld      |  out|    1|      ap_vld|                                  p_out3|       pointer|
+|p_out4             |  out|   32|      ap_vld|                                  p_out4|       pointer|
+|p_out4_ap_vld      |  out|    1|      ap_vld|                                  p_out4|       pointer|
+|p_out5             |  out|   32|      ap_vld|                                  p_out5|       pointer|
+|p_out5_ap_vld      |  out|    1|      ap_vld|                                  p_out5|       pointer|
+|p_out6             |  out|   32|      ap_vld|                                  p_out6|       pointer|
+|p_out6_ap_vld      |  out|    1|      ap_vld|                                  p_out6|       pointer|
+|p_out7             |  out|   32|      ap_vld|                                  p_out7|       pointer|
+|p_out7_ap_vld      |  out|    1|      ap_vld|                                  p_out7|       pointer|
+|p_out8             |  out|   32|      ap_vld|                                  p_out8|       pointer|
+|p_out8_ap_vld      |  out|    1|      ap_vld|                                  p_out8|       pointer|
+|p_out9             |  out|   32|      ap_vld|                                  p_out9|       pointer|
+|p_out9_ap_vld      |  out|    1|      ap_vld|                                  p_out9|       pointer|
+|p_out10            |  out|   32|      ap_vld|                                 p_out10|       pointer|
+|p_out10_ap_vld     |  out|    1|      ap_vld|                                 p_out10|       pointer|
+|p_out11            |  out|   32|      ap_vld|                                 p_out11|       pointer|
+|p_out11_ap_vld     |  out|    1|      ap_vld|                                 p_out11|       pointer|
+|p_out12            |  out|   32|      ap_vld|                                 p_out12|       pointer|
+|p_out12_ap_vld     |  out|    1|      ap_vld|                                 p_out12|       pointer|
+|p_out13            |  out|   32|      ap_vld|                                 p_out13|       pointer|
+|p_out13_ap_vld     |  out|    1|      ap_vld|                                 p_out13|       pointer|
+|p_out14            |  out|   32|      ap_vld|                                 p_out14|       pointer|
+|p_out14_ap_vld     |  out|    1|      ap_vld|                                 p_out14|       pointer|
+|p_out15            |  out|   32|      ap_vld|                                 p_out15|       pointer|
+|p_out15_ap_vld     |  out|    1|      ap_vld|                                 p_out15|       pointer|
+|p_out16            |  out|   32|      ap_vld|                                 p_out16|       pointer|
+|p_out16_ap_vld     |  out|    1|      ap_vld|                                 p_out16|       pointer|
+|p_out17            |  out|   32|      ap_vld|                                 p_out17|       pointer|
+|p_out17_ap_vld     |  out|    1|      ap_vld|                                 p_out17|       pointer|
+|p_out18            |  out|   32|      ap_vld|                                 p_out18|       pointer|
+|p_out18_ap_vld     |  out|    1|      ap_vld|                                 p_out18|       pointer|
+|p_out19            |  out|   32|      ap_vld|                                 p_out19|       pointer|
+|p_out19_ap_vld     |  out|    1|      ap_vld|                                 p_out19|       pointer|
+|p_out20            |  out|   32|      ap_vld|                                 p_out20|       pointer|
+|p_out20_ap_vld     |  out|    1|      ap_vld|                                 p_out20|       pointer|
+|p_out21            |  out|   32|      ap_vld|                                 p_out21|       pointer|
+|p_out21_ap_vld     |  out|    1|      ap_vld|                                 p_out21|       pointer|
+|p_out22            |  out|   32|      ap_vld|                                 p_out22|       pointer|
+|p_out22_ap_vld     |  out|    1|      ap_vld|                                 p_out22|       pointer|
+|p_out23            |  out|   32|      ap_vld|                                 p_out23|       pointer|
+|p_out23_ap_vld     |  out|    1|      ap_vld|                                 p_out23|       pointer|
+|p_out24            |  out|   32|      ap_vld|                                 p_out24|       pointer|
+|p_out24_ap_vld     |  out|    1|      ap_vld|                                 p_out24|       pointer|
+|p_out25            |  out|   32|      ap_vld|                                 p_out25|       pointer|
+|p_out25_ap_vld     |  out|    1|      ap_vld|                                 p_out25|       pointer|
+|p_out26            |  out|   32|      ap_vld|                                 p_out26|       pointer|
+|p_out26_ap_vld     |  out|    1|      ap_vld|                                 p_out26|       pointer|
+|p_out27            |  out|   32|      ap_vld|                                 p_out27|       pointer|
+|p_out27_ap_vld     |  out|    1|      ap_vld|                                 p_out27|       pointer|
+|p_out28            |  out|   32|      ap_vld|                                 p_out28|       pointer|
+|p_out28_ap_vld     |  out|    1|      ap_vld|                                 p_out28|       pointer|
+|p_out29            |  out|   32|      ap_vld|                                 p_out29|       pointer|
+|p_out29_ap_vld     |  out|    1|      ap_vld|                                 p_out29|       pointer|
+|p_out30            |  out|   32|      ap_vld|                                 p_out30|       pointer|
+|p_out30_ap_vld     |  out|    1|      ap_vld|                                 p_out30|       pointer|
+|p_out31            |  out|   32|      ap_vld|                                 p_out31|       pointer|
+|p_out31_ap_vld     |  out|    1|      ap_vld|                                 p_out31|       pointer|
+|p_out32            |  out|   32|      ap_vld|                                 p_out32|       pointer|
+|p_out32_ap_vld     |  out|    1|      ap_vld|                                 p_out32|       pointer|
+|p_out33            |  out|   32|      ap_vld|                                 p_out33|       pointer|
+|p_out33_ap_vld     |  out|    1|      ap_vld|                                 p_out33|       pointer|
+|p_out34            |  out|   32|      ap_vld|                                 p_out34|       pointer|
+|p_out34_ap_vld     |  out|    1|      ap_vld|                                 p_out34|       pointer|
+|p_out35            |  out|   32|      ap_vld|                                 p_out35|       pointer|
+|p_out35_ap_vld     |  out|    1|      ap_vld|                                 p_out35|       pointer|
+|p_out36            |  out|   32|      ap_vld|                                 p_out36|       pointer|
+|p_out36_ap_vld     |  out|    1|      ap_vld|                                 p_out36|       pointer|
+|p_out37            |  out|   32|      ap_vld|                                 p_out37|       pointer|
+|p_out37_ap_vld     |  out|    1|      ap_vld|                                 p_out37|       pointer|
+|p_out38            |  out|   32|      ap_vld|                                 p_out38|       pointer|
+|p_out38_ap_vld     |  out|    1|      ap_vld|                                 p_out38|       pointer|
+|p_out39            |  out|   32|      ap_vld|                                 p_out39|       pointer|
+|p_out39_ap_vld     |  out|    1|      ap_vld|                                 p_out39|       pointer|
+|p_out40            |  out|   32|      ap_vld|                                 p_out40|       pointer|
+|p_out40_ap_vld     |  out|    1|      ap_vld|                                 p_out40|       pointer|
+|p_out41            |  out|   32|      ap_vld|                                 p_out41|       pointer|
+|p_out41_ap_vld     |  out|    1|      ap_vld|                                 p_out41|       pointer|
+|p_out42            |  out|   32|      ap_vld|                                 p_out42|       pointer|
+|p_out42_ap_vld     |  out|    1|      ap_vld|                                 p_out42|       pointer|
++-------------------+-----+-----+------------+----------------------------------------+--------------+
+

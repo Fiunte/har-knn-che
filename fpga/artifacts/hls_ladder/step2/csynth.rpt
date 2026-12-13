@@ -1,0 +1,273 @@
+
+
+================================================================
+== Synthesis Summary Report of 'knn_lad'
+================================================================
++ General Information: 
+    * Date:           Sat Dec 12 17:27:40 2026
+    * Version:        2025.1.1 (Build 6214317 on Sep 11 2025)
+    * Project:        knn_lad2_hls
+    * Solution:       hls (Vivado IP Flow Target)
+    * Product family: zynq
+    * Target device:  xc7z020-clg484-1
+    
+
++ Performance & Resource Estimates: 
+    
+    PS: '+' for module; 'o' for loop; '*' for dataflow
+    +----------------------------------------+---------+-------+---------+-----------+----------+---------+------+----------+--------+--------+-----------+-----------+-----+
+    |                 Modules                |  Issue  |       |       Latency       | Iteration|         | Trip |          |        |        |           |           |     |
+    |                 & Loops                |   Type  | Slack | (cycles)|    (ns)   |  Latency | Interval| Count| Pipelined|  BRAM  |   DSP  |     FF    |    LUT    | URAM|
+    +----------------------------------------+---------+-------+---------+-----------+----------+---------+------+----------+--------+--------+-----------+-----------+-----+
+    |+ knn_lad                               |   Timing|  -0.00|  2148518|  2.149e+07|         -|  2148519|     -|        no|  4 (1%)|  5 (2%)|  4627 (4%)|  4587 (8%)|    -|
+    | o VITIS_LOOP_74_1                      |        -|   8.80|  2148504|  2.149e+07|   2148504|        -|     1|        no|       -|       -|          -|          -|    -|
+    |  + knn_lad_Pipeline_VITIS_LOOP_78_2    |   Timing|  -0.00|       46|    460.000|         -|       45|     -|    rewind|       -|       -|  1391 (1%)|   77 (~0%)|    -|
+    |   o VITIS_LOOP_78_2                    |        -|   8.80|       44|    440.000|         2|        1|    44|       yes|       -|       -|          -|          -|    -|
+    |  + knn_lad_Pipeline_2                  |        -|   4.06|        5|     50.000|         -|        4|     -|    rewind|       -|       -|  100 (~0%)|   56 (~0%)|    -|
+    |   o Loop 1                             |        -|   8.80|        3|     30.000|         1|        1|     3|       yes|       -|       -|          -|          -|    -|
+    |  + knn_lad_Pipeline_3                  |        -|   4.06|        5|     50.000|         -|        4|     -|    rewind|       -|       -|   52 (~0%)|   58 (~0%)|    -|
+    |   o Loop 1                             |        -|   8.80|        3|     30.000|         1|        1|     3|       yes|       -|       -|          -|          -|    -|
+    |  o VITIS_LOOP_97_3                     |        -|   8.80|  2148453|  2.148e+07|       291|        -|  7383|        no|       -|       -|          -|          -|    -|
+    |   + knn_lad_Pipeline_VITIS_LOOP_105_4  |   Timing|  -0.00|      270|  2.700e+03|         -|      264|     -|    rewind|       -|  5 (2%)|  560 (~0%)|  1094 (2%)|    -|
+    |    o VITIS_LOOP_105_4                  |       II|   8.80|      268|  2.680e+03|        17|        6|    43|       yes|       -|       -|          -|          -|    -|
+    +----------------------------------------+---------+-------+---------+-----------+----------+---------+------+----------+--------+--------+-----------+-----------+-----+
+
+
+================================================================
+== HW Interfaces
+================================================================
+* M_AXI
++-------------+------------+------------+---------------+---------+--------+----------+-----------+--------------+--------------+-------------+-------------+-------------------+
+| Interface   | Read/Write | Data Width | Address Width | Latency | Offset | Register | Max Widen | Max Read     | Max Write    | Num Read    | Num Write   | Resource Estimate |
+|             |            | (SW->HW)   |               |         |        |          | Bitwidth  | Burst Length | Burst Length | Outstanding | Outstanding |                   |
++-------------+------------+------------+---------------+---------+--------+----------+-----------+--------------+--------------+-------------+-------------+-------------------+
+| m_axi_gmem0 | READ_ONLY  | 32 -> 32   | 32            | 0       | slave  | 0        | 0         | 16           | 16           | 16          | 16          | BRAM=2            |
+| m_axi_gmem1 | READ_WRITE | 32 -> 32   | 32            | 0       | slave  | 0        | 0         | 16           | 16           | 16          | 16          | BRAM=2            |
++-------------+------------+------------+---------------+---------+--------+----------+-----------+--------------+--------------+-------------+-------------+-------------------+
+
+* S_AXILITE Interfaces
++----------------+------------+---------------+--------+----------+
+| Interface      | Data Width | Address Width | Offset | Register |
++----------------+------------+---------------+--------+----------+
+| s_axi_CTRL_BUS | 32         | 6             | 16     | 0        |
++----------------+------------+---------------+--------+----------+
+
+* S_AXILITE Registers
++----------------+-------------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+| Interface      | Register    | Offset | Width | Access | Description                      | Bit Fields                                                           |
++----------------+-------------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+| s_axi_CTRL_BUS | CTRL        | 0x00   | 32    | RW     | Control signals                  | 0=AP_START 1=AP_DONE 2=AP_IDLE 3=AP_READY 7=AUTO_RESTART 9=INTERRUPT |
+| s_axi_CTRL_BUS | GIER        | 0x04   | 32    | RW     | Global Interrupt Enable Register | 0=Enable                                                             |
+| s_axi_CTRL_BUS | IP_IER      | 0x08   | 32    | RW     | IP Interrupt Enable Register     | 0=CHAN0_INT_EN 1=CHAN1_INT_EN                                        |
+| s_axi_CTRL_BUS | IP_ISR      | 0x0c   | 32    | RW     | IP Interrupt Status Register     | 0=CHAN0_INT_ST 1=CHAN1_INT_ST                                        |
+| s_axi_CTRL_BUS | train       | 0x10   | 32    | W      | Data signal of train             |                                                                      |
+| s_axi_CTRL_BUS | queries     | 0x18   | 32    | W      | Data signal of queries           |                                                                      |
+| s_axi_CTRL_BUS | classes     | 0x20   | 32    | W      | Data signal of classes           |                                                                      |
+| s_axi_CTRL_BUS | num_train   | 0x28   | 32    | W      | Data signal of num_train         |                                                                      |
+| s_axi_CTRL_BUS | num_queries | 0x30   | 32    | W      | Data signal of num_queries       |                                                                      |
++----------------+-------------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+
+* TOP LEVEL CONTROL
++-----------+------------+-----------+
+| Interface | Type       | Ports     |
++-----------+------------+-----------+
+| ap_clk    | clock      | ap_clk    |
+| ap_rst_n  | reset      | ap_rst_n  |
+| interrupt | interrupt  | interrupt |
+| ap_ctrl   | ap_ctrl_hs |           |
++-----------+------------+-----------+
+
+
+================================================================
+== SW I/O Information
+================================================================
+* Top Function Arguments
++-------------+-----------+---------------+
+| Argument    | Direction | Datatype      |
++-------------+-----------+---------------+
+| train       | in        | float const * |
+| queries     | inout     | float const * |
+| classes     | inout     | unsigned int* |
+| num_train   | in        | int           |
+| num_queries | in        | int           |
++-------------+-----------+---------------+
+
+* SW-to-HW Mapping
++-------------+----------------+-----------+----------+---------------------------------------+
+| Argument    | HW Interface   | HW Type   | HW Usage | HW Info                               |
++-------------+----------------+-----------+----------+---------------------------------------+
+| train       | m_axi_gmem0    | interface |          | channel=0                             |
+| train       | s_axi_CTRL_BUS | register  | offset   | name=train offset=0x10 range=32       |
+| queries     | m_axi_gmem1    | interface |          | channel=0                             |
+| queries     | s_axi_CTRL_BUS | register  | offset   | name=queries offset=0x18 range=32     |
+| classes     | m_axi_gmem1    | interface |          | channel=0                             |
+| classes     | s_axi_CTRL_BUS | register  | offset   | name=classes offset=0x20 range=32     |
+| num_train   | s_axi_CTRL_BUS | register  |          | name=num_train offset=0x28 range=32   |
+| num_queries | s_axi_CTRL_BUS | register  |          | name=num_queries offset=0x30 range=32 |
++-------------+----------------+-----------+----------+---------------------------------------+
+
+
+================================================================
+== M_AXI Burst Information
+================================================================
+ Note: All burst requests might be further partitioned into multiple requests during RTL generation based on max_read_burst_length or max_write_burst_length settings.
+
+* Inferred Burst Summary
++--------------+-----------+----------+-------+------------------+-----------------------+
+| HW Interface | Direction | Length   | Width | Loop             | Loop Location         |
++--------------+-----------+----------+-------+------------------+-----------------------+
+| m_axi_gmem0  | read      | 43       | 32    | VITIS_LOOP_105_4 | knn_ladder.cpp:105:31 |
+| m_axi_gmem1  | write     | variable | 32    | VITIS_LOOP_74_1  | knn_ladder.cpp:74:19  |
+| m_axi_gmem1  | read      | variable | 32    |                  |                       |
++--------------+-----------+----------+-------+------------------+-----------------------+
+
+* All M_AXI Variable Accesses
++--------------+----------+-----------------------+-----------+--------------+----------+------------------+-----------------------+------------+---------------------------------------------------------------------------------------------------------+
+| HW Interface | Variable | Access Location       | Direction | Burst Status | Length   | Loop             | Loop Location         | Resolution | Problem                                                                                                 |
++--------------+----------+-----------------------+-----------+--------------+----------+------------------+-----------------------+------------+---------------------------------------------------------------------------------------------------------+
+| m_axi_gmem0  | train    | knn_ladder.cpp:109:44 | read      | Widen Fail   |          | VITIS_LOOP_105_4 | knn_ladder.cpp:105:31 | 214-353    | Could not widen since type float size is greater than or equal to the max_widen_bitwidth threshold of 0 |
+| m_axi_gmem0  | train    | knn_ladder.cpp:109:44 | read      | Fail         |          | VITIS_LOOP_97_3  | knn_ladder.cpp:97:19  | 214-230    | Stride is incompatible                                                                                  |
+| m_axi_gmem0  | train    | knn_ladder.cpp:109:44 | read      | Inferred     | 43       | VITIS_LOOP_105_4 | knn_ladder.cpp:105:31 |            |                                                                                                         |
+| m_axi_gmem0  | train    | knn_ladder.cpp:112:29 | read      | Fail         |          | VITIS_LOOP_97_3  | knn_ladder.cpp:97:19  | 214-230    | Stride is incompatible                                                                                  |
+| m_axi_gmem1  | queries  | knn_ladder.cpp:81:10  | read      | Widen Fail   |          | VITIS_LOOP_78_2  | knn_ladder.cpp:78:19  | 214-353    | Could not widen since type float size is greater than or equal to the max_widen_bitwidth threshold of 0 |
+| m_axi_gmem1  | queries  | knn_ladder.cpp:81:10  | read      | Inferred     | variable | VITIS_LOOP_74_1  | knn_ladder.cpp:74:19  |            |                                                                                                         |
+| m_axi_gmem1  | classes  | knn_ladder.cpp:147:20 | write     | Widen Fail   |          | VITIS_LOOP_74_1  | knn_ladder.cpp:74:19  | 214-353    | Could not widen since type i32 size is greater than or equal to the max_widen_bitwidth threshold of 0   |
+| m_axi_gmem1  | classes  | knn_ladder.cpp:147:20 | write     | Inferred     | variable | VITIS_LOOP_74_1  | knn_ladder.cpp:74:19  |            |                                                                                                         |
++--------------+----------+-----------------------+-----------+--------------+----------+------------------+-----------------------+------------+---------------------------------------------------------------------------------------------------------+
+
+    * Resolution URL: docs.xilinx.com/access/sources/dita/topic?Doc_Version=2025.1%20English&url=ug1448-hls-guidance&resourceid=XXX-YYY.html (replace XXX-YYY with column value)
+
+================================================================
+== Bind Op Report
+================================================================
++-------------------------------------------+-----+--------+----------------+-----------+--------------------------+---------+
+| Name                                      | DSP | Pragma | Variable       | Op        | Impl                     | Latency |
++-------------------------------------------+-----+--------+----------------+-----------+--------------------------+---------+
+| + knn_lad                                 | 5   |        |                |           |                          |         |
+|   icmp_ln74_fu_661_p2                     |     |        | icmp_ln74      | setgt     | auto                     | 0       |
+|   empty_fu_707_p3                         |     |        | empty          | select    | auto_sel                 | 0       |
+|   empty_27_fu_725_p3                      |     |        | empty_27       | select    | auto_sel                 | 0       |
+|   icmp_ln74_1_fu_769_p2                   |     |        | icmp_ln74_1    | setlt     | auto                     | 0       |
+|   add_ln74_fu_774_p2                      |     |        | add_ln74       | add       | fabric                   | 0       |
+|   add_ln97_1_fu_927_p2                    |     |        | add_ln97_1     | add       | fabric                   | 0       |
+|   icmp_ln97_fu_937_p2                     |     |        | icmp_ln97      | setlt     | auto                     | 0       |
+|   add_ln97_fu_942_p2                      |     |        | add_ln97       | add       | fabric                   | 0       |
+|   empty_29_fu_948_p2                      |     |        | empty_29       | add       | fabric                   | 0       |
+|   icmp_ln57_fu_1123_p2                    |     |        | icmp_ln57      | setne     | auto                     | 0       |
+|   icmp_ln57_1_fu_1129_p2                  |     |        | icmp_ln57_1    | seteq     | auto                     | 0       |
+|   or_ln57_fu_1135_p2                      |     |        | or_ln57        | or        | auto                     | 0       |
+|   icmp_ln57_2_fu_1141_p2                  |     |        | icmp_ln57_2    | setne     | auto                     | 0       |
+|   icmp_ln57_3_fu_1147_p2                  |     |        | icmp_ln57_3    | seteq     | auto                     | 0       |
+|   or_ln57_1_fu_1153_p2                    |     |        | or_ln57_1      | or        | auto                     | 0       |
+|   and_ln57_fu_1159_p2                     |     |        | and_ln57       | and       | auto                     | 0       |
+|   fcmp_32ns_32ns_1_2_no_dsp_1_U108        |     |        | tmp_3          | fcmp      | auto                     | 1       |
+|   lt0_fu_1165_p2                          |     |        | lt0            | and       | auto                     | 0       |
+|   icmp_ln57_4_fu_1189_p2                  |     |        | icmp_ln57_4    | setne     | auto                     | 0       |
+|   icmp_ln57_5_fu_1195_p2                  |     |        | icmp_ln57_5    | seteq     | auto                     | 0       |
+|   or_ln57_2_fu_1201_p2                    |     |        | or_ln57_2      | or        | auto                     | 0       |
+|   and_ln57_2_fu_1207_p2                   |     |        | and_ln57_2     | and       | auto                     | 0       |
+|   fcmp_32ns_32ns_1_2_no_dsp_1_U109        |     |        | tmp_6          | fcmp      | auto                     | 1       |
+|   lt1_fu_1213_p2                          |     |        | lt1            | and       | auto                     | 0       |
+|   icmp_ln57_6_fu_1237_p2                  |     |        | icmp_ln57_6    | setne     | auto                     | 0       |
+|   icmp_ln57_7_fu_1243_p2                  |     |        | icmp_ln57_7    | seteq     | auto                     | 0       |
+|   or_ln57_3_fu_1249_p2                    |     |        | or_ln57_3      | or        | auto                     | 0       |
+|   and_ln57_4_fu_1255_p2                   |     |        | and_ln57_4     | and       | auto                     | 0       |
+|   fcmp_32ns_32ns_1_2_no_dsp_1_U110        |     |        | tmp_9          | fcmp      | auto                     | 1       |
+|   lt2_fu_1261_p2                          |     |        | lt2            | and       | auto                     | 0       |
+|   select_ln58_fu_1267_p3                  |     |        | select_ln58    | select    | auto_sel                 | 0       |
+|   select_ln58_1_fu_1274_p3                |     |        | select_ln58_1  | select    | auto_sel                 | 0       |
+|   select_ln58_2_fu_1345_p3                |     |        | select_ln58_2  | select    | auto_sel                 | 0       |
+|   select_ln59_fu_1281_p3                  |     |        | select_ln59    | select    | auto_sel                 | 0       |
+|   select_ln59_1_fu_1288_p3                |     |        | select_ln59_1  | select    | auto_sel                 | 0       |
+|   select_ln59_2_fu_1296_p3                |     |        | select_ln59_2  | select    | auto_sel                 | 0       |
+|   select_ln59_3_fu_1303_p3                |     |        | select_ln59_3  | select    | auto_sel                 | 0       |
+|   select_ln59_4_fu_1351_p3                |     |        | select_ln59_4  | select    | auto_sel                 | 0       |
+|   select_ln59_5_fu_1357_p3                |     |        | select_ln59_5  | select    | auto_sel                 | 0       |
+|   select_ln60_fu_1311_p3                  |     |        | select_ln60    | select    | auto_sel                 | 0       |
+|   select_ln60_1_fu_1318_p3                |     |        | select_ln60_1  | select    | auto_sel                 | 0       |
+|   select_ln60_2_fu_1326_p3                |     |        | select_ln60_2  | select    | auto_sel                 | 0       |
+|   select_ln60_3_fu_1333_p3                |     |        | select_ln60_3  | select    | auto_sel                 | 0       |
+|   select_ln60_4_fu_1364_p3                |     |        | select_ln60_4  | select    | auto_sel                 | 0       |
+|   select_ln60_5_fu_1370_p3                |     |        | select_ln60_5  | select    | auto_sel                 | 0       |
+|   icmp_ln142_fu_988_p2                    |     |        | icmp_ln142     | seteq     | auto                     | 0       |
+|   c1_fu_994_p3                            |     |        | c1             | select    | auto_sel                 | 0       |
+|   icmp_ln143_fu_1002_p2                   |     |        | icmp_ln143     | seteq     | auto                     | 0       |
+|   icmp_ln143_1_fu_1008_p2                 |     |        | icmp_ln143_1   | seteq     | auto                     | 0       |
+|   select_ln143_fu_1014_p3                 |     |        | select_ln143   | select    | auto_sel                 | 0       |
+|   c2_fu_1022_p3                           |     |        | c2             | select    | auto_sel                 | 0       |
+|   icmp_ln147_fu_1030_p2                   |     |        | icmp_ln147     | seteq     | auto                     | 0       |
+|   icmp_ln147_1_fu_1036_p2                 |     |        | icmp_ln147_1   | seteq     | auto                     | 0       |
+|   select_ln147_fu_1042_p3                 |     |        | select_ln147   | select    | auto_sel                 | 0       |
+|   select_ln147_1_fu_1050_p3               |     |        | select_ln147_1 | select    | auto_sel                 | 0       |
+|  + knn_lad_Pipeline_VITIS_LOOP_78_2       | 0   |        |                |           |                          |         |
+|    icmp_ln78_fu_716_p2                    |     |        | icmp_ln78      | seteq     | auto                     | 0       |
+|    add_ln78_fu_722_p2                     |     |        | add_ln78       | add       | fabric                   | 0       |
+|  + knn_lad_Pipeline_2                     | 0   |        |                |           |                          |         |
+|    exitcond274_fu_81_p2                   |     |        | exitcond274    | seteq     | auto                     | 0       |
+|    empty_fu_87_p2                         |     |        | empty          | add       | fabric                   | 0       |
+|    sparsemux_7_2_32_1_1_U46               |     |        | bd             | sparsemux | onehotencoding_realdef   | 0       |
+|  + knn_lad_Pipeline_3                     | 0   |        |                |           |                          |         |
+|    exitcond285_fu_85_p2                   |     |        | exitcond285    | seteq     | auto                     | 0       |
+|    empty_fu_91_p2                         |     |        | empty          | add       | fabric                   | 0       |
+|    sparsemux_7_2_1_1_1_U51                |     |        | bi_3           | sparsemux | onehotencoding_realdef   | 0       |
+|    bi_3_cast_fu_117_p3                    |     |        | bi_3_cast      | select    | auto_sel                 | 0       |
+|  + knn_lad_Pipeline_VITIS_LOOP_105_4      | 5   |        |                |           |                          |         |
+|    icmp_ln105_fu_535_p2                   |     |        | icmp_ln105     | seteq     | auto                     | 0       |
+|    add_ln105_fu_541_p2                    |     |        | add_ln105      | add       | fabric                   | 0       |
+|    sparsemux_87_6_32_1_1_U58              |     |        | tmp            | sparsemux | compactencoding_dontcare | 0       |
+|    faddfsub_32ns_32ns_32_5_full_dsp_1_U56 | 2   |        | diff           | fsub      | fulldsp                  | 4       |
+|    fmul_32ns_32ns_32_4_max_dsp_1_U57      | 3   |        | mul            | fmul      | maxdsp                   | 3       |
+|    faddfsub_32ns_32ns_32_5_full_dsp_1_U56 | 2   |        | dist_1         | fsub      | fulldsp                  | 4       |
++-------------------------------------------+-----+--------+----------------+-----------+--------------------------+---------+
+
+
+================================================================
+== Storage Report
+================================================================
++--------------------+-----------+-----------+------+------+--------+----------+------+---------+------------------+
+| Name               | Usage     | Type      | BRAM | URAM | Pragma | Variable | Impl | Latency | Bitwidth, Depth, |
+|                    |           |           |      |      |        |          |      |         | Banks            |
++--------------------+-----------+-----------+------+------+--------+----------+------+---------+------------------+
+| + knn_lad          |           |           | 4    | 0    |        |          |      |         |                  |
+|   CTRL_BUS_s_axi_U | interface | s_axilite |      |      |        |          |      |         |                  |
+|   gmem0_m_axi_U    | interface | m_axi     | 2    |      |        |          |      |         |                  |
+|   gmem1_m_axi_U    | interface | m_axi     | 2    |      |        |          |      |         |                  |
++--------------------+-----------+-----------+------+------+--------+----------+------+---------+------------------+
+
+
+================================================================
+== Pragma Report
+================================================================
+* Inferred Pragmas
++--------------+---------+--------------------------------------------------------------------------+-------------------------------+
+| Type         | Options | Location                                                                 | Inferred From                 |
++--------------+---------+--------------------------------------------------------------------------+-------------------------------+
+| LOOP_FLATTEN | 0       | loop VITIS_LOOP_97_3 (knn_ladder.cpp:97:19) in knn_lad knn_ladder.cpp:97 | performance knn_ladder.cpp:97 |
++--------------+---------+--------------------------------------------------------------------------+-------------------------------+
+
+* Valid Pragma Syntax
++-----------------+----------------------------------------------------------------------------------------------+-------------------------------------------+
+| Type            | Options                                                                                      | Location                                  |
++-----------------+----------------------------------------------------------------------------------------------+-------------------------------------------+
+| INLINE          |                                                                                              | knn_ladder.cpp:40 in run                  |
+| INLINE          |                                                                                              | knn_ladder.cpp:46 in run                  |
+| INLINE          |                                                                                              | knn_ladder.cpp:53 in lad_insert           |
+| INTERFACE       | m_axi port=train offset=slave bundle=gmem0 depth=8192*((((43) + 1 + (2) - 1) / (2)) * (2))   | knn_ladder.cpp:64 in knn_lad, train       |
+| INTERFACE       | m_axi port=queries offset=slave bundle=gmem1 depth=4096*((((43) + 1 + (2) - 1) / (2)) * (2)) | knn_ladder.cpp:65 in knn_lad, queries     |
+| INTERFACE       | m_axi port=classes offset=slave bundle=gmem1 depth=4096                                      | knn_ladder.cpp:66 in knn_lad, classes     |
+| INTERFACE       | s_axilite port=train bundle=CTRL_BUS                                                         | knn_ladder.cpp:67 in knn_lad, train       |
+| INTERFACE       | s_axilite port=queries bundle=CTRL_BUS                                                       | knn_ladder.cpp:68 in knn_lad, queries     |
+| INTERFACE       | s_axilite port=classes bundle=CTRL_BUS                                                       | knn_ladder.cpp:69 in knn_lad, classes     |
+| INTERFACE       | s_axilite port=num_train bundle=CTRL_BUS                                                     | knn_ladder.cpp:70 in knn_lad, num_train   |
+| INTERFACE       | s_axilite port=num_queries bundle=CTRL_BUS                                                   | knn_ladder.cpp:71 in knn_lad, num_queries |
+| INTERFACE       | s_axilite port=return bundle=CTRL_BUS                                                        | knn_ladder.cpp:72 in knn_lad, return      |
+| LOOP_TRIPCOUNT  | min=1 max=1                                                                                  | knn_ladder.cpp:75 in knn_lad              |
+| ARRAY_PARTITION | variable=qf complete                                                                         | knn_ladder.cpp:77 in knn_lad, qf          |
+| PIPELINE        | ii=1                                                                                         | knn_ladder.cpp:79 in knn_lad              |
+| ARRAY_PARTITION | variable=bd complete                                                                         | knn_ladder.cpp:93 in knn_lad, bd          |
+| ARRAY_PARTITION | variable=bi complete                                                                         | knn_ladder.cpp:94 in knn_lad, bi          |
+| ARRAY_PARTITION | variable=bl complete                                                                         | knn_ladder.cpp:95 in knn_lad, bl          |
+| LOOP_TRIPCOUNT  | min=7383 max=7383                                                                            | knn_ladder.cpp:98 in knn_lad              |
++-----------------+----------------------------------------------------------------------------------------------+-------------------------------------------+
+
+

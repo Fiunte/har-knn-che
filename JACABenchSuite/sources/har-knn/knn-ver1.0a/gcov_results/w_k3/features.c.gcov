@@ -1,0 +1,102 @@
+        -:    0:Source:src/features.c
+        -:    1:/**
+        -:    2:* F
+        -:    3:*
+        -:    4:*/
+        -:    5:
+        -:    6:#include <math.h>
+        -:    7:#include <stdio.h>
+        -:    8:#include <stdlib.h>
+        -:    9:#include "types.h"
+        -:   10:#include "params.h"
+        -:   11:#include "utils.h"
+        -:   12:#include "features.h"
+        -:   13:
+        -:   14:/*
+        -:   15:* Determine the min and max values for each feature for a set of 
+        -:   16:* points.
+        -:   17:*/ 
+        -:   18://__attribute__ ((optimize("-O0"))) 
+function minmax called 0 returned 0% blocks executed 0%
+    #####:   19:void minmax(DATA_TYPE *min, DATA_TYPE *max, int num_points, Point *known_points, int num_features) {
+        -:   20:
+    #####:   21:	for (int j = 0; j < num_features; j++) {
+branch  0 never executed
+branch  1 never executed (fallthrough)
+    #####:   22:		min[j] = MAX_FP_VAL;
+    #####:   23:		max[j] = MIN_FP_VAL;
+        -:   24:		//printf("%e, %e\n", MIN_FP_VAL, MAX_FP_VAL);
+        -:   25:	}
+        -:   26:	
+    #####:   27:	for (int i = 0; i < num_points; i++) {
+branch  0 never executed
+branch  1 never executed (fallthrough)
+    #####:   28:		for (int j = 0; j < num_features; j++) {
+branch  0 never executed
+branch  1 never executed (fallthrough)
+    #####:   29:            if(known_points[i].features[j] < min[j]) 
+branch  0 never executed (fallthrough)
+branch  1 never executed
+    #####:   30:				min[j] = known_points[i].features[j];
+    #####:   31:            if(known_points[i].features[j] > max[j]) 
+branch  0 never executed (fallthrough)
+branch  1 never executed
+    #####:   32:				max[j] = known_points[i].features[j];
+        -:   33:        }
+        -:   34:    }
+        -:   35:	
+    #####:   36:}
+        -:   37:
+        -:   38:/*
+        -:   39:* Normalize the features of each point using minmax normalization.
+        -:   40:*/
+function minmax_normalize called 0 returned 0% blocks executed 0%
+    #####:   41:void minmax_normalize(DATA_TYPE *min, DATA_TYPE *max, int num_points, Point *points, int num_features)
+        -:   42:{
+        -:   43:
+    #####:   44:    for (int i = 0; i < num_points; i++) {
+branch  0 never executed
+branch  1 never executed (fallthrough)
+    #####:   45:        for (int j = 0; j < num_features; j++) {
+branch  0 never executed
+branch  1 never executed (fallthrough)
+        -:   46:			
+    #####:   47:			DATA_TYPE nfeature = (DATA_TYPE) ((points[i].features[j] - min[j])/(max[j] - min[j]));
+        -:   48:			
+        -:   49:			// in case the normalization returns a NaN or INF
+    #####:   50:			if(isnan(nfeature)) nfeature = (DATA_TYPE) 0.0;
+branch  0 never executed (fallthrough)
+branch  1 never executed
+    #####:   51:			else if(isinf(nfeature)) nfeature = (DATA_TYPE) 1.0;
+branch  0 never executed (fallthrough)
+branch  1 never executed
+        -:   52:			
+    #####:   53:			points[i].features[j] = nfeature;
+        -:   54:		}
+        -:   55:		//show_point(points[i], num_features); 
+        -:   56:    }
+    #####:   57:}
+        -:   58:
+        -:   59:/*
+        -:   60:* Normalize the features of a single point using minmax normalization.
+        -:   61:*/
+function minmax_normalize_point called 3163 returned 100% blocks executed 75%
+     3163:   62:void minmax_normalize_point(DATA_TYPE *min, DATA_TYPE *max, Point *point, int num_features) {
+        -:   63:
+   139172:   64:    for (int j = 0; j < num_features; j++) {
+branch  0 taken 136009
+branch  1 taken 3163 (fallthrough)
+        -:   65:			
+   136009:   66:		DATA_TYPE nfeature = (DATA_TYPE) ((point->features[j] - min[j])/(max[j] - min[j]));
+        -:   67:			
+        -:   68:		// in case the normalization returns a NaN or INF
+  136009*:   69:		if(isnan(nfeature)) nfeature = (DATA_TYPE) 0.0;
+branch  0 taken 0 (fallthrough)
+branch  1 taken 136009
+  136009*:   70:		else if(isinf(nfeature)) nfeature = (DATA_TYPE) 1.0;
+branch  0 taken 0 (fallthrough)
+branch  1 taken 136009
+        -:   71:			
+   136009:   72:		point->features[j] = nfeature;
+        -:   73:    }
+     3163:   74:}

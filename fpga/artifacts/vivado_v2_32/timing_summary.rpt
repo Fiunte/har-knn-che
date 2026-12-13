@@ -1,0 +1,499 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.1.1 (lin64) Build 6233196 Thu Sep 11 21:27:11 MDT 2025
+| Date         : Sat Dec 12 14:23:28 2026
+| Host         : micro-03 running 64-bit AlmaLinux release 8.10 (Cerulean Leopard)
+| Command      : report_timing_summary -file /home/che03/CHE/fpga/vivado_v2_32/timing_summary.rpt
+| Design       : design_1_wrapper
+| Device       : 7z020-clg484
+| Speed File   : -1  PRODUCTION 1.12 2019-11-22
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Summary Report
+
+------------------------------------------------------------------------------------------------
+| Timer Settings
+| --------------
+------------------------------------------------------------------------------------------------
+
+  Enable Multi Corner Analysis               :  Yes
+  Enable Pessimism Removal                   :  Yes
+  Pessimism Removal Resolution               :  Nearest Common Node
+  Enable Input Delay Default Clock           :  No
+  Enable Preset / Clear Arcs                 :  No
+  Disable Flight Delays                      :  No
+  Ignore I/O Paths                           :  No
+  Timing Early Launch at Borrowing Latches   :  No
+  Borrow Time for Max Delay Exceptions       :  Yes
+  Merge Timing Exceptions                    :  Yes
+  Inter-SLR Compensation                     :  Conservative
+
+  Corner  Analyze    Analyze    
+  Name    Max Paths  Min Paths  
+  ------  ---------  ---------  
+  Slow    Yes        Yes        
+  Fast    Yes        Yes        
+
+
+------------------------------------------------------------------------------------------------
+| Report Methodology
+| ------------------
+------------------------------------------------------------------------------------------------
+
+Rule       Severity  Description                   Violations  
+---------  --------  ----------------------------  ----------  
+LUTAR-1    Warning   LUT drives async reset alert  4           
+TIMING-16  Warning   Large setup violation         255         
+
+Note: This report is based on the most recent report_methodology run and may not be up-to-date. Run report_methodology on the current design for the latest report.
+
+
+
+check_timing report
+
+Table of Contents
+-----------------
+1. checking no_clock (0)
+2. checking constant_clock (0)
+3. checking pulse_width_clock (0)
+4. checking unconstrained_internal_endpoints (0)
+5. checking no_input_delay (0)
+6. checking no_output_delay (0)
+7. checking multiple_clock (0)
+8. checking generated_clocks (0)
+9. checking loops (0)
+10. checking partial_input_delay (0)
+11. checking partial_output_delay (0)
+12. checking latch_loops (0)
+
+1. checking no_clock (0)
+------------------------
+ There are 0 register/latch pins with no clock.
+
+
+2. checking constant_clock (0)
+------------------------------
+ There are 0 register/latch pins with constant_clock.
+
+
+3. checking pulse_width_clock (0)
+---------------------------------
+ There are 0 register/latch pins which need pulse_width check
+
+
+4. checking unconstrained_internal_endpoints (0)
+------------------------------------------------
+ There are 0 pins that are not constrained for maximum delay.
+
+ There are 0 pins that are not constrained for maximum delay due to constant clock.
+
+
+5. checking no_input_delay (0)
+------------------------------
+ There are 0 input ports with no input delay specified.
+
+ There are 0 input ports with no input delay but user has a false path constraint.
+
+
+6. checking no_output_delay (0)
+-------------------------------
+ There are 0 ports with no output delay specified.
+
+ There are 0 ports with no output delay but user has a false path constraint
+
+ There are 0 ports with no output delay but with a timing clock defined on it or propagating through it
+
+
+7. checking multiple_clock (0)
+------------------------------
+ There are 0 register/latch pins with multiple clocks.
+
+
+8. checking generated_clocks (0)
+--------------------------------
+ There are 0 generated clocks that are not connected to a clock source.
+
+
+9. checking loops (0)
+---------------------
+ There are 0 combinational loops in the design.
+
+
+10. checking partial_input_delay (0)
+------------------------------------
+ There are 0 input ports with partial input delay specified.
+
+
+11. checking partial_output_delay (0)
+-------------------------------------
+ There are 0 ports with partial output delay specified.
+
+
+12. checking latch_loops (0)
+----------------------------
+ There are 0 combinational latch loops in the design through latch input
+
+
+
+------------------------------------------------------------------------------------------------
+| Design Timing Summary
+| ---------------------
+------------------------------------------------------------------------------------------------
+
+    WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+    -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+     -4.839     -961.996                    477                25048        0.015        0.000                      0                25048        3.750        0.000                       0                 11081  
+
+
+Timing constraints are not met.
+
+
+------------------------------------------------------------------------------------------------
+| Clock Summary
+| -------------
+------------------------------------------------------------------------------------------------
+
+Clock       Waveform(ns)       Period(ns)      Frequency(MHz)
+-----       ------------       ----------      --------------
+clk_fpga_0  {0.000 5.000}      10.000          100.000         
+
+
+------------------------------------------------------------------------------------------------
+| Intra Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+Clock             WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+-----             -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+clk_fpga_0         -4.839     -961.996                    477                24920        0.015        0.000                      0                24920        3.750        0.000                       0                 11081  
+
+
+------------------------------------------------------------------------------------------------
+| Inter Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| Other Path Groups Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group         From Clock         To Clock               WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------         ----------         --------               -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+**async_default**  clk_fpga_0         clk_fpga_0               6.583        0.000                      0                  128        0.584        0.000                      0                  128  
+
+
+------------------------------------------------------------------------------------------------
+| Timing Details
+| --------------
+------------------------------------------------------------------------------------------------
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  clk_fpga_0
+  To Clock:  clk_fpga_0
+
+Setup :          477  Failing Endpoints,  Worst Slack       -4.839ns,  Total Violation     -961.996ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.015ns,  Total Violation        0.000ns
+PW    :            0  Failing Endpoints,  Worst Slack        3.750ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (VIOLATED) :        -4.839ns  (required time - arrival time)
+  Source:                 design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/ap_enable_reg_pp0_iter0_reg_reg_replica_10/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/reg_533_reg[63]/D
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        14.301ns  (logic 8.527ns (59.624%)  route 5.774ns (40.376%))
+  Logic Levels:           18  (CARRY4=11 DSP48E1=2 LUT2=2 LUT5=2 LUT6=1)
+  Clock Path Skew:        -0.139ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.671ns = ( 12.672 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.040ns
+    Clock Pessimism Removal (CPR):    0.230ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=11083, routed)       1.746     3.040    design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/ap_clk
+    SLICE_X24Y11         FDRE                                         r  design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/ap_enable_reg_pp0_iter0_reg_reg_replica_10/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X24Y11         FDRE (Prop_fdre_C_Q)         0.456     3.496 r  design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/ap_enable_reg_pp0_iter0_reg_reg_replica_10/Q
+                         net (fo=8, routed)           0.610     4.106    design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/ap_enable_reg_pp0_iter0_reg_repN_10_alias
+    SLICE_X24Y10         LUT2 (Prop_lut2_I0_O)        0.124     4.230 r  design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_380/O
+                         net (fo=66, routed)          1.342     5.572    design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/grp_fu_509_p0123_out
+    SLICE_X16Y11         LUT6 (Prop_lut6_I3_O)        0.124     5.696 r  design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_275/O
+                         net (fo=1, routed)           0.978     6.674    design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_275_n_0
+    SLICE_X27Y10         LUT5 (Prop_lut5_I1_O)        0.124     6.798 r  design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_94/O
+                         net (fo=1, routed)           0.763     7.561    design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_94_n_0
+    SLICE_X30Y3          LUT5 (Prop_lut5_I3_O)        0.124     7.685 r  design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_20__0/O
+                         net (fo=4, routed)           0.650     8.335    design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product_i_20__0_n_0
+    DSP48_X2Y0           DSP48E1 (Prop_dsp48e1_A[13]_PCOUT[47])
+                                                      4.036    12.371 r  design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product__1/PCOUT[47]
+                         net (fo=1, routed)           0.002    12.373    design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product__1_n_106
+    DSP48_X2Y1           DSP48E1 (Prop_dsp48e1_PCIN[47]_P[3])
+                                                      1.518    13.891 r  design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product__2/P[3]
+                         net (fo=2, routed)           0.777    14.669    design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/tmp_product__2_n_102
+    SLICE_X36Y1          LUT2 (Prop_lut2_I0_O)        0.124    14.793 r  design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/reg_533[23]_i_5/O
+                         net (fo=1, routed)           0.000    14.793    design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/reg_533[23]_i_5_n_0
+    SLICE_X36Y1          CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.513    15.306 r  design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/reg_533_reg[23]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    15.306    design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/reg_533_reg[23]_i_1_n_0
+    SLICE_X36Y2          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    15.423 r  design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/reg_533_reg[27]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    15.423    design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/reg_533_reg[27]_i_1_n_0
+    SLICE_X36Y3          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    15.540 r  design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/reg_533_reg[31]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    15.540    design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/reg_533_reg[31]_i_1_n_0
+    SLICE_X36Y4          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    15.657 r  design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/reg_533_reg[35]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    15.657    design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/reg_533_reg[35]_i_1_n_0
+    SLICE_X36Y5          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    15.774 r  design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/reg_533_reg[39]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    15.774    design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/reg_533_reg[39]_i_1_n_0
+    SLICE_X36Y6          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    15.891 r  design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/reg_533_reg[43]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    15.891    design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/reg_533_reg[43]_i_1_n_0
+    SLICE_X36Y7          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    16.008 r  design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/reg_533_reg[47]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    16.008    design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/reg_533_reg[47]_i_1_n_0
+    SLICE_X36Y8          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    16.125 r  design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/reg_533_reg[51]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    16.125    design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/reg_533_reg[51]_i_1_n_0
+    SLICE_X36Y9          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    16.242 r  design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/reg_533_reg[55]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    16.242    design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/reg_533_reg[55]_i_1_n_0
+    SLICE_X36Y10         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    16.359 r  design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/reg_533_reg[59]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    16.359    design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/reg_533_reg[59]_i_1_n_0
+    SLICE_X36Y11         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.331    16.690 r  design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/mul_33s_33s_64_1_1_U64/reg_533_reg[63]_i_2/O[3]
+                         net (fo=3, routed)           0.652    17.341    design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/tmp_product__3[63]
+    SLICE_X45Y10         FDRE                                         r  design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/reg_533_reg[63]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  
+    PS7_X0Y0             PS7                          0.000    10.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    11.179 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=11083, routed)       1.492    12.672    design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/ap_clk
+    SLICE_X45Y10         FDRE                                         r  design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/reg_533_reg[63]/C
+                         clock pessimism              0.230    12.901    
+                         clock uncertainty           -0.154    12.747    
+    SLICE_X45Y10         FDRE (Setup_fdre_C_D)       -0.245    12.502    design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/reg_533_reg[63]
+  -------------------------------------------------------------------
+                         required time                         12.502    
+                         arrival time                         -17.341    
+  -------------------------------------------------------------------
+                         slack                                 -4.839    
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.015ns  (arrival time - required time)
+  Source:                 design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_104_2_fu_283/qf_18_fu_238_reg[19]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/conv_i_i94_9_cast_reg_2492_reg[19]/D
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_fpga_0 rise@0.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        0.356ns  (logic 0.141ns (39.582%)  route 0.215ns (60.418%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.265ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.187ns
+    Source Clock Delay      (SCD):    0.887ns
+    Clock Pessimism Removal (CPR):    0.035ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.310     0.310    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.026     0.336 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=11083, routed)       0.551     0.887    design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_104_2_fu_283/ap_clk
+    SLICE_X51Y18         FDRE                                         r  design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_104_2_fu_283/qf_18_fu_238_reg[19]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X51Y18         FDRE (Prop_fdre_C_Q)         0.141     1.028 r  design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_104_2_fu_283/qf_18_fu_238_reg[19]/Q
+                         net (fo=1, routed)           0.215     1.243    design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/conv_i_i94_9_cast_reg_2492_reg[31]_1[19]
+    SLICE_X47Y17         FDRE                                         r  design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/conv_i_i94_9_cast_reg_2492_reg[19]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.337     0.337    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.029     0.366 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=11083, routed)       0.821     1.187    design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/ap_clk
+    SLICE_X47Y17         FDRE                                         r  design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/conv_i_i94_9_cast_reg_2492_reg[19]/C
+                         clock pessimism             -0.035     1.152    
+    SLICE_X47Y17         FDRE (Hold_fdre_C_D)         0.076     1.228    design_1_i/knn_v2_0/inst/compute_stage_U0/grp_compute_stage_Pipeline_VITIS_LOOP_126_5_fu_332/conv_i_i94_9_cast_reg_2492_reg[19]
+  -------------------------------------------------------------------
+                         required time                         -1.228    
+                         arrival time                           1.243    
+  -------------------------------------------------------------------
+                         slack                                  0.015    
+
+
+
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         clk_fpga_0
+Waveform(ns):       { 0.000 5.000 }
+Period(ns):         10.000
+Sources:            { design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0] }
+
+Check Type        Corner  Lib Pin             Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location      Pin
+Min Period        n/a     RAMB36E1/CLKARDCLK  n/a            2.944         10.000      7.056      RAMB36_X1Y6   design_1_i/knn_v2_0/inst/gmem0_m_axi_U/load_unit_0/buff_rdata/U_fifo_mem/mem_reg_0/CLKARDCLK
+Low Pulse Width   Slow    RAMD32/CLK          n/a            1.250         5.000       3.750      SLICE_X26Y46  <hidden>
+High Pulse Width  Slow    RAMD32/CLK          n/a            1.250         5.000       3.750      SLICE_X26Y46  <hidden>
+
+
+
+---------------------------------------------------------------------------------------------------
+Path Group:  **async_default**
+From Clock:  clk_fpga_0
+  To Clock:  clk_fpga_0
+
+Setup :            0  Failing Endpoints,  Worst Slack        6.583ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.584ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             6.583ns  (required time - arrival time)
+  Source:                 <hidden>
+                            (rising edge-triggered cell FDPE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            <hidden>
+                            (recovery check against rising-edge clock clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             **async_default**
+  Path Type:              Recovery (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_fpga_0 rise@10.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        2.774ns  (logic 0.718ns (25.883%)  route 2.056ns (74.117%))
+  Logic Levels:           1  (LUT3=1)
+  Clock Path Skew:        -0.130ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.644ns = ( 12.644 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.003ns
+    Clock Pessimism Removal (CPR):    0.229ns
+  Clock Uncertainty:      0.154ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.300ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=11083, routed)       1.709     3.003    <hidden>
+    SLICE_X56Y61         FDPE                                         r  <hidden>
+  -------------------------------------------------------------------    -------------------
+    SLICE_X56Y61         FDPE (Prop_fdpe_C_Q)         0.419     3.422 f  <hidden>
+                         net (fo=2, routed)           0.659     4.081    <hidden>
+    SLICE_X56Y62         LUT3 (Prop_lut3_I2_O)        0.299     4.380 f  <hidden>
+                         net (fo=33, routed)          1.397     5.777    <hidden>
+    SLICE_X51Y58         FDPE                                         f  <hidden>
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     10.000    10.000 r  
+    PS7_X0Y0             PS7                          0.000    10.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    11.088    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    11.179 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=11083, routed)       1.465    12.644    <hidden>
+    SLICE_X51Y58         FDPE                                         r  <hidden>
+                         clock pessimism              0.229    12.873    
+                         clock uncertainty           -0.154    12.719    
+    SLICE_X51Y58         FDPE (Recov_fdpe_C_PRE)     -0.359    12.360    <hidden>
+  -------------------------------------------------------------------
+                         required time                         12.360    
+                         arrival time                          -5.777    
+  -------------------------------------------------------------------
+                         slack                                  6.583    
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.584ns  (arrival time - required time)
+  Source:                 <hidden>
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            <hidden>
+                            (removal check against rising-edge clock clk_fpga_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             **async_default**
+  Path Type:              Removal (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_fpga_0 rise@0.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        0.533ns  (logic 0.226ns (42.370%)  route 0.307ns (57.630%))
+  Logic Levels:           1  (LUT3=1)
+  Clock Path Skew:        0.016ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.226ns
+    Source Clock Delay      (SCD):    0.928ns
+    Clock Pessimism Removal (CPR):    0.282ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.310     0.310    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.026     0.336 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=11083, routed)       0.592     0.928    <hidden>
+    SLICE_X24Y47         FDRE                                         r  <hidden>
+  -------------------------------------------------------------------    -------------------
+    SLICE_X24Y47         FDRE (Prop_fdre_C_Q)         0.128     1.056 f  <hidden>
+                         net (fo=1, routed)           0.107     1.162    <hidden>
+    SLICE_X24Y47         LUT3 (Prop_lut3_I0_O)        0.098     1.260 f  <hidden>
+                         net (fo=33, routed)          0.201     1.461    <hidden>
+    SLICE_X26Y47         FDCE                                         f  <hidden>
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  design_1_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.337     0.337    design_1_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.029     0.366 r  design_1_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=11083, routed)       0.860     1.226    <hidden>
+    SLICE_X26Y47         FDCE                                         r  <hidden>
+                         clock pessimism             -0.282     0.944    
+    SLICE_X26Y47         FDCE (Remov_fdce_C_CLR)     -0.067     0.877    <hidden>
+  -------------------------------------------------------------------
+                         required time                         -0.876    
+                         arrival time                           1.461    
+  -------------------------------------------------------------------
+                         slack                                  0.584    
+
+
+
+
+

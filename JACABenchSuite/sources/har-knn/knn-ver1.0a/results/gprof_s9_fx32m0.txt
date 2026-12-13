@@ -1,0 +1,12 @@
+Flat profile:
+
+Each sample counts as 0.01 seconds.
+  %   cumulative   self              self     total           
+ time   seconds   seconds    calls  ms/call  ms/call  name    
+ 92.47      9.94     9.94 467055963     0.00     0.00  fx_dist
+  6.42     10.63     0.69    63261     0.01     0.17  fx_classify_3
+  1.02     10.74     0.11                             _init
+  0.09     10.75     0.01  3037692     0.00     0.00  fx_from
+  0.00     10.75     0.00    70644     0.00     0.00  fx_convert
+  0.00     10.75     0.00    63261     0.00     0.00  minmax_normalize_point
+  0.00     10.75     0.00    63261     0.00     0.00  vote_3

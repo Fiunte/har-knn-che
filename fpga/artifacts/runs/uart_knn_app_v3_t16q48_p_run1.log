@@ -1,0 +1,21 @@
+
+=== knn_v3: TW=16 NQ=48 PORTS=1, 11 training words/row, 11 query words/row, Q3.13 rows ===
+host: overlap 0 (8 chunks), fast conversion 0
+conversion saturations: 0
+PREP prep_us=21338
+[1] SW fixed point, one A9 core ...
+    9359034 us, correct 2372, checksum C80B5E6030CFAFC9
+[2] HW-batch x5 ...
+    rep 0: prep 21249 us, kernel 54625 us, bad 0
+    rep 1: prep 21314 us, kernel 54624 us, bad 0
+    rep 2: prep 21298 us, kernel 54624 us, bad 0
+    rep 3: prep 21302 us, kernel 54625 us, bad 0
+    rep 4: prep 21301 us, kernel 54624 us, bad 0
+[3] HW-group (48 queries per start) ...
+[4] HW-single (1 query per start) ...
+  checksum SW        = C80B5E6030CFAFC9
+  checksum HW-batch  = C80B5E6030CFAFC9
+  checksum HW-group  = C80B5E6030CFAFC9
+  checksum HW-single = C80B5E6030CFAFC9
+RESULTV3 TW=16 NQ=48 PORTS=1 sw_us=9359034 batch_total_us=75874 batch_kernel_us=54624 group_us=76491 single_us=2616774 correct=2372 bad_batch=0 bad_group=0 bad_single=0
+RESULT sw_us=9359034 hw_stream_us=76491 hw_batch_total_us=75874 hw_batch_kernel_us=54624 bad_stream=0 bad_batch=0

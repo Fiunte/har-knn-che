@@ -1,0 +1,7 @@
+V0 RESULT passes=30 median_s=0.687335 min_s=0.682004 mean_s=0.701614 sd_s=0.025231 throughput=4601.83 fail=791 checksum=14414718799558193097
+V1 RESULT passes=30 median_s=0.648211 min_s=0.644187 mean_s=0.650109 sd_s=0.006462 throughput=4879.58 fail=791 checksum=14414718799558193097
+V2a RESULT passes=30 median_s=0.518469 min_s=0.515310 mean_s=0.519940 sd_s=0.004937 throughput=6100.65 fail=791 checksum=14414718799558193097
+V2b RESULT passes=30 median_s=0.507616 min_s=0.501161 mean_s=0.509989 sd_s=0.011627 throughput=6231.09 fail=791 checksum=14414718799558193097
+Vref RESULT passes=30 median_s=0.523326 min_s=0.519646 mean_s=0.525566 sd_s=0.006635 throughput=6044.03 fail=791 checksum=14414718799558193097
+V3 RESULT passes=30 median_s=0.192970 min_s=0.191134 mean_s=0.196603 sd_s=0.007725 throughput=16391.18 fail=791 checksum=14414718799558193097
+V3b RESULT passes=30 median_s=0.194360 min_s=0.188573 mean_s=0.196005 sd_s=0.006708 throughput=16273.97 fail=791 checksum=14414718799558193097

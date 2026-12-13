@@ -1,0 +1,9 @@
+OpenMP: max threads = 1, mode = intra-query simd0 T=1 differing from V0: 0
+OpenMP: max threads = 4, mode = intra-query simd0 T=4 differing from V0: 0
+OpenMP: max threads = 8, mode = intra-query simd0 T=8 differing from V0: 0
+OpenMP: max threads = 1, mode = intra-query simd1 T=1 differing from V0: 0
+OpenMP: max threads = 4, mode = intra-query simd1 T=4 differing from V0: 0
+OpenMP: max threads = 8, mode = intra-query simd1 T=8 differing from V0: 0
+OpenMP: max threads = 1, mode = intra-query simd1_q0 T=1 differing from V0: 0
+OpenMP: max threads = 4, mode = intra-query simd1_q0 T=4 differing from V0: 0
+OpenMP: max threads = 8, mode = intra-query simd1_q0 T=8 differing from V0: 0

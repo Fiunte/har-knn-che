@@ -1,0 +1,14 @@
+Routed design, 10 ns clock (FCLK_CLK0 100 MHz). From timing_summary.rpt and scripts/timing_paths.tcl (2026-11-24).
+
+Overall worst setup path (timing_summary.rpt):
+  slack +1.183 ns -> Fmax = 1 / (10 - 1.183) ns = 113.4 MHz
+  from design_1_i/rst_ps7_0_100M/U0/ACTIVE_LOW_PR_OUT_DFF[0].FDRE_PER_N/C
+  to   design_1_i/knn_v1_0/inst/gmem0_m_axi_U/load_unit_0/buff_rdata/waddr_reg[0]/R
+  data path 8.164 ns (logic 0.580 ns = 7.1%, route 7.584 ns = 92.9%), 1 logic level (LUT1): reset fan-out
+
+Worst path that does not start at the reset (= worst compute_stage path):
+  slack +1.267 ns -> Fmax = 114.5 MHz
+  inside the float adder fadd_32ns_32ns_32_5_full_dsp_1_U66 of compute_stage_Pipeline_VITIS_LOOP_120_5
+  (DSP48E1 exponent-delay register -> DSP INMODE), data path 3.122 ns, 1 logic level
+
+Hold: WHS +0.019 ns, 0 failing endpoints. Pulse width: WPWS 3.750 ns.

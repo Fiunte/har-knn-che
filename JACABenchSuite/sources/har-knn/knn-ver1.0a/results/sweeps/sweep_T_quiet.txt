@@ -1,0 +1,15 @@
+quiet r1 T=4 median_s=0.095016 min_s=0.085024 mean_s=0.095617
+quiet r1 T=5 median_s=0.083152 min_s=0.082087 mean_s=0.083246
+quiet r1 T=6 median_s=0.072647 min_s=0.071106 mean_s=0.077637
+quiet r1 T=7 median_s=0.070359 min_s=0.062489 mean_s=0.075764
+quiet r1 T=8 median_s=0.100633 min_s=0.082095 mean_s=0.106650
+quiet r2 T=4 median_s=0.098268 min_s=0.086661 mean_s=0.096977
+quiet r2 T=5 median_s=0.083257 min_s=0.081853 mean_s=0.083420
+quiet r2 T=6 median_s=0.072114 min_s=0.070936 mean_s=0.072161
+quiet r2 T=7 median_s=0.066514 min_s=0.063900 mean_s=0.070789
+quiet r2 T=8 median_s=0.101904 min_s=0.067639 mean_s=0.123242
+quiet r3 T=4 median_s=0.100376 min_s=0.083867 mean_s=0.098298
+quiet r3 T=5 median_s=0.083162 min_s=0.081621 mean_s=0.083314
+quiet r3 T=6 median_s=0.072316 min_s=0.071122 mean_s=0.076458
+quiet r3 T=7 median_s=0.066291 min_s=0.062831 mean_s=0.072357
+quiet r3 T=8 median_s=0.101250 min_s=0.069442 mean_s=0.110502

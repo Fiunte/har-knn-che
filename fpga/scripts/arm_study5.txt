@@ -1,0 +1,9 @@
+# arm_study5.txt - ARM study 5 (2026-12-12): WISDM K=5 and K=20 on one A9 (goals table of the slides), the base
+# build (float + fx16 Q3.13), the blocked set with EA, and the blocked set sorted by PC1 with the float PCA bound.
+# tag     | OPT | CFLAGS (- = default) | EXTRA_CFLAGS | EXTRA_LDFLAGS | EXTRA_DEFS
+k5base    | -O3 | - |        |                                   | K=5 DT=4 FX_FRAC=13 USE_SQRT=0
+k5blkea   | -O3 | - |        | -Wl,--defsym=_HEAP_SIZE=0x400000  | K=5 DT=2 USE_SQRT=0 FIXED_NF KNN_BLK=16 KNN_VBYTES=16 KNN_EA=4
+k5pca     | -O3 | - |        | -Wl,--defsym=_HEAP_SIZE=0x800000  | K=5 DT=2 USE_SQRT=0 FIXED_NF KNN_BLK=16 KNN_VBYTES=16 KNN_PCA=8 KNN_PCA2=16 KNN_BLK_SORT=1 KNN_PCA_F32=1
+k20base   | -O3 | - |        |                                   | K=20 DT=4 FX_FRAC=13 USE_SQRT=0
+k20blkea  | -O3 | - |        | -Wl,--defsym=_HEAP_SIZE=0x400000  | K=20 DT=2 USE_SQRT=0 FIXED_NF KNN_BLK=16 KNN_VBYTES=16 KNN_EA=4
+k20pca    | -O3 | - |        | -Wl,--defsym=_HEAP_SIZE=0x800000  | K=20 DT=2 USE_SQRT=0 FIXED_NF KNN_BLK=16 KNN_VBYTES=16 KNN_PCA=8 KNN_PCA2=16 KNN_BLK_SORT=1 KNN_PCA_F32=1

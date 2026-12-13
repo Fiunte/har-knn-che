@@ -1,0 +1,12 @@
+f_O2|w_k3_f_O2|1|0|default
+d_O2|w_k3_d_O2|1|0|default
+fx16m0_O2|w_k3_fx16m0_O2|1|0|default
+fx16m1_O2|w_k3_fx16m1_O2|1|0|default
+fx32m0_O2|w_k3_fx32m0_O2|1|0|default
+fx32m1_O2|w_k3_fx32m1_O2|1|0|default
+f_O3n|w_k3_f_O3n|1|0|default
+fx16m0_O3n|w_k3_fx16m0_O3n|1|0|default
+fx16m1_O3n|w_k3_fx16m1_O3n|1|0|default
+f_OMP_T6|w_k3_f_OMP6|6|0|default
+fx16m0_OMP_T6|w_k3_fx16m0_OMP6|6|0|default
+fx16m1_OMP_T6|w_k3_fx16m1_OMP6|6|0|default

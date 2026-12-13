@@ -1,0 +1,15 @@
+src/knn.c:150:19: missed: couldn't vectorize loop
+src/knn.c:125:6: missed: not vectorized: unsupported use in stmt.
+src/knn.c:125:6: note: vectorized 0 loops in function.
+src/knn.c:302:23: missed: couldn't vectorize loop
+src/knn.c:302:23: missed: not vectorized: unsupported control flow in loop.
+src/knn.c:306:27: optimized: loop vectorized using 32 byte vectors
+src/knn.c:306:27: optimized: loop vectorized using 16 byte vectors
+src/knn.c:290:6: note: vectorized 1 loops in function.
+src/knn.c:291:44: missed: statement clobbers memory: saved_stack.2_19 = __builtin_stack_save ();
+src/knn.c:295:12: missed: statement clobbers memory: dist_points.1_22 = __builtin_alloca_with_align (_2, 64);
+src/knn.c:334:5: missed: statement clobbers memory: select_3_nearest (dist_points.1_22, num_points_20(D));
+src/knn.c:290:6: missed: statement clobbers memory: __builtin_stack_restore (saved_stack.2_19);
+src/knn.c:356:5: missed: statement clobbers memory: get_3_NN (new_point_2(D), known_points_3(D), num_points_4(D), &best_points, num_features_5(D));
+src/main.c:256:10: missed: statement clobbers memory: knn_classifyinstance_3 (&w, known_points.1_2, 7383, 43);
+src/main.c:272:17: missed: statement clobbers memory: _8 = knn_classifyinstance_3 (&np, known_points.3_7, 7383, 43);

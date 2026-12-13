@@ -1,0 +1,20 @@
+    12c0:	c5 fd 28 05 18 41 00 	vmovapd 0x4118(%rip),%ymm0        # 53e0 <_IO_stdin_used+0x3e0>
+    12c8:	c5 fd 28 0d 30 41 00 	vmovapd 0x4130(%rip),%ymm1        # 5400 <_IO_stdin_used+0x400>
+    12de:	c5 fd 29 85 90 fb ff 	vmovapd %ymm0,-0x470(%rbp)
+    12ea:	c5 fd 29 85 b0 fb ff 	vmovapd %ymm0,-0x450(%rbp)
+    12f2:	c5 fd 29 85 d0 fb ff 	vmovapd %ymm0,-0x430(%rbp)
+    12fa:	c5 fd 29 85 10 fc ff 	vmovapd %ymm0,-0x3f0(%rbp)
+    1302:	c5 fd 29 85 50 fc ff 	vmovapd %ymm0,-0x3b0(%rbp)
+    130a:	c5 fd 29 85 70 fc ff 	vmovapd %ymm0,-0x390(%rbp)
+    1312:	c5 fd 28 05 26 41 00 	vmovapd 0x4126(%rip),%ymm0        # 5440 <_IO_stdin_used+0x440>
+    131a:	c5 fd 29 8d f0 fb ff 	vmovapd %ymm1,-0x410(%rbp)
+    1322:	c5 fd 28 0d f6 40 00 	vmovapd 0x40f6(%rip),%ymm1        # 5420 <_IO_stdin_used+0x420>
+    132a:	c5 fd 29 85 90 fc ff 	vmovapd %ymm0,-0x370(%rbp)
+    1332:	c5 fd 28 05 26 41 00 	vmovapd 0x4126(%rip),%ymm0        # 5460 <_IO_stdin_used+0x460>
+    133a:	c5 fd 29 8d 30 fc ff 	vmovapd %ymm1,-0x3d0(%rbp)
+    1342:	c5 fd 29 85 b0 fc ff 	vmovapd %ymm0,-0x350(%rbp)
+    1361:	c5 fd 28 05 17 41 00 	vmovapd 0x4117(%rip),%ymm0        # 5480 <_IO_stdin_used+0x480>
+    1369:	c5 fd 29 85 f0 fc ff 	vmovapd %ymm0,-0x310(%rbp)
+    1371:	c5 fd 28 05 27 41 00 	vmovapd 0x4127(%rip),%ymm0        # 54a0 <_IO_stdin_used+0x4a0>
+    1379:	c5 fd 29 85 10 fd ff 	vmovapd %ymm0,-0x2f0(%rbp)
+    1381:	c5 fd 28 05 37 41 00 	vmovapd 0x4137(%rip),%ymm0        # 54c0 <_IO_stdin_used+0x4c0>

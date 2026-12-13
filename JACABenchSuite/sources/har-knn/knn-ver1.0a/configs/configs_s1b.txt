@@ -1,0 +1,8 @@
+Vbest|w_k3_d_Vbest|1|0|default
+OMP_T4|w_k3_d_OMP_simd0|4|0|default
+OMP_T5|w_k3_d_OMP_simd0|5|0|default
+OMP_T6|w_k3_d_OMP_simd0|6|0|default
+OMP_T7|w_k3_d_OMP_simd0|7|0|default
+OMP_nosqrt_T5|w_k3_d_OMP_nosqrt|5|0|default
+OMP_nosqrt_T6|w_k3_d_OMP_nosqrt|6|0|default
+OMP_nosqrt_T7|w_k3_d_OMP_nosqrt|7|0|default

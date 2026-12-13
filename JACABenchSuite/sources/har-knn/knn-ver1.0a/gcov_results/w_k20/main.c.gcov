@@ -1,0 +1,401 @@
+        -:    0:Source:src/main.c
+        -:    1:/**
+        -:    2:*
+        -:    3:*  JACA Benchmark Suite v1.0
+        -:    4:*
+        -:    5:*	Human Activity Recognition (HAR) using a kNN for inference.
+        -:    6:*
+        -:    7:*	FEUP.DEI,
+        -:    8:*	v1.0 January 2025
+        -:    9:*	Author: João MP Cardoso
+        -:   10:*	Email: jmpc@fe.up.pt
+        -:   11:*
+        -:   12:*	Scenario 1, WISDM dataset
+        -:   13:*	Files for scenario must be copied from scenario-wisdm/
+        -:   14:*	READ 2 // default 4
+        -:   15:*	NUM_TRAINING_SAMPLES 7383
+        -:   16:*	NUM_TESTING_SAMPLES 3163
+        -:   17:*	NUM_FEATURES 43 
+        -:   18:*	NUM_CLASSES 6
+        -:   19:*
+        -:   20:*	Scenario 2, PAMAP2 dataset
+        -:   21:*	Files for scenario must be copied from scenario-pamap2/
+        -:   22:*	READ 2 // default 4
+        -:   23:*	NUM_TRAINING_SAMPLES 6186
+        -:   24:*	NUM_TESTING_SAMPLES 1008
+        -:   25:*	NUM_FEATURES 90 
+        -:   26:*	NUM_CLASSES 22 // 21 activities + 1 activity representing transient activities
+        -:   27:*
+        -:   28:*	TIMING 0 or *1* // 0: w/o timing measurements; 1: w/ timing measurements; default: 1
+        -:   29:*	ACCURACY 0 or *1* // 0: w/o calculating and reporting; 1: w/ calculation and reporting; default: 1
+        -:   30:*	K = *3*, 5, 7 or 20 // any value >= 1 but these 4 were the ones considered for the scenarios; default: 3
+        -:   31:* 	DATA_TYPE = float or double // default: double
+        -:   32:*	DIMEM 0 or *1* // 0: w/o dynamic memory allocation; 1: w/ dynamic memory allocation; default: 0
+        -:   33:*	STREAMING 0 or *1* // 0: w/o considering a possible streaming scheme; 1: considering streaming; default: 1
+        -:   34:*
+        -:   35:*	Other code versions:
+        -:   36:*	SPECIALIZED 0 or 1 // 0: w/o specialization based on K value; 1: use specialized functions according to, for now, K=3; default: 1
+        -:   37:*	MATH_TYPE 0 or 1 // // 0: use the math.h functions in the code; 1: use the math.h functions according to the type float or double, e.g., sqrt or sqrtf; default: 1
+        -:   38:*	DIST_METHOD 0 or 1 // 1: Euclidean distance; 2: Manhattan distance; default: 1
+        -:   39:*	USE_SQRT 0 or 1 // 0: w/o sqrt in Enclidean distance; 1: w/ sqrt in Euclidean distance; default: 1
+        -:   40:*
+        -:   41:*	All use minmax normalization of features
+        -:   42:*
+        -:   43:*	Benchmarking additions (Checkpoint 1):
+        -:   44:*	- The timed region only contains the classification loop (no printing, no accuracy
+        -:   45:*	  computation). The classes are stored in results[] and checked afterwards.
+        -:   46:*	- One untimed warm-up query is executed before the timed passes (disable with -DNO_WARMUP,
+        -:   47:*	  which gprof/gcov builds use so that call counts are exactly NUM_NEW_POINTS).
+        -:   48:*	- The whole test set is classified REPEAT times (environment variable, default 1,
+        -:   49:*	  max MAX_REP); the time of every pass is recorded and median/min/mean/sd are reported.
+        -:   50:*	- Environment variable DUMP=<file>: writes the class of every instance to <file>
+        -:   51:*	  (use diff to compare the output of different versions with the baseline).
+        -:   52:*	- A checksum of the classes is printed, to compare versions at a glance.
+        -:   53:*	- The last printed line starts with "RESULT" and is easy to parse from scripts.
+        -:   54:*
+        -:   55:**/
+        -:   56:
+        -:   57:/*
+        -:   58:* Inputs
+        -:   59:*	READ = 1			READ = 2			READ = 3			READ = 4
+        -:   60:*	Static				static				From file			From file
+        -:   61:*	-----------------------------------------------------------------------------
+        -:   62:*	train1_notnorm.dat 	train1_norm.dat 	train2_notnorm.dat 	train2_norm.dat
+        -:   63:*	-----------------------------------------------------------------------------
+        -:   64:*	test1_notnorm.dat	test1_notnorm.dat	test2_notnorm.dat	test2_notnorm.dat
+        -:   65:*/
+        -:   66:
+        -:   67:#ifndef READ
+        -:   68:	#define READ 4 // 1 and 3: static initalization; 2 and 4: read from .dat
+        -:   69:#endif
+        -:   70:
+        -:   71:#if READ == 3
+        -:   72:#ifndef TRAIN_PATH
+        -:   73:#define TRAIN_PATH "train2_notnorm.dat"
+        -:   74:#endif
+        -:   75:#ifndef TEST_PATH
+        -:   76:#define TEST_PATH "test2_notnorm.dat"
+        -:   77:#endif
+        -:   78:#elif READ == 4
+        -:   79:#ifndef TRAIN_PATH
+        -:   80:#define TRAIN_PATH "train2_norm.dat"
+        -:   81:#endif
+        -:   82:#ifndef TEST_PATH
+        -:   83:#define TEST_PATH "test2_notnorm.dat"
+        -:   84:#endif
+        -:   85:#endif
+        -:   86:
+        -:   87:#ifndef TIMING
+        -:   88:	#define TIMING 1 // kept for compatibility: timing is always measured now (build with TIMING=1)
+        -:   89:#endif
+        -:   90:
+        -:   91:#ifndef VERIFY
+        -:   92:	#define VERIFY 0 	// 0: none verification;
+        -:   93:						// 1: to verify if the results are according to the ones expected
+        -:   94:#endif
+        -:   95:
+        -:   96:#ifndef ACCURACY
+        -:   97:	#define ACCURACY 1 	// 0: no; 1: to report the accuracy of the classification
+        -:   98:#endif
+        -:   99:
+        -:  100:#ifndef STREAMING
+        -:  101:	#define STREAMING 1
+        -:  102:	// 0: all the points are first normalized and only then the classification occurs;
+        -:  103:	// 1: each point is normalized in the loop of the classification
+        -:  104:#endif
+        -:  105:
+        -:  106:#ifndef PRINT_CLASSES
+        -:  107:	#define PRINT_CLASSES 0 // 1: print "class id: x" per instance AFTER the timed passes (never inside the timed loop)
+        -:  108:#endif
+        -:  109:
+        -:  110:#include <stdio.h>
+        -:  111:#include <stdlib.h>
+        -:  112:#include <math.h>
+        -:  113:#ifdef _OPENMP
+        -:  114:#include <omp.h>
+        -:  115:#endif
+        -:  116:
+        -:  117:#include "params.h"
+        -:  118:#include "types.h"
+        -:  119:#include "utils.h"
+        -:  120:#include "io.h"
+        -:  121:#include "knn.h"
+        -:  122:#include "features.h"
+        -:  123:#include "timer.h"
+        -:  124:
+        -:  125:#define MAX_REP 4096
+        -:  126:static CLASS_ID_TYPE results[NUM_NEW_POINTS];
+        -:  127:static double pass_t[MAX_REP];
+function cmp_d called 0 returned 0% blocks executed 0%
+    #####:  128:static int cmp_d(const void *a, const void *b){
+    #####:  129:    double x = *(const double*)a, y = *(const double*)b; return (x>y)-(x<y);
+        -:  130:}
+        -:  131:
+        -:  132:
+        -:  133:#if READ == 1 // data embedded in program, arrays statically filled
+        -:  134:
+        -:  135:	Point known_points1[NUM_KNOWN_POINTS] = {
+        -:  136:					#include "train1_notnorm.dat"
+        -:  137:				}; //{{{1,2,3,4,5},1}};
+        -:  138:	Point *known_points = known_points1;
+        -:  139:
+        -:  140:	Point new_points1[NUM_NEW_POINTS] = {
+        -:  141:					#include "test1_notnorm.dat"
+        -:  142:				}; //{{{2.0,1.0, 1.0},0},{{2.0,3.0,2.0},0},...};
+        -:  143:	Point *new_points = new_points1;
+        -:  144:
+        -:  145:#elif READ == 2 // data embedded in program, arrays statically filled
+        -:  146:
+        -:  147:	Point known_points1[NUM_KNOWN_POINTS] = {
+        -:  148:					#include "train1_norm.dat"
+        -:  149:				}; //{{{1,2,3,4,5},1}};
+        -:  150:	Point *known_points = known_points1;
+        -:  151:
+        -:  152:	Point new_points1[NUM_NEW_POINTS] = {
+        -:  153:					#include "test1_notnorm.dat"
+        -:  154:				}; //{{{2.0,1.0, 1.0},0},{{2.0,3.0,2.0},0},...};
+        -:  155:	Point *new_points = new_points1;
+        -:  156:
+        -:  157:#elif READ == 3 || READ == 4 // data read from files
+        -:  158:
+        -:  159:	#if DIMEM == 0
+        -:  160:	Point known_points1[NUM_KNOWN_POINTS];
+        -:  161:	Point *known_points = known_points1;
+        -:  162:
+        -:  163:	Point new_points1[NUM_NEW_POINTS];
+        -:  164:	Point *new_points = new_points1;
+        -:  165:
+        -:  166:    #else
+        -:  167:	Point *known_points;
+        -:  168:	Point *new_points;
+        -:  169:
+        -:  170:	#endif
+        -:  171:#endif
+        -:  172:
+        -:  173:
+        -:  174:#if VERIFY == 1  // verify if classifications are still as the golden ones
+        -:  175:	CLASS_ID_TYPE key[NUM_NEW_POINTS] = {
+        -:  176:		#if K == 20
+        -:  177:			#include "key-READ4-k20.dat"
+        -:  178:		#elif K == 3
+        -:  179:			#include "key-READ4-k3.dat"
+        -:  180:		#elif K == 5
+        -:  181:			#include "key-READ4-k5.dat"
+        -:  182:		#elif K == 7
+        -:  183:			#include "key-READ4-k7.dat"
+        -:  184:		#endif
+        -:  185:	};
+        -:  186:#endif
+        -:  187:
+function main called 1 returned 100% blocks executed 81%
+        1:  188:int main() {
+        -:  189:
+        1:  190:	const K_TYPE k = K;
+        1:  191:	const int num_features = NUM_FEATURES;
+        1:  192:    const int num_classes = NUM_CLASSES;
+        1:  193:    const int num_known_points = NUM_KNOWN_POINTS;
+        1:  194:	const int num_new_points = NUM_NEW_POINTS;
+        -:  195:	
+        -:  196:	#if DIMEM == 1 && (READ == 3 || READ == 4)
+        -:  197:	known_points = (Point *) malloc(NUM_KNOWN_POINTS*sizeof(Point));
+        -:  198:	new_points = (Point *) malloc(NUM_NEW_POINTS*sizeof(Point));
+        -:  199:	#endif
+        -:  200:	
+        -:  201:	#if READ == 1 || READ == 2 // data embedded in program
+        1:  202:		printf("All statically initialized from data in files\n");
+call    0 returned 1
+        -:  203:	#elif READ == 3  // data read from .dat files
+        -:  204:		printf("Initializing non-normalized training vectors of features from .dat ...\n");
+        -:  205:		read_data_points(TRAIN_PATH, num_features, num_known_points, known_points);
+        -:  206:		printf("Initializing testing vectors of features from .dat ...\n");
+        -:  207:		read_data_points(TEST_PATH, num_features, num_new_points, new_points);
+        -:  208:		printf("Initialization done.\n\n");
+        -:  209:	#elif READ == 4  // data read from .dat files
+        -:  210:		printf("Initializing normalized training vectors of features from .dat ...\n");
+        -:  211:		read_data_points(TRAIN_PATH, num_features, num_known_points, known_points);
+        -:  212:		printf("Initializing testing vectors of features from .dat ...\n");
+        -:  213:		read_data_points(TEST_PATH, num_features, num_new_points, new_points);
+        -:  214:		printf("Initialization done.\n\n");
+        -:  215:	#endif
+        -:  216:	
+        -:  217:	#if READ == 2 || READ == 4 // load min and max feature values for normalization
+        1:  218:		DATA_TYPE min[NUM_FEATURES] = {
+        -:  219:				#include "min.dat"
+        -:  220:			};
+        1:  221:		DATA_TYPE max[NUM_FEATURES] = {
+        -:  222:				#include "max.dat"
+        -:  223:			};
+        -:  224:	#elif READ == 1 || READ == 3 // calculate min and max feature values for normalization
+        -:  225:		DATA_TYPE min[NUM_FEATURES];
+        -:  226:		DATA_TYPE max[NUM_FEATURES];
+        -:  227:		
+        -:  228:		// determine min and max from known points
+        -:  229:		minmax(min, max, num_known_points, known_points, num_features);
+        -:  230:
+        -:  231:		// normalize known points
+        -:  232:		minmax_normalize(min, max, num_known_points, known_points, num_features);
+        -:  233:		
+        -:  234:	#endif
+        -:  235:	
+        -:  236:	#if STREAMING == 0 // no streaming: normalize all features of test vectors before 
+        -:  237:		minmax_normalize(min, max, num_new_points, new_points, num_features);
+        -:  238:	#endif
+        -:  239:	
+        1:  240:    printf("Executing kNN...\n");
+call    0 returned 1
+        -:  241:	#ifdef _OPENMP
+        -:  242:	printf("OpenMP: max threads = %d, mode = intra-query\n", omp_get_max_threads());
+        -:  243:	#endif
+        -:  244:
+        1:  245:	int repeat = 1;
+       1*:  246:	{ const char *e = getenv("REPEAT"); if (e && atoi(e) > 0) repeat = atoi(e); }
+call    0 returned 1
+branch  1 taken 0 (fallthrough)
+branch  2 taken 1
+branch  3 never executed (fallthrough)
+branch  4 never executed
+       1*:  247:	if (repeat > MAX_REP) repeat = MAX_REP;
+branch  0 taken 0 (fallthrough)
+branch  1 taken 1
+        -:  248:
+        -:  249:	#ifndef NO_WARMUP
+        -:  250:	{   // warm-up: one query, not timed
+        -:  251:		Point w = new_points[0];
+        -:  252:		#if STREAMING == 1
+        -:  253:		minmax_normalize_point(min, max, &w, num_features);
+        -:  254:		#endif
+        -:  255:		#if SPECIALIZED == 1 && K == 3
+        -:  256:		(void) knn_classifyinstance_3(&w, known_points, num_known_points, num_features);
+        -:  257:		#else
+        -:  258:		(void) knn_classifyinstance(&w, k, num_classes, known_points, num_known_points, num_features);
+        -:  259:		#endif
+        -:  260:	}
+        -:  261:	#endif
+        -:  262:
+        2:  263:	for (int rep = 0; rep < repeat; rep++) {
+branch  0 taken 1
+branch  1 taken 1 (fallthrough)
+        1:  264:		Timer *timer = timer_init();                        // one timer per pass (created outside the timed region)
+call    0 returned 1
+        1:  265:		timer_start(timer);
+call    0 returned 1
+     3164:  266:		for (int i = 0; i < num_new_points; i++) {
+branch  0 taken 3163
+branch  1 taken 1 (fallthrough)
+     3163:  267:			Point np = new_points[i];                       // copy: test set is never mutated
+        -:  268:			#if STREAMING == 1
+     3163:  269:			minmax_normalize_point(min, max, &np, num_features);
+call    0 returned 3163
+        -:  270:			#endif
+        -:  271:			#if SPECIALIZED == 1 && K == 3
+        -:  272:			results[i] = knn_classifyinstance_3(&np, known_points, num_known_points, num_features);
+        -:  273:			#else
+     3163:  274:			results[i] = knn_classifyinstance(&np, k, num_classes, known_points, num_known_points, num_features);
+call    0 returned 3163
+        -:  275:			#endif
+        -:  276:		}
+        1:  277:		timer_stop(timer);
+call    0 returned 1
+        1:  278:		pass_t[rep] = timer_get_s(timer);
+call    0 returned 1
+        1:  279:		timer = timer_destroy(timer);
+call    0 returned 1
+        -:  280:	}
+        -:  281:
+        -:  282:	// ---- outside the timer: accuracy, checksum, optional dump, stats ----
+        1:  283:	int fail = 0;
+        1:  284:	unsigned long long h = 1469598103934665603ULL;
+     3164:  285:	for (int i = 0; i < num_new_points; i++) {
+branch  0 taken 3163
+branch  1 taken 1 (fallthrough)
+     3163:  286:		if (new_points[i].classification_id != results[i]) fail++;
+branch  0 taken 770 (fallthrough)
+branch  1 taken 2393
+     3163:  287:		h = (h ^ (unsigned char)results[i]) * 1099511628211ULL;
+        -:  288:	}
+        -:  289:	{
+        1:  290:		const char *d = getenv("DUMP");
+call    0 returned 1
+        1:  291:		if (d) {
+branch  0 taken 0 (fallthrough)
+branch  1 taken 1
+    #####:  292:			FILE *f = fopen(d, "w");
+call    0 never executed
+    #####:  293:			if (f) {
+branch  0 never executed (fallthrough)
+branch  1 never executed
+    #####:  294:				for (int i = 0; i < num_new_points; i++) fprintf(f, "%d\n", (int)results[i]);
+call    0 never executed
+branch  1 never executed
+branch  2 never executed (fallthrough)
+    #####:  295:				fclose(f);
+call    0 never executed
+        -:  296:			}
+        -:  297:		}
+        -:  298:	}
+        1:  299:	double sum = 0, sq = 0;
+        2:  300:	for (int r = 0; r < repeat; r++) { sum += pass_t[r]; sq += pass_t[r]*pass_t[r]; }
+branch  0 taken 1
+branch  1 taken 1 (fallthrough)
+        1:  301:	double mean = sum/repeat, sd = sqrt(fmax(0.0, sq/repeat - mean*mean));
+        1:  302:	qsort(pass_t, repeat, sizeof(double), cmp_d);
+call    0 returned 1
+       1*:  303:	double med = (repeat % 2) ? pass_t[repeat/2] : 0.5*(pass_t[repeat/2-1] + pass_t[repeat/2]);
+branch  0 taken 1 (fallthrough)
+branch  1 taken 0
+        -:  304:
+        -:  305:	#if PRINT_CLASSES
+        -:  306:	for (int i = 0; i < num_new_points; i++) put(&results[i], 0, "class id:");
+        -:  307:	#endif
+        -:  308:
+        1:  309:    printf("kNN done.\n\n");
+call    0 returned 1
+        -:  310:
+        1:  311:    printf("HAR: number of features = %d\n", num_features);
+call    0 returned 1
+        1:  312:    printf("HAR: number of classes = %d\n", num_classes);
+call    0 returned 1
+        -:  313:	
+        1:  314:	printf("kNN: k = %d\n", k);
+call    0 returned 1
+        1:  315:    printf("kNN: number of training instances = %d\n", num_known_points);
+call    0 returned 1
+        1:  316:    printf("kNN: number of testing instances = %d\n", num_new_points);
+call    0 returned 1
+        -:  317:
+        -:  318:	#if DT == 2
+        -:  319:      printf("kNN: data type used = float\n");
+        -:  320:    #elif DT == 1
+        1:  321:      printf("kNN: data type used = double\n");
+call    0 returned 1
+        -:  322:	#endif
+        -:  323:	
+        1:  324:    printf("kNN: number of classified instances = %d\n", num_new_points);
+call    0 returned 1
+        -:  325:
+        -:  326:	#if ACCURACY == 1
+        1:  327:		printf("kNN: number of classifications wrong = %d\n", fail);
+call    0 returned 1
+        1:  328:		printf("kNN: number of classifications right = %d\n", num_new_points-fail);
+call    0 returned 1
+        1:  329:		printf("kNN: accuracy = %.2f %s\n\n", 100*((float)(num_new_points-fail)/(float) num_new_points),"%");
+call    0 returned 1
+        -:  330:	#endif
+        -:  331:
+        -:  332:	#if VERIFY == 1
+        -:  333:		verify_results(num_new_points, new_points, key);
+        -:  334:	#endif
+        -:  335:
+        1:  336:	printf("kNN: class checksum = %llu\n", h);
+call    0 returned 1
+        1:  337:	printf("RESULT passes=%d median_s=%.6f min_s=%.6f mean_s=%.6f sd_s=%.6f throughput=%.2f fail=%d checksum=%llu\n",
+call    0 returned 1
+        -:  338:	       repeat, med, pass_t[0], mean, sd, num_new_points/med, fail, h);
+        -:  339:
+        -:  340:	#if DIMEM != 0
+        -:  341:		free(new_points);
+        -:  342:		free(known_points);
+        -:  343:	#endif
+        -:  344:
+        1:  345:    return 0;
+        -:  346:}

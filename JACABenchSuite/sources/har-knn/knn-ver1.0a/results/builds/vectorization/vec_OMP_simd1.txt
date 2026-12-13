@@ -1,0 +1,43 @@
+src/knn.c:244:20: missed: couldn't vectorize loop
+src/knn.c:244:20: missed: not vectorized: unsupported control flow in loop.
+src/knn.c:259:10: missed: couldn't vectorize loop
+src/knn.c:259:10: missed: not vectorized: loop nest containing two or more consecutive inner loops cannot be vectorized
+src/knn.c:75:10: optimized: loop vectorized using 32 byte vectors
+src/knn.c:78:33: optimized: loop vectorized using 32 byte vectors
+src/knn.c:259:10: note: vectorized 2 loops in function.
+src/knn.c:75:10: missed: statement clobbers memory: __builtin_memset (&D.5300, 0, 32);
+src/knn.c:85:15: missed: statement clobbers memory: sqrt (distance_78);
+src/knn.c:259:10: missed: statement clobbers memory: __builtin_GOMP_atomic_start ();
+src/knn.c:259:10: missed: statement clobbers memory: __builtin_GOMP_atomic_end ();
+src/knn.c:234:12: note: Basic block will be vectorized using SLP
+src/knn.c:224:63: optimized: basic block part vectorized using 8 byte vectors
+src/knn.c:224:40: optimized: basic block part vectorized using 16 byte vectors
+src/knn.c:234:32: optimized: basic block part vectorized using 8 byte vectors
+src/knn.c:234:12: optimized: basic block part vectorized using 16 byte vectors
+src/knn.c:234:32: optimized: basic block part vectorized using 8 byte vectors
+src/knn.c:234:12: optimized: basic block part vectorized using 16 byte vectors
+src/knn.c:234:32: optimized: basic block part vectorized using 8 byte vectors
+src/knn.c:234:12: optimized: basic block part vectorized using 16 byte vectors
+src/knn.c:150:19: missed: couldn't vectorize loop
+src/knn.c:125:6: missed: not vectorized: unsupported use in stmt.
+src/knn.c:125:6: note: vectorized 0 loops in function.
+src/knn.c:269:20: optimized: loop vectorized using 16 byte vectors
+src/knn.c:269:20: missed: couldn't vectorize loop
+src/knn.c:269:20: missed: may need non-SLP handling
+src/knn.c:251:6: note: vectorized 1 loops in function.
+src/knn.c:259:48: missed: statement clobbers memory: _1 = omp_in_parallel ();
+src/knn.c:251:6: missed: statement clobbers memory: __builtin_GOMP_parallel (get_3_NN._omp_fn.0, &.omp_data_o.2, _26, 0);
+src/knn.c:279:17: missed: not vectorized: more than one data ref in stmt: *best_points_29(D) = nb[0];
+src/knn.c:280:17: missed: not vectorized: more than one data ref in stmt: MEM[(struct BestPoint *)best_points_29(D) + 16B] = nb[1];
+src/knn.c:280:17: missed: not vectorized: more than one data ref in stmt: MEM[(struct BestPoint *)best_points_29(D) + 16B] = *best_points_29(D);
+src/knn.c:281:17: missed: not vectorized: more than one data ref in stmt: MEM[(struct BestPoint *)best_points_29(D) + 32B] = nb[2];
+src/knn.c:281:17: missed: not vectorized: more than one data ref in stmt: MEM[(struct BestPoint *)best_points_29(D) + 32B] = MEM[(struct BestPoint *)best_points_29(D) + 16B];
+src/knn.c:281:17: missed: not vectorized: more than one data ref in stmt: MEM[(struct BestPoint *)best_points_29(D) + 32B] = *best_points_29(D);
+src/knn.c:259:10: note: Basic block will be vectorized using SLP
+src/knn.c:224:63: optimized: basic block part vectorized using 8 byte vectors
+src/knn.c:224:40: optimized: basic block part vectorized using 16 byte vectors
+src/knn.c:259:10: optimized: basic block part vectorized using 8 byte vectors
+src/knn.c:259:10: optimized: basic block part vectorized using 16 byte vectors
+src/knn.c:356:5: missed: statement clobbers memory: get_3_NN (new_point_2(D), known_points_3(D), num_points_4(D), &best_points, num_features_5(D));
+src/main.c:256:10: missed: statement clobbers memory: knn_classifyinstance_3 (&w, known_points.1_3, 7383, 43);
+src/main.c:272:17: missed: statement clobbers memory: _9 = knn_classifyinstance_3 (&np, known_points.3_8, 7383, 43);

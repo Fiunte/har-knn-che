@@ -1,0 +1,7 @@
+xsdb exit: 0
+FPGA programmed: /home/che03/CHE/fpga/workspace/zed_platform_v2_111/export/zed_platform_v2_111/hw/sdt/zed_knn_platform.bit
+PS7 initialised (clocks, DDR, MIO, level shifters)
+ELF downloaded: /home/che03/CHE/fpga/workspace/knn_app_v2c5ea/build/knn_app_v2c5ea.elf
+RUNNING
+UART log: /home/che03/CHE/fpga/runs/uart_knn_app_v2c5ea_run2.log (77 lines)
+host wall clock from RUNNING to RESULT: 48.105389576 s (1 s polling)

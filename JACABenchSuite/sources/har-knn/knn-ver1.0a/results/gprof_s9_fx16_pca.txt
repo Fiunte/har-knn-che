@@ -1,0 +1,12 @@
+Flat profile:
+
+Each sample counts as 0.01 seconds.
+  %   cumulative   self              self     total           
+ time   seconds   seconds    calls  ms/call  ms/call  name    
+ 41.62      1.44     1.44 58389903     0.00     0.00  pca_block_mask
+ 41.04      2.86     1.42 106218911     0.00     0.00  pca_prune_l2
+  9.25      3.18     0.32    63261     0.01     0.05  fx_classify_3
+  6.36      3.40     0.22 11740881     0.00     0.00  fx_dist_isra_0
+  0.58      3.42     0.02                             _init
+  0.29      3.43     0.01    70644     0.00     0.00  fx_convert
+  0.29      3.44     0.01    63261     0.00     0.00  minmax_normalize_point
