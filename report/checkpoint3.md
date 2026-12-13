@@ -466,13 +466,13 @@ The kernel is memory bound, so this only shows that one HP port delivers the sam
 
 Model: one query costs n · words_per_row / (NQ · PORTS) cycles. Every variant passed C-sim (synthetic set with ties, real WISDM data) and met timing at 100 MHz. Board, 2 runs each, all with the CP1 checksum in every mode:
 
-| Variant | TW | NQ | Ports | Cycles per query (model) | LUT | FF | BRAM36 | DSP48 | WNS (ns) | Batch: kernel / total (ms) | Groups of NQ (ms) | One query per start (s) | Power (W, est.) |
+| Variant | TW | NQ | Ports | Cycles per query (model) | LUT | FF | BRAM36 | DSP48 | WNS (ns) | Batch: kernel / total (s) | Groups of NQ (s) | One query per start (s) | Power (W, est.) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `knn_v2` (reference) | 16 | 1 | 1 | 81,213 | 4344 | 5926 | 5 | 43 | +1.590 | 2570 / 2590 | — | 2.593 | 1.717 |
-| t16q48 | 16 | 48 | 1 | 1,692 | 23586 | 23804 | 5.5 | 209 | +0.092 | **54.6** / 75.9 | 76.5 | 2.617 | 1.903 |
-| t10q32 | 10 | 32 | 1 | 1,846 | 19710 | 19128 | 5.5 | 196 | +0.192 | 59.6 / 83.8 | 84.6 | 1.917 | 1.833 |
-| t10q1p2 | 10 | 1 | 2 | 29,532 | 4677 | 5663 | 8.5 | 20 | +0.209 | 935 / 959 | 965 | **0.965** | 1.747 |
-| t16q1p2 | 16 | 1 | 2 | 40,607 | 4681 | 5652 | 8.5 | 16 | +0.213 | 1285 / 1307 | 1313 | 1.313 | 1.743 |
+| `knn_v2` (reference) | 16 | 1 | 1 | 81,213 | 4344 | 5926 | 5 | 43 | +1.590 | 2.570 / 2.590 | — | 2.593 | 1.717 |
+| t16q48 | 16 | 48 | 1 | 1,692 | 23586 | 23804 | 5.5 | 209 | +0.092 | **0.0546** / 0.0759 | 0.0765 | 2.617 | 1.903 |
+| t10q32 | 10 | 32 | 1 | 1,846 | 19710 | 19128 | 5.5 | 196 | +0.192 | 0.0596 / 0.0838 | 0.0846 | 1.917 | 1.833 |
+| t10q1p2 | 10 | 1 | 2 | 29,532 | 4677 | 5663 | 8.5 | 20 | +0.209 | 0.935 / 0.959 | 0.965 | **0.965** | 1.747 |
+| t16q1p2 | 16 | 1 | 2 | 40,607 | 4681 | 5652 | 8.5 | 16 | +0.213 | 1.285 / 1.307 | 1.313 | 1.313 | 1.743 |
 
 Resources are those of the kernel instance after place and route; BRAM36 counts a BRAM18 as one half (`fpga/artifacts/vivado_v3_*/`, `hls_v3_*/`).
 
@@ -485,15 +485,15 @@ Resources are those of the kernel instance after place and route; BRAM36 counts 
 - **`KNN_FAST_CVT=1` (`knn_fx.c`).** newlib's `rint()` is a software routine on the A9, because ARMv7 has no `vrint`. The conversion now uses the VFP instruction `vcvtr.s32.f64`. It rounds to nearest even in the default FPSCR mode (`fx_init` checks the mode), so it gives the same integers, and the 16-bit clamps are unchanged. Preparing the test set drops from 21.3 ms to 11.7 ms.
 - **`KNN_V3_OVERLAP=1` (`main_v3.c`).** The test set goes to the kernel in 8 chunks, each a multiple of NQ queries, so the kernel sees the same groups. The ARM packs chunk c+1 while the kernel runs chunk c, and only the first chunk's preparation is exposed. Groups of NQ queries are double-buffered the same way.
 
-| Variant | Host code | Preparation alone (ms) | Batch total (ms) | Groups of NQ (ms) | One query per start (s) |
+| Variant | Host code | Preparation alone (s) | Batch total (s) | Groups of NQ (s) | One query per start (s) |
 |---|---|---|---|---|---|
-| t16q48 | original | 21.3 | 75.9 | 76.5 | 2.617 |
-| t16q48 | fast conversion | 11.7 | 66.2 | 66.8 | 2.607 |
-| t16q48 | fast conversion + overlap | 11.7 | **56.3** | **55.2** | 2.607 |
-| t10q32 | fast conversion + overlap | 14.6 | 61.6 (was 83.8) | 60.3 (was 84.6) | 1.907 |
-| t10q1p2 | fast conversion + overlap | 14.6 | 936.9 | 956.0 | **0.956** (was 0.965) |
-| t16q1p2 | fast conversion + overlap | 11.7 | 1286.9 | 1303.5 | 1.304 (was 1.313) |
-| t16q64l16, 90.9 MHz (below) | fast conversion + overlap | 11.7 | **47.5** | **46.4** | 2.873 |
+| t16q48 | original | 0.0213 | 0.0759 | 0.0765 | 2.617 |
+| t16q48 | fast conversion | 0.0117 | 0.0662 | 0.0668 | 2.607 |
+| t16q48 | fast conversion + overlap | 0.0117 | **0.0563** | **0.0552** | 2.607 |
+| t10q32 | fast conversion + overlap | 0.0146 | 0.0616 (was 0.0838) | 0.0603 (was 0.0846) | 1.907 |
+| t10q1p2 | fast conversion + overlap | 0.0146 | 0.937 | 0.956 | **0.956** (was 0.965) |
+| t16q1p2 | fast conversion + overlap | 0.0117 | 1.287 | 1.304 | 1.304 (was 1.313) |
+| t16q64l16, 90.9 MHz (below) | fast conversion + overlap | 0.0117 | **0.0475** | **0.0464** | 2.873 |
 
 With both changes, the t16q48 batch takes 56.3 ms against 54.6 ms of kernel time: **1.35× faster than before**, and 46× `knn_v2`. t10q32 prepares 16 query words per row instead of 11, so its preparation is longer (14.6 ms).
 

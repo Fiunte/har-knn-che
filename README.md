@@ -21,7 +21,7 @@ This project accelerates the exact k-nearest-neighbour classifier of the JACA Be
 | ZedBoard, one A9 core, original float code | streaming | 11.61 s | 272 | 0.16 (est.) |
 | ZedBoard, ARM + `knn_v1` (float, Checkpoint 2) | streaming | 5.15 s | 614 | 0.35 (est.) |
 | ZedBoard, ARM + `knn_v3`, one query per start | streaming | 0.956 s | 3,309 | 1.89 (est.) |
-| ZedBoard, ARM + `knn_v3`, 64 queries per pass, 90.9 MHz | batch | 47.5 ms | 66,598 | 34.5 (est.) |
+| ZedBoard, ARM + `knn_v3`, 64 queries per pass, 90.9 MHz | batch | 0.0475 s | 66,598 | 34.5 (est.) |
 
 PC energy is CPU package energy measured with HWiNFO. ZedBoard energy is Vivado's chip-power estimate (est.). The full goals table (both data sets, K = 3/5/20) is in the report's overview.
 
