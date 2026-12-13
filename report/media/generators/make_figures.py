@@ -12,7 +12,8 @@ make_figures.py - the data figures added to the final report (overview, Parts I-
     fig_cp3_fx_vs_float.svg      Part III Figure 4   timing sweep: fixed point against float, 6 cases
     fig_cp3_s9.svg               Part III Figure 5   session s9: time and energy efficiency of 32 builds
     fig_cp3_fpga_resources.svg   Part III Figure 6   kernel resources of every FPGA design built
-    fig_cp3_arm_study.svg        Part III Figure 7   speedups on the ZedBoard (ARM, both cores, FPGA)
+    fig_cp3_fpga_roofline.svg    Part III Figure 7   FPGA roofline: measured kernel times, derived intensities
+    fig_cp3_arm_study.svg        Part III Figure 8   speedups on the ZedBoard (ARM, both cores, FPGA)
 
 Where the numbers come from: the tables of the report itself (parsed from the .md files, so a figure always agrees
 with its table), the flag sweep's summary.csv (Figure 5b) and the Vivado utilisation reports (Figure 6).
@@ -693,7 +694,65 @@ def fig_arm_study():
     save(fig, "fig_cp3_arm_study.svg")
 
 
+# ================================================================ Part III: FPGA roofline (derived from measured times)
+def fig_fpga_roofline():
+    OPS = 3 * 43          # per training point and query: subtract, multiply, accumulate for each of the 43 features
+    N = 3163 * 7383       # queries x training points per pass
+    cp2 = tab("checkpoint2.md", "| Configuration | ARM baseline in the same executable")
+    v3 = tab("checkpoint3.md", "| Variant | TW | NQ | Ports |")
+    arm = tab("checkpoint3.md", "| Version | Time per pass (s) | inferences/s | Speedup vs ARM float")
+    P = []  # (label, intensity ops/B, GOPS, color, ports, clock MHz)
+    P.append(("knn_v0 (literal port)", OPS / 176, N * OPS / num(row(cp2, "HW knn_v0, HW-batch total")[2]) / 1e9, BLUE, 1, 100))
+    P.append(("knn_v1 (float)", OPS / 176, N * OPS / num(row(cp2, "of which kernel")[2]) / 1e9, BLUE, 1, 100))
+    for r in v3:
+        tw, nq, ports = int(num(r[1])), int(num(r[2])), int(num(r[3]))
+        rowbytes = (11 if tw == 16 else 8) * 8
+        lab = clean(r[0]).replace(" (reference)", "")
+        P.append((lab if lab.startswith("knn") else "knn_v3 " + lab, nq * OPS / rowbytes, N * OPS / num(r[10]) / 1e9,
+                  ORANGE if lab.startswith("knn_v2") else AQUA, ports, 100))
+    t91 = num(row(arm, "ARM + knn_v3 t16q64l16")[1], 2)
+    P.append(("knn_v3 t16q64l16, 90.9 MHz", 64 * OPS / 88, N * OPS / t91 / 1e9, AQUA, 1, 90.9))
+    fig, ax = plt.subplots(figsize=(W, 4.6))
+    ax.set_xscale("log"); ax.set_yscale("log")
+    ax.set_xlim(0.3, 1000); ax.set_ylim(0.04, 200)
+    ax.spines["left"].set_visible(True)
+    ax.tick_params(axis="y", colors=INK2)
+    ticks(ax, [0.3, 1, 3, 10, 30, 100, 300, 1000])
+    ticks(ax, [0.1, 0.3, 1, 3, 10, 30, 100], axis="y")
+    ax.grid(True, color=GRID, linewidth=0.7, zorder=0)
+    peak = 220 * 3 * 0.1  # GOPS: one squared difference (pre-add, multiply, accumulate) per DSP48 per cycle at 100 MHz
+    xs = np.logspace(np.log10(0.3), np.log10(1000), 200)
+    fig.canvas.draw()
+    for bw, name, xl in ((0.8, "1 HP port: 0.8 GB/s", 6), (1.6, "2 HP ports: 1.6 GB/s", 4.2),
+                         (4.27, "DDR3 peak: 4.27 GB/s", 0.62)):
+        ys = np.minimum(bw * xs, peak)
+        ax.plot(xs, ys, color=INK2, linewidth=1.0, dashes=(5, 3.5), zorder=1)
+        p0, p1 = ax.transData.transform([(xl, bw * xl), (xl * 2, bw * xl * 2)])
+        ang = np.degrees(np.arctan2(p1[1] - p0[1], p1[0] - p0[0]))
+        ax.text(xl, bw * xl * 1.22, name, fontsize=6.9, color=INK2, rotation=ang, rotation_mode="anchor",
+                ha="left", va="bottom", transform_rotates_text=False)
+    ax.text(950, peak * 1.1, f"DSP48 peak: {peak:.0f} GOPS\n(220 DSP48 × 3 operations × 100 MHz)", fontsize=6.9,
+            color=INK2, va="bottom", ha="right", linespacing=1.15)
+    off = {"knn_v0 (literal port)": (8, 0, "left"), "knn_v1 (float)": (8, -2, "left"), "knn_v2": (8, -3, "left"),
+           "knn_v3 t16q1p2": (-8, 4, "right"), "knn_v3 t10q1p2": (8, 0, "left"), "knn_v3 t10q32": (-8, -10, "right"),
+           "knn_v3 t16q48": (-10, 12, "right"), "knn_v3 t16q64l16, 90.9 MHz": (6, -20, "left")}
+    for lab, I, g, color, ports, mhz in P:
+        dot(ax, I, g, color, "s" if ports == 2 else "o")
+        dx, dy, ha = off.get(lab, (8, 0, "left"))
+        roof = min(I * 0.8 * ports * mhz / 100, peak)
+        ax.annotate(f"{lab}\n{g:.3g} GOPS ({g / roof * 100:.0f}% of roof)", (I, g), xytext=(dx, dy),
+                    textcoords="offset points", ha=ha, va="center", fontsize=6.9, color=INK, zorder=6,
+                    linespacing=1.15, bbox=dict(boxstyle="round,pad=0.1", fc=SURFACE, ec="none"))
+    ax.set_xlabel("Operational intensity (operations per byte read from DDR, log scale)")
+    ax.set_ylabel("Performance (GOPS, log scale)")
+    legend_items([("float kernels", BLUE, "o", False), ("knn_v2 (fixed point, one query)", ORANGE, "o", False),
+                  ("knn_v3 (several queries per pass)", AQUA, "o", False), ("one HP port", INK2, "o", True),
+                  ("two HP ports", INK2, "s", True)], ax, loc="lower right", frameon=True, facecolor=SURFACE,
+                 edgecolor="none", framealpha=1, handletextpad=0.3)
+    save(fig, "fig_cp3_fpga_roofline.svg")
+
+
 if __name__ == "__main__":
     for f in (fig_landscape, fig_ladder, fig_flag_sweep, fig_hls_ladder, fig_memtest, fig_x86_formats, fig_s8,
-              fig_fx_vs_float, fig_s9, fig_fpga_resources, fig_arm_study):
+              fig_fx_vs_float, fig_s9, fig_fpga_resources, fig_fpga_roofline, fig_arm_study):
         f()
