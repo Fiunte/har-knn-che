@@ -271,6 +271,8 @@ How each stays exact:
 | fx16-m0 | CP1 best, OpenMP 6 threads | 0.0609 | 8.64× | 68.5 | 4.19 | 0.76 | 74.99 % |
 | fx16-m1 | CP1 best, OpenMP 6 threads | 0.0685 | 7.69× | 69.5 | 4.77 | 0.66 | 75.02 % |
 
+![Figure 2: Session s7 (Table 7a): time per pass and energy efficiency of each number format on the PC (WISDM, K = 3; both axes log scale). At -O3 -march=native the 16-bit format is 2.0 times faster than float and twice as efficient; with the Checkpoint 1 OpenMP code float is faster again (0.0357 s against 0.0609 s).](media/fig_cp3_x86_formats.svg){width=100%}
+
 "CP1 best" = `-O3 -march=native -fno-math-errno -fassociative-math -fno-signed-zeros -fno-trapping-math -fopenmp`, `FIXED_NF`.
 
 Fixed point wins on x86 only when float cannot be vectorised:
@@ -313,6 +315,8 @@ Fixed point wins on x86 only when float cannot be vectorised:
 | + EA 32 in variance order (+ `OMP_PROC_BIND`) | 0.0500 (0.0498) | 8.63× (8.67×) | 68.8 | 3.44 | 0.92 |
 | + query blocking 32 | 0.0268 | 16.10× | 83.9 | 2.25 | 1.41 |
 
+![Figure 3: Session s8 (Table 7b): the Section 7.1 transformations and other x86 ideas, float and 16-bit fixed point, serial and OpenMP (WISDM, K = 3; both axes log scale). Squares are batch versions. Query blocking gives the largest gain in three of the four groups (for serial fx16, PCA pruning is slightly faster); JCC alignment, PGO, clang and the OpenMP binding settings change nothing or slow the code down.](media/fig_cp3_s8.svg){width=100%}
+
 - **Query blocking is the x86 winner.** On 6 threads, float with 64 queries per pass is 2.94× faster than the CP1 best (0.0121 against 0.0355 s per pass, 262 k inferences/s). It draws 17 W more, but uses 2.4× less energy per pass (2.85 against 1.19 inferences/mJ).
   - Serial query blocking alone gives 10.4×, close to six threads of the plain loop (12.2×). Each training row loaded from cache serves 64 queries instead of one.
   - It is a batch method: it needs 64 queries before it answers any of them (Section 9).
@@ -342,6 +346,8 @@ The timing sweeps (`time_fx.sh` and `time_s9.sh`) cover every format on WISDM an
 | fx16 Q3.13, blocked + early abandoning, 6 threads | 0.77× | 0.75× | 0.76× | 0.70× | 0.68× | 0.67× |
 | Best exact streaming version, float or double | 0.0203 s (float, omp6BLKSORTF) | 0.0230 s (float, omp6BLKSORTF) | 0.0326 s (float, omp6PERS2BLK) | 0.0114 s (float, omp8close) | 0.0123 s (float, omp6PERS2BLK) | 0.0152 s (float, omp6PERS2BLK) |
 | Best exact streaming version in fixed point; ratio to the line above | 0.0304 s (omp6BLKEA); 0.67× | 0.0331 s (omp6BLKEA); 0.70× | 0.0469 s (omp6BLKEA); 0.69× | 0.0172 s (omp6BLKEA); 0.66× | 0.0185 s (omp6BLKEA); 0.66× | 0.0229 s (omp6BLKEA); 0.66× |
+
+![Figure 4: Fixed point against float on the PC for every data set and K (Table 7c; timing sweep, medians of 10 executions): the time of the float version divided by the time of the fixed-point version with the same flags and code (log scale), so points right of the dashed line mean that fixed point is faster. 16-bit fixed point wins with the plain serial code at -O3 -march=native (1.6 to 3.2 times) and loses once the training set is blocked.](media/fig_cp3_fx_vs_float.svg){width=100%}
 
 
 The K = 5/20 rows of the OpenMP line use the CP1 OpenMP build with the shared selection, where the selection takes most of the time. Mode 1 is not exact on WISDM.
@@ -382,6 +388,8 @@ The K = 5/20 rows of the OpenMP line use the CP1 OpenMP build with the shared se
 | K=20: OpenMP per-thread top-K (`KNN_PAR_SELECT`) (`k20_f_OMP_T6_ps`) | 6 | 0.0460 | 68,827 | 75.0 | 0.92 | 0.7% |
 | K=20: OpenMP blocked (`k20_f_OMP_T6_blk32`) | 6 | 0.0372 | 84,954 | 79.9 | 1.06 | 0.6% |
 | K=20: OpenMP blocked + PCA + sorted (`k20_f_OMP_T6_blksort`) | 6 | 0.0428 | 73,898 | 76.3 | 0.97 | 1.2% |
+
+![Figure 5: Session s9 (Table 7d): time per pass and energy efficiency of the 32 builds measured with power (WISDM; both axes log scale; thread count in brackets). The blocked layout with PCA pruning and float bounds is the fastest build on 6 threads (0.0220 s) and the most efficient on one thread (2.62 inferences/mJ). The hollow point (KNN_PERSIST=1) had a 177% energy spread between rounds and is not ranked.](media/fig_cp3_s9.svg){width=100%}
 
 - **On x86, fixed point pays only where float stays scalar.**
   - At `-O3 -march=native` without fast-math, GCC may not reorder the float sum, so it stays scalar, while the integer sum of fx16 vectorises. Q3.13 is 1.9–2.0× faster on WISDM, and 2.5–2.9× on PAMAP2 (90 features per point).
@@ -511,6 +519,8 @@ With both changes, the t16q48 batch takes 56.3 ms against 54.6 ms of kernel time
   - **Batch total: 47.5 ms, 1.19× t16q48 (56.3 ms).** The 33% more queries per pass outweigh the 9% lower clock.
   - One query per start gets slower in proportion to the clock (2.873 s against 2.607 s), so this variant is for batches only.
 
+![Figure 6: Kernel resources of every FPGA design built, as a share of the xc7z020 (kernel instance after place and route, read from the Vivado utilisation reports in fpga/artifacts/vivado*/). The multi-query knn_v3 designs are limited by the DSP48s (up to 96%) and, with queries squared in LUTs, by the LUTs (89%); BRAM is never the limit.](media/fig_cp3_fpga_resources.svg){width=100%}
+
 ### 8.5 32-bit kernel (Q8.24)
 
 The professor asks for FPGA results for at least one format. For the 32-bit format, `knn_v2` was also built with `-DKNN_FXW=32`. Two features fit in a 64-bit word, so a row takes 22 words, as in the float `knn_v1`, and the loop runs at II = 22 (`hls_config_v2_32.cfg`).
@@ -558,6 +568,8 @@ The ARM-only rows include **both Cortex-A9 cores**: the assignment's Step 2 targ
 | the same, host with fast conversion + overlap (Section 8.4): groups of 48 / batch | 0.0552 / 0.0563 | 57,301 / 56,211 | 210 / 206 | = float |
 | ARM + `knn_v3` t16q64l16 at 90.9 MHz (16 queries squared in LUTs), same host: groups of 64 / batch (kernel only) | 0.0464 / 0.0475 (0.0458) | 68,171 / 66,598 (69,010) | 250 / 244 (253) | = float |
 | ARM + `knn_v3` t10q1p2, one query per start, fast conversion | 0.956 | 3,309 | 12.1 | = float |
+
+![Figure 7: Speedup over the original float code on one A9 core for every ZedBoard version in the table above (WISDM, K = 3, log scale). Circles are one query at a time, diamonds groups of NQ queries, squares batch; rows with two markers show both (for both cores: the circle splits the training set, the square splits the test set). Both cores with PCA pruning reach 8.95 times, below knn_v3 one query at a time (12.1 times) and far below knn_v3 in batch (244 times).](media/fig_cp3_arm_study.svg){width=100%}
 
 - **The ARM code gained more than the FPGA did in Checkpoint 2.**
   - One core with the blocked training set and early abandoning takes 4.373 s, 2.66× the original float code and faster than `knn_v1` (5.152 s).

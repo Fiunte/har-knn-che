@@ -262,6 +262,8 @@ The sweep (`results/sweeps/allcombos_desktop/`, `scripts/sweep_all.sh`) crosses 
 * **`-O3 -fno-tree-vectorize` is slower than `-O2`** (0.90× / 0.86×). Since GCC 12, `-O2` already vectorises with the very-cheap cost model, so switching the vectoriser off loses that too. `-O1` and `-Os` lose 10% to 15%, as in Table 2d.
 * The fastest configuration of every case is float, `-Ofast -march=native -flto`: 6.33× (WISDM K=3), 3.96× (K=5), 2.10× (K=20), 9.82× (PAMAP2 K=3), 6.90× (K=5) and 3.54× (K=20) over the original `-O2` double build, serially.
 
+![Figure 5b: Every build of the all-combinations flag sweep (Table 2e): 28 flag combinations, 40 builds each (both data sets, K = 3/5/20, double and float, the SPECIALIZED and square-root variants), each the median of 10 executions. The x axis is the speedup over -O2 of the same code variant (log scale); the black bar is the median per data set, repeated in the columns on the right. Only -Ofast with -march=native moves the whole distribution; -O3 -fno-tree-vectorize, -O1 and -Os are slower than -O2.](media/fig_cp1_flag_sweep.svg){width=100%}
+
 ### 1.2.3 Analysis
 
 1. **Vectorising the reduction is what matters.** `distance += diff * diff` is a loop-carried floating-point dependency. GCC vectorises it only if it may reassociate the sum, and strict IEEE semantics forbid it. Vbest is 3.5x faster and uses 3.1x less energy per pass than V0 in session 3 (3.2x in session 1), although it draws 11% more power (46.8 W against 42.1 W in session 3; 46.0 W against 42.4 W in session 1).

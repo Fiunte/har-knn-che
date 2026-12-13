@@ -23,6 +23,8 @@ Each part numbers its own sections, tables and figures. A reference to another p
   - The A9 was limited by the latency of one NEON accumulator: a 9-cycle `vmla` chain, measured.
   - The FPGA is limited by the HP port in streaming. In batch it is limited by its 220 DSPs; squares in LUTs allow 64 queries per pass, which needs the clock lowered to 90.9 MHz.
 
+![Figure 1: Time per pass over the 3163 WISDM test queries (K = 3, log scale) along each machine's path, from the original code to the fastest exact version. Circles are streaming (one query at a time), squares are batch. All times are measured (Part I Table 2d, Part II Table 5, Part III Tables 7b and 7d and Section 9).](media/fig_overview_ladder.svg){width=100%}
+
 ## 1. Benchmark, Data and Exactness
 
 HAR-kNN of the JACA suite: WISDM (43 features, 6 classes) and PAMAP2 (90 features, 22 classes), K = 3, 5, 20. We use the data files and `params.h` of the code provided: 7383 training and 3163 test instances for WISDM, and 6186 / 1008 for PAMAP2. The assignment table's 4336/1082 disagrees with its own code and sample output (Checkpoint 1 report, "Benchmark and datasets").
@@ -120,6 +122,8 @@ Comparison:
 - In streaming, the PC is 43× faster than the ZedBoard with the FPGA (143,681 against 3,309 inferences/s).
 - In streaming, the PC is also 1.4× more energy-efficient (2.62 against 1.89 inferences/mJ). Before session s9 it was the other way round (1.19 against 1.89): the blocked layout with PCA pruning on one PC thread did it. This compares a measurement with Vivado's estimate: the PC figure is package power only, and the board figure has no DDR chips or regulators.
 - In batches, the FPGA gives 34.5 inferences/mJ, 12× the PC (2.86), at a quarter of the PC's batch throughput.
+
+![Figure 2: Throughput against energy efficiency of every version measured on WISDM, K = 3 (both axes log scale). The dashed lines are constant power (1, 10 and 100 W): the ZedBoard sits at 1.7 to 1.9 W, the PC between 39 and 92 W. PC power is measured (CPU package, HWiNFO); ZedBoard power is the Vivado estimate. In streaming the best PC builds lead in both throughput and efficiency; in batch, ARM + knn_v3 is 12 times more energy-efficient than the PC at a quarter of its throughput (Part I Table 2d, Part II Table 8, Part III Tables 7b and 7d and Section 9.3).](media/fig_overview_landscape.svg){width=100%}
 
 ## 7. Experiments That Did Not Improve Anything
 
