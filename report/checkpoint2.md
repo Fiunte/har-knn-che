@@ -114,6 +114,8 @@ A literal port of the baseline's serial path: for each query, a loop over the tr
 
 The design applies the concepts of the course checklist directly: loop pipelining with an explicit II, removal of a loop-carried dependence (adder tree instead of an accumulation), complete array partitioning of the query and of the top-3 registers, unrolling of the feature loop, dataflow with streams between functions, burst-friendly sequential accesses and separate `m_axi` bundles.
 
+![Figure 2: Architecture of knn_v1 (drawn from fpga/hls/knn_v1.cpp). Three DATAFLOW stages connected by FIFOs. load_stage reads the query and then the whole training set from the DDR for every query (HP0 for the training rows, HP1 for the query). compute_stage consumes one training row every 22 cycles (2 floats per 64-bit word); HLS shares 2 subtractors, 2 multipliers and 2 adders over those cycles, the 43 squares are summed by a balanced adder tree, and the top 3 stay in registers. store_stage votes and writes one class per query.](media/dia_knn_v1.svg){width=100%}
+
 
 ### HLS optimisation ladder from V0 to V1 (added after Checkpoint 3)
 
@@ -136,7 +138,7 @@ To show what each change contributes, `fpga/hls/knn_ladder.cpp` builds the steps
 | 5 | balanced adder tree instead of the sequential sum | 22 / 71 | 162.5 k | 8 | 14 | 7,650 | 7,468 | 9.45 |
 | 6 | V1 = step 5 + `DATAFLOW` (load / compute / store) | 22 / 71 | 162.5 k; **board: 162.9 k** | 16 | 14 | 8,687 | 8,618 | |
 
-![Figure 2: The HLS ladder of Table 3b: cycles per query (log scale) and kernel resources (HLS estimates) at each step from knn_v0 to knn_v1. Hollow circles are measured on the board: knn_v0 needs 1.22 M cycles per query, 3.6 times its HLS estimate, while knn_v1 matches its estimate (162.9 k against 162.5 k).](media/fig_cp2_hls_ladder.svg){width=100%}
+![Figure 3: The HLS ladder of Table 3b: cycles per query (log scale) and kernel resources (HLS estimates) at each step from knn_v0 to knn_v1. Hollow circles are measured on the board: knn_v0 needs 1.22 M cycles per query, 3.6 times its HLS estimate, while knn_v1 matches its estimate (162.9 k against 162.5 k).](media/fig_cp2_hls_ladder.svg){width=100%}
 
 * **V0 is slow on the board because it gets no bursts, not because of its schedule.** HLS schedules V0's point loop at II 44. But training set and queries share one bundle, so the tool reports "could not burst due to multiple potential reads to the same bundle" and "stride is incompatible" (`hls_ladder/step1/csynth.rpt`, M_AXI burst section). Every read then pays the DDR latency: 165 cycles per point on the board, 3.6× the schedule (44 + 2 cycles per point). From step 2 on, the training set has its own bundle, and the tool infers one read burst per query over the whole point loop.
 * **Fusing alone made the estimate worse** (step 2: 2.15 M cycles). Without V0's array, the tool no longer pipelines the point loop automatically, only the 43-feature loop, whose float accumulation limits it to II 6. The explicit `PIPELINE` of the point loop is the change that matters (step 3: 325 k).
@@ -196,6 +198,8 @@ Hold timing is met (WHS +0.019 ns for `knn_v1`). Fmax is the usual estimate from
 
 `knn_v1` delivers on the board exactly what its schedule predicts: 22.01 cycles per training point, the remaining 0.05% being pipeline fill, the query load and the start/stop of each query. `knn_v0` is 3.6x slower than its own HLS schedule (hypothesis for the cause in Section 2.2).
 
+![Figure 4: Vitis HLS Schedule Viewer of the knn_v1 distance loop (compute_stage_Pipeline_VITIS_LOOP_120_5), Vitis 2025.1.1 unified IDE on the lab machine. Rows are operations, columns are clock cycles of one loop iteration. Each cycle reads one 64-bit word of the training row (w_19 in cycle 20, w_20 in cycle 21, and so on); its two floats then go through a subtraction (diff, fsub, about 5 cycles) and a multiplication (mul57, fmul, about 4 cycles), and the products enter the adder tree (fadd). The iteration takes 71 cycles but a new one starts every 22 (II = 22), so about three training rows are in flight at once.](media/hls_sched_v1.png){width=100%}
+
 ---
 
 ## 2.1.2 Execution Times (ARM only vs ARM + FPGA)
@@ -215,9 +219,9 @@ Hold timing is met (WHS +0.019 ns for `knn_v1`). Fmax is the usual estimate from
 | HW `knn_v0`, HW-stream | 11.696 s | 38.615 s | 12 208 us | 82 inferences/s |
 | HW `knn_v0`, HW-batch total | 11.696 s | 38.611 s | 12 207 us | 82 inferences/s |
 
-Per-query and throughput columns are derived from the pass time. The two no-sqrt rows were measured later (2026-12-12, mean of 2 executions each, logs `uart_knn_app_{base,best}_ns_run*` in `artifacts/runs/`), because the kernel has no square root while the baselines above keep it. Dropping `sqrt` makes the best serial code 7% faster but the original code 1.7% slower; the classes are the same. The `knn_v1` HW times do not depend on the ARM code, and they are the same in every execution to within 40 us (Appendix B); the `knn_v0` HW times differ by 0.16% between its two executions. The SW times vary by 0.09% between the three executions of the same build. The `knn_v0` executable measures its own SW baseline 2.4% slower (11.696 s in both executions) than the `knn_v1` executables, with identical ARM code and compiler flags; the binary differs only in the driver. We attribute this to a different placement of code and data in memory (hypothesis, not investigated). Figure 3 summarises the times.
+Per-query and throughput columns are derived from the pass time. The two no-sqrt rows were measured later (2026-12-12, mean of 2 executions each, logs `uart_knn_app_{base,best}_ns_run*` in `artifacts/runs/`), because the kernel has no square root while the baselines above keep it. Dropping `sqrt` makes the best serial code 7% faster but the original code 1.7% slower; the classes are the same. The `knn_v1` HW times do not depend on the ARM code, and they are the same in every execution to within 40 us (Appendix B); the `knn_v0` HW times differ by 0.16% between its two executions. The SW times vary by 0.09% between the three executions of the same build. The `knn_v0` executable measures its own SW baseline 2.4% slower (11.696 s in both executions) than the `knn_v1` executables, with identical ARM code and compiler flags; the binary differs only in the driver. We attribute this to a different placement of code and data in memory (hypothesis, not investigated). Figure 5 summarises the times.
 
-![Figure 3: Time per pass on the ZedBoard (WISDM, K=3, float) and speedup over the original ARM code. Blue: ARM Cortex-A9 only. Orange: ARM plus the FPGA kernel.](media/cp2_times.png){width=95%}
+![Figure 5: Time per pass on the ZedBoard (WISDM, K=3, float) and speedup over the original ARM code. Blue: ARM Cortex-A9 only. Orange: ARM plus the FPGA kernel.](media/cp2_times.png){width=95%}
 
 ---
 
@@ -253,7 +257,7 @@ All speedups are ratios of medians (derived).
 | 5000 | 859 KB | DDR | 495.2 (330) | 480.6 (320) |
 | 7383 (all) | 1268 KB | DDR | 518.6 (346) | 504.5 (336) |
 
-![Figure 4: ARM time per (query × training point) against the size of the training subset (Table 7; log x axis). The time is flat while the subset fits in L1 or L2 and rises once it spills to the DDR: +47% from L1 to the full training set (1268 KB).](media/fig_cp2_memtest.svg){width=100%}
+![Figure 6: ARM time per (query × training point) against the size of the training subset (Table 7; log x axis). The time is flat while the subset fits in L1 or L2 and rises once it spills to the DDR: +47% from L1 to the full training set (1268 KB).](media/fig_cp2_memtest.svg){width=100%}
 
 Cycles = ns x 0.667 GHz (derived). With all the data in L1, the A9 still needs about 235 cycles per training point (5.5 cycles per feature), although gcc reports that the distance loop is vectorised with 16-byte NEON vectors in both variants (`-fopt-info-vec`). Moving the training set out of L1 and L2 into the DDR adds 47% (352 to 519 ns per point), so about two thirds of the SW time is computation and one third is waiting for memory (derived). Why the vectorised loop needs 235 cycles per point (NEON latency of the accumulation, the separate selection pass, the square root) was not analysed at the instruction level for Checkpoint 2; Table 7b below (added after Checkpoint 3) does it. Checkpoint 1's source transformations, which made the vectorised loop about 1.5x faster on the PC (5.4x against 3.5x for the flags alone, WISDM, K=3, double, derived), change the time per point by at most 4% on the A9 in every regime. The absolute values of Table 7 are up to 6% above those of the full SW pass (489 ns per point): this mode uses a different binary and only the first 300 queries, so only the trends are used.
 

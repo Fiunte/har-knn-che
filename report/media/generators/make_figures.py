@@ -5,19 +5,22 @@ make_figures.py - the data figures added to the final report (overview, Parts I-
     fig_overview_ladder.svg      Overview Figure 1   time per pass along each machine's path
     fig_overview_landscape.svg   Overview Figure 2   throughput against energy efficiency, every machine (WISDM, K=3)
     fig_cp1_flag_sweep.svg       Part I Figure 5b    all 1120 builds of the all-combinations flag sweep
-    fig_cp2_hls_ladder.svg       Part II Figure 2    HLS ladder: cycles per query and resources per step
-    fig_cp2_memtest.svg          Part II Figure 4    ARM time per training point against the training-set size
+    fig_cp2_hls_ladder.svg       Part II Figure 3    HLS ladder: cycles per query and resources per step
+    fig_cp2_memtest.svg          Part II Figure 6    ARM time per training point against the training-set size
     fig_cp3_x86_formats.svg      Part III Figure 2   session s7: number formats on x86
     fig_cp3_s8.svg               Part III Figure 3   session s8: transformations on x86
     fig_cp3_fx_vs_float.svg      Part III Figure 4   timing sweep: fixed point against float, 6 cases
     fig_cp3_s9.svg               Part III Figure 5   session s9: time and energy efficiency of 32 builds
-    fig_cp3_fpga_resources.svg   Part III Figure 9   kernel resources of every FPGA design built
-    fig_cp3_fpga_roofline.svg    Part III Figure 10  FPGA roofline: measured kernel times, derived intensities
-    fig_cp3_arm_study.svg        Part III Figure 14  speedups on the ZedBoard (ARM, both cores, FPGA)
+    fig_cp3_fpga_resources.svg   Part III Figure 11  kernel resources of every FPGA design built
+    fig_cp3_fpga_roofline.svg    Part III Figure 12  FPGA roofline: measured kernel times, derived intensities
+    fig_cp3_arm_study.svg        Part III Figure 19  speedups on the ZedBoard (ARM, both cores, FPGA)
 
-Part III Figures 6-8 are Intel Advisor charts (advisor_figs.py) and Figures 11-13 Vivado GUI screenshots (viv_*.png, lab machine, private Xvfb display), not drawn here.
+Not drawn here: Part II Figure 2 and Part III Figures 9-10 (diagrams.py: architecture diagrams, batch timeline);
+Part III Figures 6-8 (advisor_figs.py: Intel Advisor rooflines); Vitis HLS and Vivado GUI screenshots taken on the lab
+machine in a private Xvfb display: Part II Figure 4 (hls_sched_v1.png), Part III Figures 13-14 (hls_*_v3.png) and
+15-18 (viv_*.png).
 Where the numbers come from: the tables of the report itself (parsed from the .md files, so a figure always agrees
-with its table), the flag sweep's summary.csv (Figure 5b) and the Vivado utilisation reports (Figure 6).
+with its table), the flag sweep's summary.csv (Figure 5b) and the Vivado utilisation reports (Part III Figure 11).
 Usage:  python3 report/media/generators/make_figures.py        (writes into report/media/)
 """
 import csv
