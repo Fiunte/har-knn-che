@@ -78,10 +78,8 @@ for i, sc in enumerate(SC):
 h, l = axs[0][0].get_legend_handles_labels()
 order = [2, 3, 0, 1]; h = [h[i] for i in order]; l = [l[i] for i in order]
 fig.legend(h, l, loc="lower center", ncol=2, frameon=False, fontsize=8.5, labelcolor=INK, bbox_to_anchor=(0.5, -0.01))
-fig.suptitle("Accuracy vs binary-point position (16-bit: F = 2..15, 32-bit: F = 2..30). Dotted line = float.\n"
-             "Thick = 32-bit, thin = 16-bit: where both give the same classes (no 16-bit saturation), the lines overlap.",
-             color=INK, x=0.01, ha="left", fontsize=10)
-fig.tight_layout(rect=(0, 0.08, 1, 0.93))
+# the title and line key are in the report caption (Part III Figure 1)
+fig.tight_layout(rect=(0, 0.08, 1, 1))
 os.makedirs(f"{ROOT}/report/media", exist_ok=True)
 fig.savefig(f"{ROOT}/report/media/cp3_fx_accuracy.png", facecolor=SURFACE)
 print("wrote cp3/results/fx_accuracy_summary.md and report/media/cp3_fx_accuracy.png")

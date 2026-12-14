@@ -263,10 +263,11 @@ LABEL_POS = {
     "OMP_simd0, T=6": (-10, 16, "right"),
     "OMP_fixnf, T=1": (12, 12, "left"),
     "OMP_fixnf, T=4": (-12, 12, "right"),
+    "OMP_fixnf, T=7": (10, -4, "left"),
 }
-# Four OpenMP points lie within about 5% of each other in both axes and cannot be
-# told apart at this scale: they share one callout.
-CLUSTER = ("OMP_fixnf, T=6", "OMP_fixnf, T=7", "OMP_fixnf, no sqrt, T=6", "OMP_fixnf, no sqrt, T=7")
+# Three OpenMP points lie within about 4% of each other in both axes and cannot be
+# told apart at this scale: they share one callout. (T=7 with sqrt, 0.055 s, sits apart and has its own label.)
+CLUSTER = ("OMP_fixnf, T=6", "OMP_fixnf, no sqrt, T=6", "OMP_fixnf, no sqrt, T=7")
 
 
 def fig6(out_dir):
@@ -301,7 +302,7 @@ def fig6(out_dir):
                     if far else None, zorder=4)
     cx = statistics.median(p[0] for p in cluster_pts)
     cy = statistics.median(p[1] for p in cluster_pts)
-    ax.annotate("OMP_fixnf, T=6 and T=7,\nwith and without sqrt\n(4 overlapping points)",
+    ax.annotate("OMP_fixnf, T=6 with and without sqrt,\nand T=7 without sqrt\n(3 overlapping points)",
                 (cx, cy), xytext=(34, -38), textcoords="offset points", ha="left", va="center",
                 fontsize=8.5, color=INK, linespacing=1.25,
                 arrowprops=dict(arrowstyle="-", color=AXIS, lw=0.7, shrinkA=0, shrinkB=6,

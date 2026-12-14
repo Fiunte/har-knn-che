@@ -101,26 +101,30 @@ def knn_v3():
 
 
 def knn_v1():
-    fig = plt.figure(figsize=(7.0, 3.2))
-    ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 100); ax.set_ylim(0, 46); ax.axis("off")
-    ps_column(ax, 44.5, 1)
-    box(ax, 31, 1, 68.5, 43.5, "knn_v1 (programmable logic, 100 MHz): HLS DATAFLOW, float", ORANGE, 0.03, fs=7, bold=True,
+    fig = plt.figure(figsize=(7.0, 3.5))
+    ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 100); ax.set_ylim(0, 50); ax.axis("off")
+    ps_column(ax, 48.5, 1)   # ARM cores at y 33.5-41.5, DDR controller at 12-20
+    box(ax, 31, 1, 68.5, 47.5, "knn_v1 (programmable logic, 100 MHz): HLS DATAFLOW, float", ORANGE, 0.03, fs=7, bold=True,
         va="top")
-    arrow(ax, (20, 33), (33, 33), "HP0 64-bit", style="-|>")
-    arrow(ax, (20, 21.5), (33, 21.5), "HP1 64-bit", style="-|>")
-    arrow(ax, (33, 8.5), (20, 8.5), "HP1 (write)", style="-|>")
-    box(ax, 33, 18, 13, 19, "load_stage\ngmem1: the query\n\ngmem0: training\nrows, once per\nquery", ORANGE, 0.10, fs=6.3)
-    box(ax, 33, 5, 13, 7, "store_stage: vote\n(3 ids -> class)\ngmem1", ORANGE, 0.10, fs=6.3)
-    fifo(ax, 48, 30.5, "qs: 64 b x 32"); fifo(ax, 48, 19, "ts: 64 b x 64"); fifo(ax, 48, 6, "res: 24 b x 4")
-    arrow(ax, (46, 33), (48, 33)); arrow(ax, (46, 21.5), (48, 21.5)); arrow(ax, (48, 8.5), (46, 8.5))
-    box(ax, 57, 3, 41.5, 36.5, "compute_stage (one query at a time)", ORANGE, 0.05, fs=7, bold=True, va="top")
-    box(ax, 59, 28, 37.5, 6, "query: 43 floats in registers", VIOLET, 0.10, fs=6.3)
-    box(ax, 59, 17, 37.5, 9, "one training row per 22 cycles (II = 22: 2 floats per\n64-bit word); 43 subtractions and"
+    # control from the ARM (GP0 master); data between the DDR controller and the kernel (HP slave ports)
+    arrow(ax, (20, 40.5), (33, 40.5), "GP0 AXI-Lite", style="-|>")
+    arrow(ax, (20, 31.5), (33, 31.5), "HP1 64-bit", style="-|>")
+    arrow(ax, (20, 21.5), (33, 21.5), "HP0 64-bit", style="-|>")
+    arrow(ax, (33, 13), (20, 13), "HP1 (write)", style="-|>")
+    ax.plot([20, 20], [13, 31.5], color=MUTED, lw=0.6, ls=":")
+    box(ax, 33, 38, 13, 5, "CTRL_BUS\nstart, sizes", MUTED, 0.06, fs=6.3)
+    box(ax, 33, 18, 13, 17, "load_stage\ngmem1: the query\n\ngmem0: training\nrows, once per\nquery", ORANGE, 0.10, fs=6.3)
+    box(ax, 33, 9.5, 13, 7, "store_stage: vote\n(3 ids -> class)\ngmem1", ORANGE, 0.10, fs=6.3)
+    fifo(ax, 48, 29, "qs: 64 b x 32"); fifo(ax, 48, 19, "ts: 64 b x 64"); fifo(ax, 48, 10.5, "res: 24 b x 4")
+    arrow(ax, (46, 31.5), (48, 31.5)); arrow(ax, (46, 21.5), (48, 21.5)); arrow(ax, (48, 13), (46, 13))
+    box(ax, 57, 3, 41.5, 40, "compute_stage (one query at a time)", ORANGE, 0.05, fs=7, bold=True, va="top")
+    box(ax, 59, 32.5, 37.5, 5.5, "query: 43 floats in registers", VIOLET, 0.10, fs=6.3)
+    box(ax, 59, 21, 37.5, 9, "one training row per 22 cycles (II = 22: 2 floats per\n64-bit word); 43 subtractions and"
         " squares, operators\nshared by HLS over the 22 cycles", ORANGE, 0.16, fs=6.3)
-    box(ax, 59, 11, 37.5, 4.5, "balanced adder tree (TreeSum), float", ORANGE, 0.10, fs=6.3)
-    box(ax, 59, 5, 37.5, 4.5, "top-3 sorted insert (strict <) -> 3 class ids", MUTED, 0.06, fs=6.3)
-    arrow(ax, (55, 33), (59, 31)); arrow(ax, (55, 21.5), (59, 21.5)); arrow(ax, (59, 7.2), (55, 8.5))
-    for y0, y1 in ((17, 15.5), (11, 9.5)):
+    box(ax, 59, 14, 37.5, 4.5, "balanced adder tree (TreeSum), float", ORANGE, 0.10, fs=6.3)
+    box(ax, 59, 7, 37.5, 4.5, "top-3 sorted insert (strict <) -> 3 class ids", MUTED, 0.06, fs=6.3)
+    arrow(ax, (55, 31.5), (59, 34.5)); arrow(ax, (55, 21.5), (59, 24)); arrow(ax, (59, 9.25), (55, 12))
+    for y0, y1 in ((21, 18.5), (14, 11.5)):
         arrow(ax, (77.75, y0), (77.75, y1), col=MUTED, lw=0.7)
     save(fig, "dia_knn_v1.svg")
 

@@ -365,7 +365,7 @@ Medians of 3 interleaved rounds of 30 passes (WISDM, K=3, double). Batch B has i
 
 Energy is `P x median pass time`. Idle power in this session was 27.7 W. The T=6 row (energy spread 0.5% over the rounds) is the headline OpenMP result. The no-sqrt T=6 row has the best numbers but a 20% energy spread, because one round was slow (median pass time 0.0607 s against 0.0492 s and 0.0490 s). Its pass times, not the power measurement, explain the spread. T=7 has a 6.0% spread. Figure 6 plots energy against time for these builds.
 
-![Figure 6: Energy per pass against time per pass for the builds of Table 5 (both axes logarithmic). The dashed lines mark constant package power (E = P x t) at 40 W and 80 W. The serial builds and the one-thread OpenMP build draw 42 W to 49 W, the OpenMP builds with 4 to 7 threads 73 W to 83 W (Table 5), so they trade power for time. Four OpenMP points (T=6 and T=7, with and without sqrt) overlap and share one label.](media/fig_energy_vs_time.png){width=75%}
+![Figure 6: Energy per pass against time per pass for the builds of Table 5 (both axes logarithmic). The dashed lines mark constant package power (E = P x t) at 40 W and 80 W. The serial builds and the one-thread OpenMP build draw 42 W to 49 W, the OpenMP builds with 4 to 7 threads 73 W to 83 W (Table 5), so they trade power for time. Three OpenMP points (T=6 with and without sqrt, T=7 without sqrt) overlap and share one label.](media/fig_energy_vs_time.png){width=75%}
 
 Derived throughput: 3.01 GFLOP per pass divided by s/pass gives about 4.3 GFLOPS for V0, 15.2 GFLOPS for Vbest, 23.5 GFLOPS for Vfused_fixnf_r2 and 58.9 GFLOPS for OMP_fixnf at 6 threads. The last one is about 28% of the 4-core DP FMA roof that Advisor measured (209.5 GFLOPS, Section 1.3.5).
 

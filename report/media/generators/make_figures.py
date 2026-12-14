@@ -229,8 +229,9 @@ def fig_landscape():
     cp2 = tab("checkpoint2.md", "| Configuration | Throughput (measured)")
     r = row(cp2, "HW knn_v1, HW-stream")
     pts.append(("v1", num(r[1]), num(r[4]), "FPGA", "s"))
-    r = row(cp2, "HW knn_v0, HW-batch")
-    pts.append(("v0", num(r[1]), num(r[4]), "FPGA", "b"))
+    t5 = tab("checkpoint2.md", "| Configuration | ARM baseline in the same executable")
+    ips = 3163 / num(row(t5, "HW knn_v0, HW-stream")[2])      # streaming, like knn_v1 (its batch time is the same)
+    pts.append(("v0", ips, ips / (num(row(cp2, "HW knn_v0, HW-batch")[2]) * 1000), "FPGA", "s"))
     en = tab("checkpoint3.md", "| Configuration | Time per pass (s) | inferences/s | Power (W, est.)")
     for r in en:
         lab = clean(r[0])
@@ -304,7 +305,7 @@ def fig_ladder():
     add("blocked layout + PCA pruning, 6 threads", num(next(r for r in s9 if "(`f_OMP_T6_blksortf`)" in r[0])[2]),
         BLUE, best=True)
     add("query blocking, 64 queries per pass (batch)", num(row(s8, "+ query blocking 64, OMP_PROC_BIND")[1]), BLUE, "s")
-    E.append(dict(label="ZedBoard, ARM only", header=True))
+    E.append(dict(label="ZedBoard, ARM only (no square root, like the kernels)", header=True))
     add("original float code, one core", num(row(arm, "ARM, float, original code")[1]), ORANGE)
     add("Checkpoint 1 best serial code", num(row(arm, "ARM, float, CP1 best")[1]), ORANGE)
     add("16-bit fixed point (Q3.13)", num(row(arm, "ARM, fx16-m0 Q3.13")[1]), ORANGE)
@@ -363,12 +364,12 @@ def fig_flag_sweep():
             med = statistics.median(sp)
             ax.plot([med, med], [yy + off - 0.17, yy + off + 0.17], color=INK, linewidth=1.6, zorder=4,
                     solid_capstyle="butt")
-            ax.text(10.6 if sc == "wisdm" else 13.8, yy, f"{med:.2f}×", ha="right", va="center", fontsize=7.0,
+            ax.text(10.8 if sc == "wisdm" else 15.6, yy, f"{med:.2f}×", ha="right", va="center", fontsize=7.0,
                     color=INK if lv == "-Ofast" and "native" in ml else INK2,
                     fontweight="bold" if lv == "-Ofast" and "native" in ml else "normal", clip_on=False)
-    ax.text(10.6, 0.85, "WISDM", ha="right", va="center", fontsize=7.2, fontweight="bold", clip_on=False)
-    ax.text(13.8, 0.85, "PAMAP2", ha="right", va="center", fontsize=7.2, fontweight="bold", clip_on=False)
-    ax.text(12.2, 1.3, "medians", ha="center", va="center", fontsize=6.8, color=INK2, clip_on=False)
+    ax.text(10.8, 0.85, "WISDM", ha="right", va="center", fontsize=7.2, fontweight="bold", clip_on=False)
+    ax.text(15.6, 0.85, "PAMAP2", ha="right", va="center", fontsize=7.2, fontweight="bold", clip_on=False)
+    ax.text(13.0, 1.3, "medians", ha="center", va="center", fontsize=6.8, color=INK2, clip_on=False)
     ax.axvline(1, color=INK2, linewidth=1.0, dashes=(5, 3.5), zorder=2)
     ax.text(1.02, 0.85, "−O2 of the same code variant", fontsize=7.0, color=INK2, va="center")
     ax.set_yticks(ys)
@@ -412,13 +413,19 @@ def fig_hls_ladder():
         dot(ax, e, y, BLUE)
         if b:
             dot(ax, b, y, BLUE, hollow=True)
-        x = max(e, b or 0)
-        ax.annotate(f"{e/1e3:,.0f} k" if not b or abs(b - e) / e < 0.05 else f"{e/1e3:,.0f} k → {b/1e6:.2f} M",
-                    (x, y), xytext=(6, 0), textcoords="offset points", va="center", fontsize=6.9, color=INK2)
+        fk = lambda v: f"{v/1e3:,.1f} k" if v < 2e5 else f"{v/1e3:,.0f} k"
+        if b and abs(b - e) / e >= 0.05:   # board far from the estimate: estimate left of its dot, board right of its own
+            ax.annotate(fk(e), (e, y), xytext=(-6, 0), textcoords="offset points", va="center", ha="right",
+                        fontsize=6.9, color=INK2)
+            ax.annotate(f"{b/1e6:.2f} M", (b, y), xytext=(6, 0), textcoords="offset points", va="center",
+                        fontsize=6.9, color=INK2)
+        else:
+            ax.annotate(fk(e) + (f" (board {fk(b)})" if b else ""), (max(e, b or 0), y), xytext=(6, 0),
+                        textcoords="offset points", va="center", fontsize=6.9, color=INK2)
     ax.set_yticks(ys); ax.set_yticklabels(labels)
     ax.set_ylim(-0.6, len(t) - 0.4)
     for a, (k, v), lim, tk in zip(axes[1:], res.items(), (19000, 22000, 24, 36),
-                                  ([0, 5000, 10000], [0, 5000, 10000], [0, 7, 14], [0, 10, 20])):
+                                  ([0, 10000], [0, 10000], [0, 7, 14], [0, 10, 20])):
         a.set_xlim(0, lim)
         grid(a)
         a.set_title(k)
@@ -550,7 +557,7 @@ def fig_s8():
         batch = "batch" in lab
         E.append(dict(label=lab, t=num(r[1], i), e=num(r[5], i), color=ORANGE if fx else BLUE,
                       marker="s" if batch else "o", best=bold(r[1])))
-    two_panel("fig_cp3_s8.svg", E, 7.6, (0.008, 1.0), (0.1, 4.5), [0.01, 0.03, 0.1, 0.3, 1], [0.1, 0.2, 0.5, 1, 2, 4],
+    two_panel("fig_cp3_s8.svg", E, 7.6, (0.008, 2.2), (0.075, 4.5), [0.01, 0.03, 0.1, 0.3, 1], [0.1, 0.2, 0.5, 1, 2, 4],
               [("float", BLUE, "o", False), ("16-bit fixed point", ORANGE, "o", False),
                ("streaming", INK2, "o", True), ("batch", INK2, "s", True)])
 
@@ -572,7 +579,7 @@ def fig_s9():
         fx = lab.startswith("fx16")
         E.append(dict(label=short, t=num(r[2]), e=num(r[5]), color=ORANGE if fx else BLUE,
                       best=bold(r[2]) or bold(r[5]), hollow="pers1" in lab))
-    two_panel("fig_cp3_s9.svg", E, 8.6, (0.015, 1.3), (0.06, 4.0), [0.02, 0.05, 0.1, 0.2, 0.5, 1], [0.1, 0.2, 0.5, 1, 2],
+    two_panel("fig_cp3_s9.svg", E, 8.6, (0.015, 3.0), (0.06, 4.0), [0.02, 0.1, 0.3, 1], [0.1, 0.2, 0.5, 1, 2],
               [("float", BLUE, "o", False), ("16-bit fixed point", ORANGE, "o", False),
                ("not ranked (energy spread 177%)", BLUE, "o", True)])
 
@@ -586,10 +593,10 @@ def fig_fx_vs_float():
     ys = np.arange(len(t))[::-1]
     for ax, (title, c0) in zip(axes, (("WISDM", 1), ("PAMAP2", 4))):
         ax.set_xscale("log"); ax.set_xlim(0.38, 4.2)
-        ticks(ax, [0.5, 0.7, 1, 1.5, 2, 3], "×")
+        ticks(ax, [0.5, 1, 2, 3], "×")
         grid(ax)
         ax.set_title(title)
-        ax.set_xlabel("time of float ÷ time of fixed point (log scale)")
+        ax.set_xlabel("float time ÷ fixed-point time (log)")
         ax.axvline(1, color=INK2, linewidth=1.0, dashes=(5, 3.5), zorder=2)
         for y, r in zip(ys, t):
             ax.axhline(y, color=TRACK, linewidth=0.6, zorder=0)
@@ -622,9 +629,9 @@ def fig_fpga_resources():
                ("knn_v3 t16q64l16 (misses 100 MHz)", "vivado_v3_t16q64l16", AQUA),
                ("knn_v3 t16q64l16 at 90.9 MHz", "vivado_v3_t16q64l16f91", AQUA)]
     cap = (53200, 106400, 140, 220)
-    names = ("LUT (of 53,200)", "FF (of 106,400)", "BRAM36 (of 140)", "DSP48 (of 220)")
+    names = ("LUT\n(of 53,200)", "FF\n(of 106,400)", "BRAM36\n(of 140)", "DSP48\n(of 220)")
     U = [util(f) for _, f, _ in designs]
-    fig, axes = plt.subplots(1, 4, figsize=(W, 3.7), sharey=True, gridspec_kw=dict(wspace=0.16))
+    fig, axes = plt.subplots(1, 4, figsize=(W, 3.7), sharey=True, gridspec_kw=dict(wspace=0.22))
     ys = np.arange(len(designs))[::-1]
     for j, ax in enumerate(axes):
         ax.set_xlim(0, 100); ax.set_ylim(-0.6, len(designs) - 0.4)
@@ -635,8 +642,10 @@ def fig_fpga_resources():
             p = u[j] / cap[j] * 100
             ax.barh(y, 100, height=0.42, color=TRACK, zorder=1, linewidth=0)
             ax.barh(y, p, height=0.42, color=color, zorder=2, linewidth=0)
-            ax.annotate(f"{p:.0f}%", (max(p, 0), y), xytext=(4, 0), textcoords="offset points", va="center",
-                        fontsize=6.7, color=INK if p > 80 else INK2, fontweight="bold" if p > 80 else "normal", zorder=3)
+            inside = p > 70   # a label after a long bar would run into the next panel
+            ax.annotate(f"{p:.0f}%", (p, y), xytext=(-3 if inside else 4, 0), textcoords="offset points",
+                        va="center", ha="right" if inside else "left", fontsize=6.7,
+                        color=SURFACE if inside else INK2, fontweight="bold" if inside else "normal", zorder=3)
     axes[0].set_yticks(ys); axes[0].set_yticklabels([d[0] for d in designs])
     legend_items([("float kernels (Checkpoint 2)", BLUE, "s", False), ("knn_v2: fixed point, one query", ORANGE, "s", False),
                   ("knn_v3: several queries per pass", AQUA, "s", False)], axes[1], loc="upper center",
@@ -743,7 +752,7 @@ def fig_fpga_roofline():
     for lab, I, g, color, ports, mhz in P:
         dot(ax, I, g, color, "s" if ports == 2 else "o")
         dx, dy, ha = off.get(lab, (8, 0, "left"))
-        roof = min(I * 0.8 * ports * mhz / 100, peak)
+        roof = I * 0.8 * ports * mhz / 100   # memory roof of the kernel at its own clock
         ax.annotate(f"{lab}\n{g:.3g} GOPS ({g / roof * 100:.0f}% of roof)", (I, g), xytext=(dx, dy),
                     textcoords="offset points", ha=ha, va="center", fontsize=6.9, color=INK, zorder=6,
                     linespacing=1.15, bbox=dict(boxstyle="round,pad=0.1", fc=SURFACE, ec="none"))

@@ -187,7 +187,7 @@ The fixed-point code is part of the project's build: `DT=3` (32-bit) and `DT=4` 
 
 Results: `cp3/results/fx_accuracy.csv`; summary in `cp3/results/fx_accuracy_summary.md`; every point in Appendix A.
 
-![Figure 1: Accuracy vs binary-point position for the four fixed-point variants, WISDM and PAMAP2, K = 3/5/20. Dotted line: float.](media/cp3_fx_accuracy.png)
+![Figure 1: Accuracy vs binary-point position for the four fixed-point variants, WISDM and PAMAP2, K = 3/5/20 (16-bit: F = 2 to 15; 32-bit: F = 2 to 30). Dotted line: float. Thick lines are 32-bit and thin lines 16-bit; where both give the same classes the lines overlap. Each y axis spans 12 points below float to 3 above, so the lowest mode 1 points (small F, and the largest F, where mode 1 saturates) leave the panel.](media/cp3_fx_accuracy.png)
 
 **Table 1: Format chosen per variant.** The criterion is the fewest diff over the 6 cases; among equals, the most integer bits.
 

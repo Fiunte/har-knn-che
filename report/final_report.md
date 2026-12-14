@@ -11,7 +11,7 @@ Each part numbers its own sections, tables and figures. A reference to another p
 * **PC (i7-7700K, measured power).** In Checkpoint 1, compiler flags give 3.5×, source changes 5.7× and OpenMP at 6 threads 14.1× on WISDM, K = 3, double. The float leaderboard reaches 88,698 inferences/s and 1.18 inferences/mJ on WISDM, K = 3.
   - After Checkpoint 1, a blocked training set (one SIMD lane per training point) vectorises without reordering any sum. With PCA block pruning and a scan sorted on the first principal component, it reaches **143,681 inferences/s** on 6 threads (1.63× the CP1 build measured in the same session) and **2.62 inferences/mJ** on one thread (2.2×). Both are streaming and measured (desktop session s9). Intel Advisor explains why 6 threads give only 1.14× over one: the 6-thread run does 1.40× the arithmetic, because pruning skips fewer blocks when each thread scans its own chunk (Checkpoint 3, Figures 6-7).
   - Query blocking (64 queries per pass, a batch method) reaches 262,880 inferences/s and 2.86 inferences/mJ (session s8).
-* **ZedBoard, ARM only (power estimated).** The original float code takes 11.61 s per pass on one A9 core.
+* **ZedBoard, ARM only (power estimated).** The original float code takes 11.61 s per pass on one A9 core. This is the build without the square root, the reference for the kernels, which drop it too; Checkpoint 2 measured 11.42 s with it (Checkpoint 3, Section 9).
   - The best one-core code takes **2.38 s** (4.87×): a blocked NEON layout, with a PCA lower bound that skips blocks of training points.
   - Both cores with the same code take 1.30 s.
 * **ZedBoard, ARM + FPGA.**
@@ -23,7 +23,7 @@ Each part numbers its own sections, tables and figures. A reference to another p
   - The A9 was limited by the latency of one NEON accumulator: a 9-cycle `vmla` chain, measured.
   - The FPGA is limited by the HP port in streaming. In batch it is limited by its 220 DSPs; squares in LUTs allow 64 queries per pass, which needs the clock lowered to 90.9 MHz. There the limit is wiring: one query FIFO output feeds the buffers of all 64 lanes, and 77% of that path's delay is routing (Checkpoint 3, Figure 18).
 
-![Figure 1: Time per pass over the 3163 WISDM test queries (K = 3, log scale) along each machine's path, from the original code to the fastest exact version. Circles are streaming (one query at a time), squares are batch. All times are measured (Part I Table 2d, Part II Table 5, Part III Tables 7b and 7d and Section 9).](media/fig_overview_ladder.svg){width=100%}
+![Figure 1: Time per pass over the 3163 WISDM test queries (K = 3, log scale) along each machine's path, from the original code to the fastest exact version. Circles are streaming (one query at a time), squares are batch. The ARM-only rows are the builds without the square root, like the kernels. All times are measured (Part I Table 2d, Part II Table 5, Part III Tables 7b and 7d and Section 9).](media/fig_overview_ladder.svg){width=100%}
 
 ## 1. Benchmark, Data and Exactness
 

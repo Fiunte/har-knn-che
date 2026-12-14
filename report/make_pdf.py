@@ -11,8 +11,9 @@ text = open(src, encoding="utf-8").read()
 
 def figure(m):
     cap, path, width = m.group(1), m.group(2), m.group(3) or "95%"
+    cap_html = re.sub(r"`([^`]+)`", r"<code>\1</code>", html.escape(cap))   # inline code in captions
     return (f'\n<figure><img src="{html.escape(path)}" style="width:{width}">'
-            f'<figcaption>{html.escape(cap)}</figcaption></figure>\n')
+            f'<figcaption>{cap_html}</figcaption></figure>\n')
 text = re.sub(r'!\[([^\]]*)\]\(([^)\s]+)\)(?:\{width=([0-9.]+%)\})?', figure, text)
 
 # python-markdown needs a blank line before a list and 4 spaces per nesting level; the reports use GitHub style
