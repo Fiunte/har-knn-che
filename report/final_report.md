@@ -9,7 +9,7 @@ Each part numbers its own sections, tables and figures. A reference to another p
 
 * **Exact throughout.** Every version reported gives the same classes as the original code of its scenario, K and data type, checked by an FNV-1a checksum of the classes in every run. WISDM K = 3: `C80B5E6030CFAFC9`, 2372 of 3163 correct (74.99%).
 * **PC (i7-7700K, measured power).** In Checkpoint 1, compiler flags give 3.5×, source changes 5.7× and OpenMP at 6 threads 14.1× on WISDM, K = 3, double. The float leaderboard reaches 88,698 inferences/s and 1.18 inferences/mJ on WISDM, K = 3.
-  - After Checkpoint 1, a blocked training set (one SIMD lane per training point) vectorises without reordering any sum. With PCA block pruning and a scan sorted on the first principal component, it reaches **143,681 inferences/s** on 6 threads (1.63× the CP1 build measured in the same session) and **2.62 inferences/mJ** on one thread (2.2×). Both are streaming and measured (desktop session s9).
+  - After Checkpoint 1, a blocked training set (one SIMD lane per training point) vectorises without reordering any sum. With PCA block pruning and a scan sorted on the first principal component, it reaches **143,681 inferences/s** on 6 threads (1.63× the CP1 build measured in the same session) and **2.62 inferences/mJ** on one thread (2.2×). Both are streaming and measured (desktop session s9). Intel Advisor explains why 6 threads give only 1.14× over one: the 6-thread run does 1.40× the arithmetic, because pruning skips fewer blocks when each thread scans its own chunk (Checkpoint 3, Figures 6-7).
   - Query blocking (64 queries per pass, a batch method) reaches 262,880 inferences/s and 2.86 inferences/mJ (session s8).
 * **ZedBoard, ARM only (power estimated).** The original float code takes 11.61 s per pass on one A9 core.
   - The best one-core code takes **2.38 s** (4.87×): a blocked NEON layout, with a PCA lower bound that skips blocks of training points.
@@ -19,9 +19,9 @@ Each part numbers its own sections, tables and figures. A reference to another p
   - The 16-bit fixed-point kernel (`knn_v2`, Q3.13, exact) takes 2.59 s (4.48×) at 100 MHz and 2.34 s at 111 MHz.
   - `knn_v3` reads one 64-bit word per cycle, holds up to 48 queries per pass, uses exact 10-bit decimal training rows and two HP ports. It takes **0.956 s** with one query per start (12.1×), and 56.3 ms for the whole test set in batch (206×, 29.5 inferences/mJ estimated). With 16 more queries squared in LUTs (64 per pass) at 90.9 MHz, the batch takes **47.5 ms** (244×, 34.5 inferences/mJ).
 * **What limits each machine.**
-  - The PC is limited by memory once it is vectorised and parallel.
+  - The PC is limited by memory once it is vectorised and parallel: Intel Advisor puts the best loop at 84% of the L3 roof on 6 threads (Checkpoint 3, Figure 7).
   - The A9 was limited by the latency of one NEON accumulator: a 9-cycle `vmla` chain, measured.
-  - The FPGA is limited by the HP port in streaming. In batch it is limited by its 220 DSPs; squares in LUTs allow 64 queries per pass, which needs the clock lowered to 90.9 MHz.
+  - The FPGA is limited by the HP port in streaming. In batch it is limited by its 220 DSPs; squares in LUTs allow 64 queries per pass, which needs the clock lowered to 90.9 MHz. There the limit is wiring: one query FIFO output feeds the buffers of all 64 lanes, and 77% of that path's delay is routing (Checkpoint 3, Figure 18).
 
 ![Figure 1: Time per pass over the 3163 WISDM test queries (K = 3, log scale) along each machine's path, from the original code to the fastest exact version. Circles are streaming (one query at a time), squares are batch. All times are measured (Part I Table 2d, Part II Table 5, Part III Tables 7b and 7d and Section 9).](media/fig_overview_ladder.svg){width=100%}
 
@@ -74,6 +74,7 @@ Batch variants (several queries per pass) are reported separately, because they 
 * **`knn_v3`.** Section 2 above lists its features.
   - With a faster host side (a `vcvtr` conversion and double-buffered chunks), the t16q48 batch takes 56.3 ms for 54.6 ms of kernel time.
   - Squaring 16 more queries in LUTs (64 per pass) at 90.9 MHz brings the batch down to 47.5 ms: 244× the original ARM code, 34.5 inferences/mJ (estimate).
+  - Its architecture, the batch timeline, the Vitis HLS reports and the Vivado layout, utilisation, timing and critical path are in Checkpoint 3, Figures 9, 10, 13-14 and 15-18.
 * **ARM.** On one core: compiler flags, L2 prefetch, early abandoning, query blocking, the blocked layout and PCA pruning take it from 11.6 s to 2.38 s. With two cores, the best is 1.30 s. The FPGA and both cores sharing a batch take 1.08 s.
 * **Energy (estimate).** The FPGA adds 0.04–0.22 W to a chip that draws 1.68 W with the ARM alone, so the energy falls with the time. Slowing the A9 to 222 MHz while it waits would save 8–11%.
 
@@ -168,6 +169,7 @@ Experiments that were run and gave no gain are listed in Section 7. The extensio
 |---|---|---|
 | Keep the exact 10-bit decimal training set on chip: 3.17 Mbit, 61% of the BRAM (Checkpoint 3, Section 10) | about 4× `knn_v3` in strict streaming (derived), since the HP port would no longer limit it | Time: it needs a new kernel with the training set spread over about 85 BRAM36. The 16-bit set does not fit (98% of the BRAM) |
 | A top-K network for K = 5 and 20, and the 90 PAMAP2 features, on the FPGA | the FPGA rows of the goals table for the other cases | Scope: the assignment fixes WISDM, K = 3 for the FPGA (Note 2). The ARM-only rows cover the other cases |
+| Pipeline the long paths of t16q64l16: the 64-way query broadcast (limits 90.9 MHz) and the LUT squares (failed at 100 MHz) | back to 100 MHz: about 41.6 ms of kernel time instead of 45.8 ms (derived) | Time: each change needs a new place and route of a 90%-full device |
 | `knn_v3` with both A9 cores sharing the batch | at most 3.7% (derived from the measured rates), about 1.8% in practice | Too small to be worth building |
 | Kernel interrupt, so the A9 can sleep in WFI while it waits | power only, no time gain | Needs a block-design change, and the power effect could not be measured on the remote board |
 | Measure the board power at the J21 shunt | measured energy instead of Vivado's estimate | Hardware access: it needs a meter on the board, on site, and the board was only reachable remotely |

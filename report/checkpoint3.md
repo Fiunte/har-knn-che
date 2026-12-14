@@ -37,6 +37,7 @@
   - **At `-O3 -march=native`, 16-bit fixed point is 2.0× faster than float with the same flags, with half the energy per pass.** The integer sum is vectorised; the float sum is not, without fast-math.
   - **With the CP1 fast-math OpenMP flags, float wins** (0.0357 against 0.0609 s per pass on 6 threads). Float uses 8 FMA lanes; fixed point needs 64-bit lanes for the squares. In all six scenario × K cases, the best fixed-point streaming version takes 1.4–1.5× the time of the best float one (Table 7c).
   - **The best streaming x86 version is float in a blocked layout** (one SIMD lane per training point) with PCA block pruning and a sorted scan. It gives 143,681 inferences/s on 6 threads (1.63× the CP1 best) and 2.62 inferences/mJ on one thread (2.2×), measured in session s9.
+  - **Intel Advisor rooflines (Figures 6-8)** place this loop above the DRAM roof and close to the L3 roof (84% on 6 threads): the 1.3 MB training set stays in the 8 MB L3. They also explain why 6 threads give only 1.14× over one: the 6-thread run does 1.40× the arithmetic, because PCA pruning skips fewer blocks when each thread scans its own chunk.
   - Float with query blocking (64 queries per pass, a batch method) on 6 threads is 2.94× faster than the CP1 best, with 2.85 inferences/mJ.
 * **FPGA (Section 8).**
   - `knn_v2`: 16-bit Q3.13, mode 0. Four features fit in one 64-bit beat, so a training row takes 11 beats instead of 22 and the compute loop runs at II = 11 instead of 22.
@@ -46,6 +47,7 @@
     - **Batch: 54.6 ms of kernel time for the test set** (47× `knn_v2`, 209 DSP); 56.3 ms in total once the ARM converts with `vcvtr` and packs the next chunk while the kernel runs.
     - Strict streaming (one query per start): 0.956 s (2.71× `knn_v2`, 20 DSP).
     - Squaring 16 of the queries in LUTs allows 64 queries per pass. That misses 100 MHz but meets 90.9 MHz, where the batch takes **47.5 ms in total** (45.8 ms kernel), 1.19× faster than t16q48. This is the fastest FPGA result.
+    - At 90.9 MHz the clock is limited by wires, not arithmetic (Vivado, Figure 18): the worst paths are one output of the query FIFO driving the buffers of all 64 lanes across the nearly full chip, with no logic and 77% of the delay in routing.
   - 32-bit kernel (Section 8.5): reads as many bytes as float, so it cannot be faster than `knn_v1`. The first build missed 100 MHz (Fmax ≈ 67 MHz); with the multiplier pipelined it meets it (Fmax ≈ 110 MHz, 8 DSP, 6106 LUT).
   - Every kernel gives exactly the float classes.
 * **ARM (Section 9).** The ARM code also improved a lot:
@@ -407,6 +409,7 @@ The K = 5/20 rows of the OpenMP line use the CP1 OpenMP build with the shared se
   - Serially it is 7.1× the fused loop in time and 5.7× in energy.
   - With PCA block pruning, float bounds and the scan sorted on the first principal component, it takes **0.0250 s per pass and 2.62 inferences/mJ on one thread**. That is the most energy-efficient streaming version measured on the PC, 2.2× the CP1 best (1.19).
   - On 6 threads the same code takes **0.0220 s (143,681 inferences/s, 1.63× the CP1 best)**, but only 1.14× its one-thread time, at 74 W against 49 W. So one thread is the energy choice and six threads the throughput choice.
+  - Intel Advisor shows why the threads gain so little (Figures 6-7): the distance loop runs 3.7× faster on 6 threads, but the run does 1.40× the floating-point operations of the one-thread run. The threads split each query's blocks into chunks, and pruning within a chunk skips fewer blocks than one thread's single outward scan.
 - **Strict scan and persistent region** (CP1 Section 4, #1 and #4).
   - They give 1.12× and 1.21× in time (0.0319 and 0.0295 s against 0.0358 s) and 1.29 and 1.36 inferences/mJ (CP1 build: 1.19).
   - With the strict scan, the (distance, index) comparator falls from 36.4% of the CPU time (CP1, OMPfx6) to 0.0%: 506,088 calls for 467 million distances (`results/gprof_s9_f_strict_t1.txt`).
@@ -713,6 +716,7 @@ As in Checkpoint 2, the board power could not be measured remotely (that needs a
   - In strict streaming, 43 multipliers comparing one stored row per cycle with the query would take 7383 cycles = 74 µs per query, or 0.23 s per pass at 100 MHz: about 4× `knn_v3` t10q1p2. In batch mode the DSPs remain the limit, as in t16q48.
   - Not built for lack of time: it needs a new kernel with the training set spread over about 85 BRAM36 and loaded once. It is the most promising extension for strict streaming.
 * **Two `knn_v3` instances** on the four HP ports. LUT squares were tried instead (Section 8.4: 64 queries per pass at 90% of the LUTs; Fmax 95 MHz, built and run at 90.9 MHz). Two instances of t16q24 would also need 2 × ~105 DSPs, so neither route goes far beyond NQ ≈ 64 on this device. The next limit is the PL clock, not the DDR: 64 queries per pass read 0.8 GB/s, against about 4.2 GB/s for the DDR3.
+* **Shorter long paths in t16q64l16.** At 90.9 MHz the worst paths are the query broadcast (one FIFO output to 64 lane buffers, 77% routing, Figure 18); at 100 MHz the LUT squares failed (16 logic levels). A register stage or duplicated drivers on the broadcast, plus one more pipeline stage in the LUT squares, could bring the design back to 100 MHz: about 41.6 ms of kernel time instead of 45.8 ms (derived, the kernel time scales with the clock). Not tried for lack of time.
 * **`knn_v3` with the A9 cores sharing the batch (C5 as in Section 9.2).** This is not worth it (derived from the measured rates):
   - `knn_v3` t16q64l16 classifies 66,598 queries/s; both A9 cores with PCA reach 2,440. Even an ideal split would add at most 3.7%.
   - CPU0 also prepares the FPGA's next chunk, about 25% of the batch time. So in practice only CPU1 is free: about 1.8%.
