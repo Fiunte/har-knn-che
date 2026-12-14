@@ -28,6 +28,9 @@ LABELS = {
         ("blk_visit", 1087, 499, 880, 610),
         ("blk_thr loop (knn_blk.h:324)", 737, 959, 760, 1080),
     ],
+    "adv_cp3_fx16blkea_T6": [
+        ("fxb_block distance loop\n(knn_fx.c:566, 4 doubles per AVX2 op)", 991, 537, 1180, 760),
+    ],
 }
 
 
