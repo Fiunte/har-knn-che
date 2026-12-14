@@ -45,7 +45,7 @@ run() {  # $1 project dir, $2 threads, $3 binary, $4 roofline data type (float|i
 }
 run adv_cp3_blksortf_T1  1 w_k3_f_blksortf_g      float
 run adv_cp3_blksortf_T6  6 w_k3_f_OMP6_blksortf_g float
-run adv_cp3_fx16blkea_T6 6 w_k3_fx16_OMP6_blkea_g int
+run adv_cp3_fx16blkea_T6 6 w_k3_fx16_OMP6_blkea_g float  # FX_BLK mode 0 holds the Q3.13 integers in double lanes (exact FMAs), so its work is FLOPs
 sudo sysctl -w kernel.yama.ptrace_scope=1
 ls -la $OUT
 echo "ALL DONE: now commit and push $OUT and results/profiling/advisor_cp3.log"

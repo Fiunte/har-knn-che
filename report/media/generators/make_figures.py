@@ -11,11 +11,11 @@ make_figures.py - the data figures added to the final report (overview, Parts I-
     fig_cp3_s8.svg               Part III Figure 3   session s8: transformations on x86
     fig_cp3_fx_vs_float.svg      Part III Figure 4   timing sweep: fixed point against float, 6 cases
     fig_cp3_s9.svg               Part III Figure 5   session s9: time and energy efficiency of 32 builds
-    fig_cp3_fpga_resources.svg   Part III Figure 6   kernel resources of every FPGA design built
-    fig_cp3_fpga_roofline.svg    Part III Figure 7   FPGA roofline: measured kernel times, derived intensities
-    fig_cp3_arm_study.svg        Part III Figure 11  speedups on the ZedBoard (ARM, both cores, FPGA)
+    fig_cp3_fpga_resources.svg   Part III Figure 8   kernel resources of every FPGA design built
+    fig_cp3_fpga_roofline.svg    Part III Figure 9   FPGA roofline: measured kernel times, derived intensities
+    fig_cp3_arm_study.svg        Part III Figure 13  speedups on the ZedBoard (ARM, both cores, FPGA)
 
-Part III Figures 8-10 are Vivado GUI screenshots (viv_*.png, lab machine, private Xvfb display), not drawn here.
+Part III Figures 6-7 are Intel Advisor charts (advisor_figs.py) and Figures 10-12 Vivado GUI screenshots (viv_*.png, lab machine, private Xvfb display), not drawn here.
 Where the numbers come from: the tables of the report itself (parsed from the .md files, so a figure always agrees
 with its table), the flag sweep's summary.csv (Figure 5b) and the Vivado utilisation reports (Figure 6).
 Usage:  python3 report/media/generators/make_figures.py        (writes into report/media/)
