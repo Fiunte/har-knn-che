@@ -60,3 +60,6 @@ HLS Activities/**/bdf-master/
 fpga/linux/plnx/
 fpga/linux/knn_linux_v1
 fpga/linux/knn_linux_v2
+
+# Python bytecode
+__pycache__/
